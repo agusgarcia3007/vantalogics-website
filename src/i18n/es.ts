@@ -62,6 +62,7 @@ export const es = {
       back: "Ver todos los casos",
       learned: "Lo que aprendimos en este proyecto",
       others: "Otros casos",
+      lead: "Vantalogics diseñó y desarrolló la plataforma de {client}, que hoy tiene {students} estudiantes.",
     },
   },
 

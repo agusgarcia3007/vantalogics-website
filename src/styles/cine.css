@@ -1947,6 +1947,18 @@ body.menu-open .burger span:nth-child(3) {
   letter-spacing: -0.045em;
   line-height: 1.12;
 }
+.case-lead {
+  max-width: 62ch;
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+}
+.case-lead strong {
+  color: #fff;
+  font-weight: 500;
+}
 .case-period {
   margin-top: 18px;
   color: var(--muted);

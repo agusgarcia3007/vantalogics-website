@@ -50,6 +50,10 @@ const title = pick(study.title)
 const description = pick(study.built)
 const metaTitle = `${clientName}: ${pick(study.kind)} | Vantalogics`
 const metaDescription = pick(study.summary)
+const lead = t.detail.lead
+  .replace("{client}", clientName)
+  .replace("{students}", formatStudents(lang, study.students))
+const highlight = pick(study.highlight)
 
 const platformsHref = platformsRoot(lang)
 const platformLinks = platformsHref
@@ -102,6 +106,7 @@ const creativeWork = {
   name: title,
   headline: title,
   description,
+  abstract: `${lead} ${highlight}`,
   inLanguage: lang,
   url: pageUrl,
   dateModified: new Date(study.updated).toISOString(),
@@ -151,6 +156,9 @@ const creativeWork = {
         <div class="case-head">
           <div>
             <h1 class="appear appear--soft" style="--d:0.26s">{title}</h1>
+            <p class="case-lead appear appear--soft" style="--d:0.32s">
+              <strong>{lead}</strong> {highlight}
+            </p>
             <p class="case-period appear appear--soft" style="--d:0.38s">
               {pick(study.period)}
             </p>

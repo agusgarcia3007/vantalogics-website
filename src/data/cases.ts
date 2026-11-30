@@ -99,7 +99,7 @@ export const CASES: CaseStudy[] = [
       es: "Migramos sus ventas de Tiendup y WooCommerce a la plataforma propia, cobramos con Mercado Pago, transferencias y PayPal, y corregimos sus cuestionarios contra una clave verificada: el 99,4 % de 5.563 respuestas se puede corregir sin IA. En desarrollo continuo desde diciembre de 2024.",
       en: "We migrated its sales from Tiendup and WooCommerce to its own platform, take payments through Mercado Pago, bank transfers and PayPal, and grade its quizzes against a verified answer key: 99.4% of 5,563 answers can be graded without AI. In continuous development since December 2024.",
     },
-    updated: "2026-10-19",
+    updated: "2026-11-30",
     guides: ["migracion", "cobros-y-acceso", "proteccion-de-contenido"],
     reading: ["correccion-automatica-de-cuestionarios-con-ia"],
     period: {
@@ -171,7 +171,7 @@ export const CASES: CaseStudy[] = [
       es: "Cobra solo por transferencia: cada orden tiene su propia cuenta virtual y el apunte se habilita cuando entra el dinero, sin revisar comprobantes. Cada cuenta tiene una sola sesión activa, para que no se comparta.",
       en: "It only takes bank transfers: every order gets its own virtual account and the notes unlock when the money arrives, with no receipts to check. Each account has a single active session so it cannot be shared.",
     },
-    updated: "2026-10-19",
+    updated: "2026-11-30",
     guides: ["cobros-y-acceso", "proteccion-de-contenido"],
     period: {
       es: "Producto revisado en sep. 2026",
@@ -242,7 +242,7 @@ export const CASES: CaseStudy[] = [
       es: "154 clases en video en el curso principal, 14 autoevaluaciones y la misma cuenta y el mismo progreso en el celular, la computadora y la TV.",
       en: "154 video lessons in the flagship course, 14 self-assessments, and the same account and progress on phone, computer and TV.",
     },
-    updated: "2026-10-19",
+    updated: "2026-11-30",
     period: {
       es: "Producto revisado en sep. 2026",
       en: "Product reviewed Sep 2026",
@@ -312,7 +312,7 @@ export const CASES: CaseStudy[] = [
       es: "Forma a endoscopistas de toda Latinoamérica con docentes internacionales, programas asincrónicos, evaluaciones y certificados oficiales al terminar.",
       en: "Trains endoscopists across Latin America with international faculty, asynchronous programs, assessments and official certificates on completion.",
     },
-    updated: "2026-10-19",
+    updated: "2026-11-30",
     period: {
       es: "Producto revisado en sep. 2026",
       en: "Product reviewed Sep 2026",

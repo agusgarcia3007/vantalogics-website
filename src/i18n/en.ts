@@ -63,6 +63,7 @@ export const en: Dictionary = {
       back: "See all case studies",
       learned: "What we learned on this project",
       others: "Other cases",
+      lead: "Vantalogics designed and built the {client} platform, which has {students} students today.",
     },
   },
 

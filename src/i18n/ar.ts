@@ -64,6 +64,7 @@ export const ar: Dictionary = {
       back: "العودة إلى جميع العملاء",
       learned: "ما تعلّمناه في هذا المشروع",
       others: "حالات أخرى",
+      lead: "صمّمت Vantalogics وطوّرت منصة {client}، التي تضم اليوم {students} طالبًا.",
     },
   },
 
