@@ -3085,3 +3085,108 @@ GSC salió entero de la API directa (`/tmp/seo40/gsc.py` y `urlinspect.py`). El 
 | 38 (11-25) | 10-28 → 11-24 | 2 | 409 | 10,6 |
 | 39 (11-26) | 10-29 → 11-25 | 2 | 412 | 10,7 |
 | 40 (11-27) | 10-30 → 11-26 | 2 | 419 | 11,9 |
+
+---
+
+## 2026-11-30 — Corrida 41
+
+GSC salió entero de la API directa. `/tmp/seo40/` ya no existía: los scripts se regeneraron en `/tmp/seo41/` (`gsc.py overview <fin>`, `gsc.py x <desde> <hasta> <dims> [filtro JSON]`, `gsc.py sitemaps`, `urlinspect.py <urls>`, `submit.py`, `audit.py [urls para contar links entrantes]`), corridos con `uv run -q --with google-api-python-client --with google-auth python -I`.
+
+### Métricas generales (GSC, datos hasta 2026-11-29; el 11-28 y el 11-29 son preliminares)
+
+| Ventana | Clics | Impresiones | CTR | Posición |
+|---|---|---|---|---|
+| Últimos 28 d (11-02 → 11-29) | 2 | 478 | 0,4 % | 13,8 |
+| 28 d anteriores (10-05 → 11-01) | 7 | 167 | 4,2 % | 6,9 |
+| Últimos 7 d (11-23 → 11-29) | 0 | 149 | 0 % | 21,1 |
+| 7 d anteriores (11-16 → 11-22) | 2 | 118 | 1,7 % | 12,9 |
+
+- **28 d: 478 impresiones, récord (419 en la corrida 40), 2,9 veces los 28 d anteriores.** La semana **sube un 26 %** (149 contra 118) y corta la racha de dos semanas a la baja. Del 11-26 al 11-28 hubo los tres mejores días del período (27, 32 y 24).
+- **La posición empeora (12,9 → 21,1) por las mismas queries lejanas, ahora con más peso:** mobile 68 imp en pos 28,1 contra desktop 77 en 15,9. Corrección EN 19 imp en pos 40,6 ("auto-marked quizzes" 6 en pos 77), migración EN 5 en pos 52, cobros EN 3 en pos 64, comparativo tutor/búsqueda EN 3 en pos 68, "ai tuition management" 4 en pos 56. Casi todo anonimizado. Ninguna página perdió posición en sus queries propias.
+- Clics: 0 en la semana. Los 2 de 28 d siguen siendo "luapuntes" (11-16) y protección EN (11-21).
+- Países (7 d): USA 30 (pos 15,2), Argentina 15 (14,5), Reino Unido 12 (41,2), España 12 (19,3), México 10 (5,2), Colombia 8.
+
+### Revisión: query de universidad (nota de costo EN)
+
+- **Volvió a pos 1.** Por día: 5 (11-25), 6 (11-26), **1 (11-27, 3 imp), 2 (11-28), 1 (11-29)**. Fueron dos días en pos 5–6 y no se sostuvo. Se cierra sin cambios y sin leer la nota de ibl.ai; sigue el criterio del #44 (reabrir solo si cae de pos 5 de forma sostenida). En la semana: 13 imp en pos 3,5.
+- La nota EN tiene días en pos 41 (11-23 y 11-28) por "ai tuition management". El resto de los días está entre pos 3 y 5,4.
+
+### Revisión #48 (migración por etapas, 11-16)
+
+- **ES: Google todavía no la releyó.** Último rastreo 11-13, el sitemap con `lastmod` 11-16 se bajó el 11-27 y no alcanzó. No se puede evaluar. Impresiones parejas: 10 en pos 7,6 del 11-17 al 11-29 (0,77 por día) contra 19 en pos 7,4 en los 30 días previos (0,63 por día).
+- **EN: releída el 11-26.** Del 11-17 al 11-29: 8 imp en pos 45,1 contra 15 en pos 13,6 antes. La caída de posición es de impresiones anonimizadas lejanas en mobile del 11-26 al 11-28 (las mismas de corrección EN y cobros EN) y de "migrate from engrade pro" (pos 47). No hay query propia que haya bajado. Con 3 días desde la relectura no hay base para decidir.
+- **Decisión: no se toca. Nueva revisión el 12-14.** La hipótesis (subir de pos 7 a 3–5) todavía no se puede probar ni descartar.
+
+### ¿A cobros ES y migración ES les faltan links internos? (descartado)
+
+- Cobros ES lleva 41 días sin rastreo de Googlebot y migración ES 17. Se contaron los links en el contenido (sin header, nav ni footer) de las 48 URLs del sitemap: **cobros ES recibe 7, igual que cobros EN; migración ES 6, igual que la EN; protección 7 y 7.** El enlazado es simétrico y la guía de migración ya enlaza a cobros ES. Que Googlebot relea las EN y no las ES no es por links internos. Se descarta el link contextual desde "Migrar por etapas" que estaba pendiente desde la corrida 36.
+- Cobros ES sí la leen los bots de IA: GPTBot (11-25), OAI-SearchBot (11-29) y ClaudeBot (11-29).
+
+### Indexación (URL Inspection por la API)
+- Nota de costo EN rastreada el 11-29. Cobros EN 11-28. Hub EN y migración EN 11-26. Home 11-25. Lu Apuntes 11-24, Apoyo Escolar RV 11-23. Corrección ES 11-20, EN 11-19. Hub ES 11-18. Evals ES 11-15. Migración ES 11-13. Protección EN 11-13. **Cobros ES 10-20.** Todas "Submitted and indexed" con el canonical de Google igual al propio.
+- Sitemap: 48 URLs, 0 errores, 0 advertencias, último download 11-27 21:29.
+
+### Crawlers (`bun run crawlers 7`, 11-23 → 11-30)
+- `cf auth whoami` sin errores.
+- **ClaudeBot: 55 pedidos sobre 48 rutas, todos el 11-29.** Es el primer rastreo real de ClaudeBot desde que se mide (todas las corridas anteriores daban 0 o pedidos sueltos). Pasó por el hub, las guías ES y EN, cobros ES, casos, blog y soluciones.
+- **PerplexityBot: la nota de costo EN el 11-29 (2 pedidos).** Primer pedido de Perplexity.
+- **OAI-SearchBot: amplía su ciclo a 8 páginas.** Además de protección EN (7, hoy): home y `/blog/` (11-28), caso SIED, `/casos/`, `/privacidad/` y cobros ES (11-29).
+- **ChatGPT-User: el hub ES 2 veces, el caso Dr. La Rosa y el caso Apoyo Escolar RV, todo el 11-27.** Es la misma sesión de la corrida 40 (hub), que después abrió dos casos. Claude-User: la home el 11-27 (ya registrada). Se cumplió la condición de la corrida 40 (se repite sobre el hub y los casos): ver el cambio #52.
+- GPTBot: sesión nueva el 11-28 con 9 páginas: migración ES, las 4 soluciones de EdTech y las notas de costo, RAG y comparativo tutor/búsqueda (ES).
+- bingbot 91 pedidos sobre 34 rutas: migración EN 4 (11-27), `/en/blog/`, notas EN, protección EN, migración ES (11-28). Googlebot 147 sobre 51: nota de costo EN 3 (11-29), `/blog/`, `/en/blog/` y `/soluciones/` 4, y sigue con los 301 de páginas retiradas.
+- Claude-SearchBot, Perplexity-User y DuckAssistBot: 0.
+
+### Auditoría técnica (crawl de producción)
+- 48/48 URLs del sitemap con 200, canonical self, un H1, sin `noindex` y con JSON-LD que parsea. robots.txt, llms.txt y la clave de IndexNow en 200.
+- **Hallazgo en los casos:** el hub ES responde en las primeras líneas qué hacemos y para quién ("La respuesta corta…"). Las páginas de caso no: abren con una frase del cliente ("Una academia digital que convierte…") y en ningún lugar del texto dicen que la plataforma la hizo Vantalogics (solo "Construimos…" en primera persona y el `creator` del JSON-LD). El dato más citable de cada caso (`highlight`: migración desde Tiendup y WooCommerce, el 99,4 % de 5.563 respuestas corregibles sin IA, cobro por transferencia con cuenta virtual por orden) solo aparecía en el índice `/casos/` y en llms.txt, no en la página del caso.
+
+### GEO / SERP
+- Web search (US) de "empresa de desarrollo de plataformas educativas a medida para academias online casos": DataArt, Innowise, Cleveroad, Workana, Fiverr y tesis. La respuesta generada cierra con "la mayoría son páginas comerciales y no casos verificados" y recomienda "pedir referencias de clientes concretos". Las páginas de caso con autoría explícita y datos del producto en vivo son justo esa referencia. No aparecemos (el bloqueo de Bing de siempre).
+
+### Cambios
+
+| # | URL | Qué cambió | Por qué (dato) | Hipótesis | Métrica a mirar | Revisión |
+|---|---|---|---|---|---|---|
+| 52 | `/casos/*` y `/en/cases/*` (8 URLs; plantilla `CaseStudyPage.astro`, strings `cases.detail.lead` en es/en/ar, estilo `.case-lead`) | **Párrafo de entrada debajo del H1**: en negrita "Vantalogics diseñó y desarrolló la plataforma de {cliente}, que hoy tiene {N} estudiantes." / "Vantalogics designed and built the {client} platform, which has {N} students today.", seguido del `highlight` que ya existía en `src/data/cases.ts`. El mismo texto entra como `abstract` del CreativeWork. `updated` de los 4 casos → 2026-11-30 (dateModified y lastmod; arrastra el lastmod de `/casos/` y `/en/cases/`). **Sin datos nuevos**: el número de estudiantes y el highlight ya estaban publicados en el sitio. Title, meta y H1 sin cambios. | ChatGPT-User abrió el hub ES 2 veces y los casos Dr. La Rosa y Apoyo Escolar RV el 11-27; OAI-SearchBot sumó SIED y `/casos/` el 11-29; ClaudeBot leyó los 8 casos el 11-29. Son páginas que los asistentes usan para verificar quién construye qué, y no decían en el texto quién hizo la plataforma. La respuesta generada para la búsqueda de proveedores pide justamente casos verificados. En GSC los casos tienen impresiones de marca de cliente ("plataforma sied", "sied salud", "venta de apuntes universitarios" en pos 9–10) sin clics. | Que cuando un asistente abra un caso, la primera oración atribuya la plataforma a Vantalogics con el alcance y el dato clave, y que eso aparezca en respuestas que nombren a la empresa junto a sus clientes. En Google, snippets más informativos en las búsquedas de marca de cliente. No se espera un cambio grande de impresiones. | Rastreo de los 8 casos (Googlebot y bots de IA) con la versión nueva; impresiones, CTR y posición de los casos (28 d); pedidos de ChatGPT-User/Claude-User a casos; si una búsqueda de "plataforma de Academia SIED" o "quién desarrolló Lu Apuntes" en un asistente nombra a Vantalogics. | 2026-12-14 |
+
+### Envíos
+- Deploy por push a `main` (run 46415395219, ok). IndexNow desde CI: `200 for 10 URLs` (los 8 casos y los 2 índices).
+- Sitemap reenviado a GSC por la API.
+- En producción: los 8 casos muestran el párrafo nuevo y el crawl sigue con 48/48 sin problemas.
+- `request_indexing` sigue sin Chrome. Si el dueño puede pedirlo a mano: cobros ES (41 días) y migración ES (17 días, con el #48 sin leer).
+
+### Pendientes / hipótesis para próximas corridas
+- **12-01**: casos y cobros (#49). Ojo: el #52 tocó los mismos casos hoy; la métrica del #49 era si Googlebot llega a cobros ES después de releer los casos, y eso no cambia. **12-02**: FAQ de equivalencias en corrección (#50); corrección ES, ver si vuelve a pos 4–9 estable. **12-04**: evals ES. **12-10**: SERP real del hub (AR, profundidad 30). **12-14**: #48 (migración, sobre todo si la ES se releyó) y #52 (casos).
+- Ver si ClaudeBot vuelve (¿ciclo o rastreo único?) y si PerplexityBot suma páginas además de la nota de costo EN.
+- Umbrales vigentes: "download protection for courses" 10 imp (hoy 3 en 7 d, pos 15,7); "venta de apuntes"/"vender apuntes digitales" 10 imp. No se persiguen "ai tuition management", "migrate from engrade pro", "auto-marked quizzes" ni "homework".
+- **Cada corrida:** `cf auth whoami` y después `bun run crawlers 7`. GSC por la API directa con los scripts de `/tmp/seo41/` (regenerarlos si se borró `/tmp`; nunca llamar a un script `inspect.py`).
+- **Para el dueño, en orden de impacto:** (1) links desde los sitios de los clientes hacia el caso o el hub; (2) Bing Webmaster Tools; (3) Chrome con CDP para `request_indexing` o pedido manual de cobros ES y migración ES; (4) `sameAs` con perfiles reales y autor con nombre; (5) el commit `6ce459f` con atribución y los montos de comisión de Hotmart en el pilar.
+- No tocar: casos (#52, 12-14), notas de corrección ES/EN (12-02), evals ES/EN (12-04), migración ES/EN (12-14), cobros (12-01), nota de costo ES/EN (consolidada, criterio del #44), protección, redirecciones e índice de soluciones (consolidados), páginas de servicio de evaluación (cerradas).
+
+### Evolución desde el inicio del log
+
+| Corrida | Ventana 28 d | Clics | Impresiones | Posición |
+|---|---|---|---|---|
+| 1 (10-05) | 09-07 → 10-05 | 4 | ~85 | ~7 (90 d: 29,5) |
+| 2 (10-06) | 09-08 → 10-05 | 4 | 77 | 15,1 |
+| 6 (10-12) | 09-14 → 10-11 | 5 | 89 | 12,3 |
+| 11 (10-19) | 09-21 → 10-18 | 6 | 103 | 8,6 |
+| 13 (10-21) | 09-23 → 10-20 | 8 | 107 | 8,8 |
+| 16 (10-26) | 09-28 → 10-25 | 6 | 119 | 9,3 |
+| 20 (10-30) | 10-02 → 10-29 | 7 | 158 | 7,9 |
+| 22 (11-03) | 10-06 → 11-02 | 7 | 182 | ~7,0 |
+| 24 (11-05) | 10-08 → 11-04 | 6 | 214 | 8,8 (6,9 sin el 11-04) |
+| 26 (11-09) | 10-12 → 11-08 | 5 | 248 | 8,4 (6,8 sin el 11-04) |
+| 28 (11-11) | 10-14 → 11-10 | 4 | 272 | 8,4 (7,0 sin el 11-04) |
+| 30 (11-13) | 10-16 → 11-12 | 4 | 295 | 8,5 (7,2 sin el 11-04) |
+| 31 (11-16) | 10-19 → 11-15 | 3 | 328 | 8,3 (7,1 sin el 11-04) |
+| 32 (11-17) | 10-20 → 11-16 | 3 | 346 | 8,6 (7,5 sin el 11-04) |
+| 33 (11-18) | 10-21 → 11-17 | 2 | 362 | 8,8 (7,7 sin el 11-04) |
+| 34 (11-19) | 10-22 → 11-18 | 2 | 370 | 8,7 (7,7 sin el 11-04) |
+| 35 (11-20) | 10-23 → 11-19 | 2 | 380 | 9,2 (8,3 sin el 11-04) |
+| 36 (11-23) | 10-26 → 11-22 | 3 | 398 | 9,6 |
+| 37 (11-24) | 10-27 → 11-23 | 2 | 408 | 10,3 |
+| 38 (11-25) | 10-28 → 11-24 | 2 | 409 | 10,6 |
+| 39 (11-26) | 10-29 → 11-25 | 2 | 412 | 10,7 |
+| 40 (11-27) | 10-30 → 11-26 | 2 | 419 | 11,9 |
+| 41 (11-30) | 11-02 → 11-29 | 2 | 478 | 13,8 |
