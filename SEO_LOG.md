@@ -3190,3 +3190,99 @@ GSC salió entero de la API directa. `/tmp/seo40/` ya no existía: los scripts s
 | 39 (11-26) | 10-29 → 11-25 | 2 | 412 | 10,7 |
 | 40 (11-27) | 10-30 → 11-26 | 2 | 419 | 11,9 |
 | 41 (11-30) | 11-02 → 11-29 | 2 | 478 | 13,8 |
+
+---
+
+## 2026-12-01 — Corrida 42
+
+GSC salió entero de la API directa con los scripts de `/tmp/seo41/` (seguían ahí).
+
+### Métricas generales (GSC, datos hasta 2026-11-30; el 11-29 y el 11-30 son preliminares)
+
+| Ventana | Clics | Impresiones | CTR | Posición |
+|---|---|---|---|---|
+| Últimos 28 d (11-03 → 11-30) | 2 | 480 | 0,4 % | 14,2 |
+| 28 d anteriores (10-06 → 11-02) | 7 | 183 | 3,8 % | 6,9 |
+| Últimos 7 d (11-24 → 11-30) | 0 | 153 | 0 % | 20,1 |
+| 7 d anteriores (11-17 → 11-23) | 1 | 110 | 0,9 % | 15,0 |
+
+- **28 d: 480 impresiones, récord (478 ayer), 2,6 veces los 28 d anteriores.** La semana sube un 39 % (153 contra 110). Del 11-26 al 11-30 todos los días tienen entre 19 y 32 impresiones; antes del 11-26 ninguno pasaba de 24.
+- La posición sigue empeorando por lo mismo: mobile 72 imp en pos 28,4 contra desktop 78 en 13,0. Corrección EN 22 imp en pos 42,9 ("auto-marked quizzes" 6 en pos 77,7), migración EN 6 en 44,5, cobros EN 3 en 63,7, comparativo tutor/búsqueda EN 3 en 68. Ninguna página perdió posición en sus queries propias.
+- Clics: 0 en la semana. Los 2 de 28 d son "luapuntes" (11-16) y protección EN (11-21).
+- Query de universidad (nota de costo EN): 13 imp en la semana en pos 2,1; 55 en 28 d en pos 2,2, todas sin clic. Es el patrón de AI Overview ya registrado; title, meta y sección se cambiaron en el #44 y la nota sigue consolidada.
+- Pregunta de motores de corrección de matemáticas → corrección EN: 8 imp en 28 d en pos 2,8 (pos 1 el 11-30).
+- Marca de clientes: "luapuntes" 21 imp en pos 12,9 (era pos 7 a principios de noviembre, ahora 13–27), "apoyo escolar rv" 9 en pos 8,9, "plataforma sied" 5 en pos 10. Lo que mueve la posición en esas búsquedas son los resultados del propio cliente y sus redes; no es una señal sobre nuestra página.
+- Países (7 d): USA 25 (pos 7,8), México 14 (5,6), Argentina 14 (14,9), Reino Unido 12 (42), España 11 (19,1).
+
+### Revisión #49 (cobros enlazada desde los casos, 11-17)
+
+- **No funcionó para lo que buscaba.** Googlebot releyó los casos que llevan el link (Apoyo Escolar RV el 11-23 y 11-26, Lu Apuntes el 11-24) y aun así no pidió cobros ES: último rastreo 10-20 (42 días), 1 URL de referencia en URL Inspection. Cobros ES tiene **0 impresiones en 28 d** y ninguna query visible desde septiembre. Cobros EN: rastreada el 11-28, 3 imp en pos 63,7.
+- Los bots de IA sí la leen: GPTBot (11-25), OAI-SearchBot y ClaudeBot (11-29). ChatGPT-User no la abrió.
+- **Decisión: se mantiene el link** (es el bloque de guías del caso, útil para quien llega al caso y para los asistentes), pero se descarta el enlazado interno como palanca de rastreo. Ya van tres pruebas que lo descartan: link desde el hub (#5 en protección funcionó, cobros no), simetría de links contados en la corrida 41 y este #49.
+- Patrón que se confirma: **Googlebot no relee las guías ES de plataformas aunque cambie el `lastmod`**. Migración ES tiene `lastmod` 11-16, el sitemap se bajó el 11-27 y el 11-30, y sigue con el rastreo del 11-13. En cambio sí recorre `/blog/`, `/soluciones/`, evals ES, costo ES y RAG ES. Lo único que queda es el pedido manual de indexación (sin Chrome desde el 11-06) o links externos.
+
+### SERP del tema cobros (web search US)
+- "cómo cobrar cursos online con Mercado Pago y dar acceso automático al alumno": solo documentación de Mercado Pago (suscripciones y planes) y ayuda de Tiendanube. Ninguna fuente explica cómo habilitar el acceso al curso después del pago; la respuesta generada lo dice explícitamente.
+- "webhook Mercado Pago no llega pago aprobado conciliación notificaciones duplicadas": solo la documentación oficial de notificaciones. La respuesta generada dice que no encontró nada sobre duplicados ni conciliación.
+- La guía de cobros responde justo eso con datos (16 de 205 pagos sin acreditar, devolución automática de pagos dobles, conciliación cada 10 minutos). El hueco existe; el problema es que Google no la muestra, no el contenido. Google lee "cobrar cursos con Mercado Pago" como suscripciones; la guía no las trata porque ninguno de los dos clientes usa suscripciones de Mercado Pago (`grep preapproval` en los dos repos: nada). No se agrega una sección sin evidencia propia.
+
+### Indexación (URL Inspection por la API)
+- Todas "Submitted and indexed" con canonical igual al propio: home 11-25, hub ES 11-18, cobros EN 11-28, casos Lu Apuntes 11-24, Apoyo Escolar RV 11-23, SIED ES 11-13, Dr. La Rosa 11-15, Lu Apuntes EN y SIED EN 11-25, corrección ES 11-20 y EN 11-19, evals ES 11-15, migración ES 11-13, **cobros ES 10-20**.
+- Los casos todavía no se releyeron después del #52 (deploy de ayer). Normal a un día.
+- Sitemap: 48 URLs, 0 errores, 0 advertencias, último download 11-30 12:07 (el reenvío de ayer).
+
+### Crawlers (`bun run crawlers 7`, 11-24 → 12-01)
+- `cf auth whoami` sin errores.
+- ClaudeBot: el mismo rastreo del 11-29 (55 pedidos, 48 rutas), nada después. Todavía no se sabe si es un ciclo.
+- PerplexityBot: la nota de costo EN otra vez el 11-30 (2 pedidos). Sigue siendo la única página que pide.
+- OAI-SearchBot: protección EN 7 veces (hoy), `/blog/` hoy, más la tanda del 11-28/29 (home, SIED, `/casos/`, privacidad, cobros ES). Pidió también una URL vieja de blog que responde 301.
+- ChatGPT-User y Claude-User: nada nuevo desde el 11-27.
+- GPTBot: 15 páginas en dos sesiones (11-25 y 11-28), ya registradas.
+- bingbot 77 pedidos sobre 27 rutas, muchos a `/ar/*` (noindex, 200, como está previsto). Googlebot 139 sobre 48; no pidió cobros ES ni migración ES. Los "301" de `/blog` y `/` son las variantes sin barra o sin https (verificado con curl: `/blog` → `/blog/`, `http://` y `www` → `https://vantalogics.com/`).
+
+### Auditoría técnica (crawl de producción)
+- 48/48 URLs del sitemap con 200, canonical self, un H1, sin `noindex` y con JSON-LD que parsea. robots.txt, llms.txt y la clave de IndexNow en 200.
+
+### Cambios
+- **Ninguno en el sitio.** El #49 se evaluó y se mantiene sin cambios (ver arriba). Las demás páginas con señal están en ventana: corrección (#50) mañana, evals el 12-04, migración (#48) y casos (#52) el 12-14. Ningún umbral se alcanzó: "download protection for courses" 8 imp en 28 d (umbral 10), "venta de apuntes"/"vender apuntes digitales" 6 (umbral 10). Reescribir cobros ES para perseguir suscripciones sería contenido sin evidencia, y el problema medido es de rastreo y demanda, no de respuesta.
+
+### Envíos
+- Sin deploy de contenido: no hay `lastmod` nuevos, así que no se reenvía el sitemap ni se manda IndexNow.
+- `request_indexing` sigue sin Chrome. **Si el dueño puede pedirlo a mano en GSC: cobros ES (42 días) y migración ES (18 días, con el #48 sin leer).** Es la única palanca que queda para esas dos.
+
+### Pendientes / hipótesis para próximas corridas
+- **12-02**: FAQ de equivalencias en corrección (#50); corrección ES, ver si vuelve a pos 4–9 estable; corrección EN, queries con "marking" y "equivalent". **12-04**: evals ES ("tutorial de evaluación de agente" 9 imp en pos 25,3 en 28 d). **12-10**: SERP real del hub (AR, profundidad 30). **12-14**: #48 (migración) y #52 (casos).
+- Ver si ClaudeBot vuelve y si PerplexityBot suma páginas además de la nota de costo EN.
+- Umbrales vigentes: "download protection for courses" 10 imp (hoy 8); "venta de apuntes"/"vender apuntes digitales" 10 (hoy 6). No se persiguen "ai tuition management", "migrate from engrade pro", "auto-marked quizzes" ni "homework".
+- **Cada corrida:** `cf auth whoami` y después `bun run crawlers 7`. GSC por la API directa con los scripts de `/tmp/seo41/` (regenerarlos si se borró `/tmp`; nunca llamar a un script `inspect.py`).
+- **Para el dueño, en orden de impacto:** (1) links desde los sitios de los clientes hacia el caso o el hub; (2) Bing Webmaster Tools; (3) pedido manual de indexación de cobros ES y migración ES (o Chrome con CDP para `request_indexing`); (4) `sameAs` con perfiles reales y autor con nombre; (5) el commit `6ce459f` con atribución y los montos de comisión de Hotmart en el pilar.
+- No tocar: casos (#52, 12-14), notas de corrección ES/EN (12-02), evals ES/EN (12-04), migración ES/EN (12-14), cobros (enlazado descartado como palanca; contenido sin cambios hasta que Google la relea), nota de costo ES/EN (consolidada, criterio del #44), protección, redirecciones e índice de soluciones (consolidados), páginas de servicio de evaluación (cerradas).
+
+### Evolución desde el inicio del log
+
+| Corrida | Ventana 28 d | Clics | Impresiones | Posición |
+|---|---|---|---|---|
+| 1 (10-05) | 09-07 → 10-05 | 4 | ~85 | ~7 (90 d: 29,5) |
+| 2 (10-06) | 09-08 → 10-05 | 4 | 77 | 15,1 |
+| 6 (10-12) | 09-14 → 10-11 | 5 | 89 | 12,3 |
+| 11 (10-19) | 09-21 → 10-18 | 6 | 103 | 8,6 |
+| 13 (10-21) | 09-23 → 10-20 | 8 | 107 | 8,8 |
+| 16 (10-26) | 09-28 → 10-25 | 6 | 119 | 9,3 |
+| 20 (10-30) | 10-02 → 10-29 | 7 | 158 | 7,9 |
+| 22 (11-03) | 10-06 → 11-02 | 7 | 182 | ~7,0 |
+| 24 (11-05) | 10-08 → 11-04 | 6 | 214 | 8,8 (6,9 sin el 11-04) |
+| 26 (11-09) | 10-12 → 11-08 | 5 | 248 | 8,4 (6,8 sin el 11-04) |
+| 28 (11-11) | 10-14 → 11-10 | 4 | 272 | 8,4 (7,0 sin el 11-04) |
+| 30 (11-13) | 10-16 → 11-12 | 4 | 295 | 8,5 (7,2 sin el 11-04) |
+| 31 (11-16) | 10-19 → 11-15 | 3 | 328 | 8,3 (7,1 sin el 11-04) |
+| 32 (11-17) | 10-20 → 11-16 | 3 | 346 | 8,6 (7,5 sin el 11-04) |
+| 33 (11-18) | 10-21 → 11-17 | 2 | 362 | 8,8 (7,7 sin el 11-04) |
+| 34 (11-19) | 10-22 → 11-18 | 2 | 370 | 8,7 (7,7 sin el 11-04) |
+| 35 (11-20) | 10-23 → 11-19 | 2 | 380 | 9,2 (8,3 sin el 11-04) |
+| 36 (11-23) | 10-26 → 11-22 | 3 | 398 | 9,6 |
+| 37 (11-24) | 10-27 → 11-23 | 2 | 408 | 10,3 |
+| 38 (11-25) | 10-28 → 11-24 | 2 | 409 | 10,6 |
+| 39 (11-26) | 10-29 → 11-25 | 2 | 412 | 10,7 |
+| 40 (11-27) | 10-30 → 11-26 | 2 | 419 | 11,9 |
+| 41 (11-30) | 11-02 → 11-29 | 2 | 478 | 13,8 |
+| 42 (12-01) | 11-03 → 11-30 | 2 | 480 | 14,2 |
