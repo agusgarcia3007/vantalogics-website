@@ -3286,3 +3286,95 @@ GSC salió entero de la API directa con los scripts de `/tmp/seo41/` (seguían a
 | 40 (11-27) | 10-30 → 11-26 | 2 | 419 | 11,9 |
 | 41 (11-30) | 11-02 → 11-29 | 2 | 478 | 13,8 |
 | 42 (12-01) | 11-03 → 11-30 | 2 | 480 | 14,2 |
+
+---
+
+## 2026-12-02 — Corrida 43
+
+GSC salió entero de la API directa con los scripts de `/tmp/seo41/` (seguían ahí).
+
+### Métricas generales (GSC, datos hasta 2026-12-01; el 11-30 y el 12-01 son preliminares)
+
+| Ventana | Clics | Impresiones | CTR | Posición |
+|---|---|---|---|---|
+| Últimos 28 d (11-04 → 12-01) | 2 | 489 | 0,4 % | 14,0 |
+| 28 d anteriores (10-07 → 11-03) | 6 | 195 | 3,1 % | 6,8 |
+| Últimos 7 d (11-25 → 12-01) | 0 | 159 | 0 % | 18,9 |
+| 7 d anteriores (11-18 → 11-24) | 1 | 104 | 1,0 % | 15,6 |
+
+- **28 d: 489 impresiones, récord otra vez (480 ayer), 2,5 veces los 28 d anteriores.** La semana sube un 53 % (159 contra 104). El 12-01 (preliminar) tiene 22 imp en pos 5,9, el mejor día de posición desde el 11-20.
+- La posición de la semana mejora un poco (20,1 ayer → 18,9), pero la brecha sigue siendo la misma: desktop 81 imp en pos 11,6 contra mobile 75 en pos 27,3. Reino Unido 8 imp en pos 51 ("auto-marked quizzes" en pos 78).
+- Clics: 0 en la semana. Los 2 de 28 d siguen siendo "luapuntes" (11-16) y protección EN (11-21).
+- Query de universidad (nota de costo EN): 14 imp en la semana en pos 2,0, sin clic. La nota EN suma 129 imp en 28 d (pos 7,6). Sigue consolidada (criterio del #44).
+- Otras queries visibles de la semana: "tutorial de evaluación de agente" 4 imp en pos 21,5 (evals ES, revisión 12-04), "download protection for courses" 2 en pos 16 (umbral 10 en 28 d, no alcanzado), marcas de clientes en pos 8–27.
+- Países (7 d): USA 27 (pos 7,9), México 16 (6,0), Argentina 15 (13,9), España 14 (15,5), Reino Unido 8 (51), India 7 (16,7).
+
+### Revisión #50 (FAQ de equivalencias en corrección, 11-18)
+
+- Google releyó las dos notas: EN el 11-19 (y otra vez el 11-25 y hoy), ES el 11-20.
+- **EN:** la query conversacional ("are automatic maths scoring engines accurate with equivalent answers and unusual formats?") tuvo 3 imp en pos 1–5 antes de la relectura y 5 en pos 1–7 después (pos media 3). Sigue con el patrón de AI Overview: aparece arriba y no tiene clics. Las impresiones de la nota subieron de 1,6 a 3 por día, pero casi todas son "auto-marked quizzes" desde desktop del Reino Unido en pos 70–78. No apareció ninguna query con "marking" ni "equivalent" aparte de esa.
+- **ES:** 4 imp en 11 días después de la relectura (0,36 por día, pos 7–30) contra 34 en 26 días entre el 10-22 y el 11-16 (1,3 por día, pos 4–11). **La caída empezó el 11-06, antes del #50** (del 11-06 al 11-20: 0,53 por día). No hay ninguna query visible de la ES en 90 días, así que no se puede saber qué búsqueda perdió.
+- Web search (US) de la query conversacional EN: Learnosity, arXiv (MARIO Eval, m-rater) y ACL. La respuesta generada vuelve a decir que las afirmaciones "no tienen benchmarks independientes para uso real en clase". Web search ES de "corrección automática de cuestionarios con IA es confiable": Catedu, UCM y TFGs de la UPM; la respuesta dice que "no devolvió métricas de precisión concretas". La nota trae justo eso (115 correcciones manuales, 43 % de veredictos inconsistentes). No aparecemos en ninguna de las dos por el bloqueo de Bing de siempre. El hueco está en el índice, no en el contenido.
+- **ChatGPT-User abrió corrección ES y el caso Apoyo Escolar RV el 12-01.** Es la primera vez que un asistente abre la nota de corrección para un usuario. Abrió el caso en la misma sesión, así que siguió el link al caso del que salen los datos.
+- **Decisión: el #50 queda neutral y se mantiene.** La FAQ no movió ninguna métrica, pero tampoco hizo daño: la query de equivalencias sigue arriba y la caída de la ES ya venía de antes. No se reescribe la primera línea de la ES: Google la releyó hace 12 días, un asistente la acaba de usar y no hay queries para justificar un cambio. Se vuelve a mirar la ES el 12-16, con 28 días completos después de la relectura.
+
+### Indexación (URL Inspection por la API)
+- Todas "Submitted and indexed" con canonical igual al propio: home 11-25, hub ES 11-18, Lu Apuntes 11-24, Apoyo Escolar RV 11-23, **SIED ES hoy (primera relectura de un caso después del #52)**, Dr. La Rosa 11-15, Lu Apuntes EN 11-25, corrección ES 11-20, corrección EN 11-25, evals ES 11-15, migración ES 11-13, **cobros ES 10-20 (43 días)**.
+- Sitemap: 48 URLs, 0 errores, 0 advertencias, último download 11-30 12:07.
+
+### Crawlers (`bun run crawlers 7` y `bun run crawlers 2`)
+- `cf auth whoami` sin errores. La consulta de 7 días salió muestreada (múltiplos de 10). Los conteos exactos de abajo son de la de 2 días (11-30 → 12-02).
+- **PerplexityBot suma páginas: el hub ES (12-01) y evals EN (12-02)**, además de la nota de costo EN (otra vez hoy). Hasta ahora solo pedía la nota de costo EN.
+- **DuckAssistBot: primer pedido, protección ES (12-02).** DuckDuckGo usa el índice de Bing.
+- ChatGPT-User: corrección ES y caso Apoyo Escolar RV (12-01), ver arriba.
+- OAI-SearchBot: protección EN (2 hoy), `/blog/` y una URL vieja de blog con 301 (12-01).
+- ClaudeBot: nada después del rastreo del 11-29. Todavía no se sabe si es un ciclo.
+- bingbot: 15 pedidos en 7 rutas (casos, tutor EN, Lu Apuntes EN, `/ar/*`). Googlebot: 24 pedidos; leyó la home, la nota de costo ES y EN, el caso SIED y corrección EN. No pidió cobros ES ni migración ES.
+
+### Auditoría técnica (crawl de producción)
+- 48/48 URLs del sitemap con 200, canonical self, un H1, sin `noindex` y con JSON-LD que parsea. robots.txt, llms.txt y la clave de IndexNow en 200.
+
+### Cambios
+- **Ninguno en el sitio.** Se evaluó el #50 (neutral, se mantiene). Lo demás está en ventana: evals el 12-04, migración (#48) y casos (#52) el 12-14. Ningún umbral se alcanzó: "download protection for courses" está por debajo de 10 imp en 28 d, igual que "venta de apuntes"/"vender apuntes digitales". Las dos SERP de hoy confirman que el contenido ya responde lo que las respuestas generadas dicen que falta. Lo que frena es la indexación en Bing y la falta de links externos, y eso no se arregla editando las páginas.
+
+### Envíos
+- Sin deploy de contenido: no hay `lastmod` nuevos, así que no se reenvía el sitemap ni se manda IndexNow.
+- `request_indexing` sigue sin Chrome. **Si el dueño puede pedirlo a mano en GSC: cobros ES (43 días) y migración ES (19 días, con el #48 sin leer).**
+
+### Pendientes / hipótesis para próximas corridas
+- **12-04**: evals ES ("tutorial de evaluación de agente" 4 imp en la semana en pos 21,5). **12-10**: SERP real del hub (AR, profundidad 30). **12-14**: #48 (migración) y #52 (casos; SIED ES ya se releyó hoy). **12-16**: corrección ES con 28 d después de la relectura del 11-20.
+- Ver si PerplexityBot sigue sumando páginas, si DuckAssistBot vuelve, si ChatGPT-User repite sobre corrección o los casos y si ClaudeBot vuelve.
+- Umbrales vigentes: "download protection for courses" 10 imp; "venta de apuntes"/"vender apuntes digitales" 10. No se persiguen "ai tuition management", "migrate from engrade pro", "auto-marked quizzes" ni "homework".
+- **Cada corrida:** `cf auth whoami` y después `bun run crawlers 7` (si sale muestreado, repetir con 2 días). GSC por la API directa con los scripts de `/tmp/seo41/` (regenerarlos si se borró `/tmp`; nunca llamar a un script `inspect.py`).
+- **Para el dueño, en orden de impacto:** (1) links desde los sitios de los clientes hacia el caso o el hub; (2) Bing Webmaster Tools; (3) pedido manual de indexación de cobros ES y migración ES (o Chrome con CDP para `request_indexing`); (4) `sameAs` con perfiles reales y autor con nombre; (5) el commit `6ce459f` con atribución y los montos de comisión de Hotmart en el pilar.
+- No tocar: casos (#52, 12-14), notas de corrección ES/EN (#50 cerrado; ES se mira el 12-16), evals ES/EN (12-04), migración ES/EN (12-14), cobros (contenido sin cambios hasta que Google la relea), nota de costo ES/EN (consolidada, criterio del #44), protección, redirecciones e índice de soluciones (consolidados), páginas de servicio de evaluación (cerradas).
+
+### Evolución desde el inicio del log
+
+| Corrida | Ventana 28 d | Clics | Impresiones | Posición |
+|---|---|---|---|---|
+| 1 (10-05) | 09-07 → 10-05 | 4 | ~85 | ~7 (90 d: 29,5) |
+| 2 (10-06) | 09-08 → 10-05 | 4 | 77 | 15,1 |
+| 6 (10-12) | 09-14 → 10-11 | 5 | 89 | 12,3 |
+| 11 (10-19) | 09-21 → 10-18 | 6 | 103 | 8,6 |
+| 13 (10-21) | 09-23 → 10-20 | 8 | 107 | 8,8 |
+| 16 (10-26) | 09-28 → 10-25 | 6 | 119 | 9,3 |
+| 20 (10-30) | 10-02 → 10-29 | 7 | 158 | 7,9 |
+| 22 (11-03) | 10-06 → 11-02 | 7 | 182 | ~7,0 |
+| 24 (11-05) | 10-08 → 11-04 | 6 | 214 | 8,8 (6,9 sin el 11-04) |
+| 26 (11-09) | 10-12 → 11-08 | 5 | 248 | 8,4 (6,8 sin el 11-04) |
+| 28 (11-11) | 10-14 → 11-10 | 4 | 272 | 8,4 (7,0 sin el 11-04) |
+| 30 (11-13) | 10-16 → 11-12 | 4 | 295 | 8,5 (7,2 sin el 11-04) |
+| 31 (11-16) | 10-19 → 11-15 | 3 | 328 | 8,3 (7,1 sin el 11-04) |
+| 32 (11-17) | 10-20 → 11-16 | 3 | 346 | 8,6 (7,5 sin el 11-04) |
+| 33 (11-18) | 10-21 → 11-17 | 2 | 362 | 8,8 (7,7 sin el 11-04) |
+| 34 (11-19) | 10-22 → 11-18 | 2 | 370 | 8,7 (7,7 sin el 11-04) |
+| 35 (11-20) | 10-23 → 11-19 | 2 | 380 | 9,2 (8,3 sin el 11-04) |
+| 36 (11-23) | 10-26 → 11-22 | 3 | 398 | 9,6 |
+| 37 (11-24) | 10-27 → 11-23 | 2 | 408 | 10,3 |
+| 38 (11-25) | 10-28 → 11-24 | 2 | 409 | 10,6 |
+| 39 (11-26) | 10-29 → 11-25 | 2 | 412 | 10,7 |
+| 40 (11-27) | 10-30 → 11-26 | 2 | 419 | 11,9 |
+| 41 (11-30) | 11-02 → 11-29 | 2 | 478 | 13,8 |
+| 42 (12-01) | 11-03 → 11-30 | 2 | 480 | 14,2 |
+| 43 (12-02) | 11-04 → 12-01 | 2 | 489 | 14,0 |
