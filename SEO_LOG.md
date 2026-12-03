@@ -3378,3 +3378,84 @@ GSC salió entero de la API directa con los scripts de `/tmp/seo41/` (seguían a
 | 41 (11-30) | 11-02 → 11-29 | 2 | 478 | 13,8 |
 | 42 (12-01) | 11-03 → 11-30 | 2 | 480 | 14,2 |
 | 43 (12-02) | 11-04 → 12-01 | 2 | 489 | 14,0 |
+
+---
+
+## 2026-12-03 — Corrida 44
+
+GSC salió entero de la API directa con los scripts de `/tmp/seo41/` (seguían ahí).
+
+### Métricas generales (GSC, datos hasta 2026-12-02; el 12-01 y el 12-02 son preliminares)
+
+| Ventana | Clics | Impresiones | CTR | Posición |
+|---|---|---|---|---|
+| Últimos 28 d (11-05 → 12-02) | 3 | 490 | 0,6 % | 13,9 |
+| 28 d anteriores (10-08 → 11-04) | 6 | 215 | 2,8 % | 8,8 |
+| Últimos 7 d (11-26 → 12-02) | 1 | 170 | 0,6 % | 20,0 |
+| 7 d anteriores (11-19 → 11-25) | 1 | 101 | 1,0 % | 15,3 |
+
+- **28 d: 490 impresiones, récord (489 ayer), 2,3 veces los 28 d anteriores.** La semana sube un 68 % (170 contra 101). Desde el 11-26 todos los días tienen entre 20 y 32 impresiones.
+- **Clic nuevo el 12-02: nota de costo EN (tutor por alumno), desde Italia, pos ~1.** Es el primer clic de esa nota, que suma 129 impresiones en 28 d. La query no es visible (anonimizada). La query de universidad: 57 imp en 28 d en pos 2,2, 13 en la semana en pos 1,5, todas sin clic (patrón de AI Overview, nota consolidada por el criterio del #44).
+- La brecha de posición por dispositivo sigue igual: desktop 83 imp en pos 14,0, mobile 83 en pos 26,7. Por página no hay una que rinda peor en mobile (los casos van igual o mejor en mobile). La causa es la mezcla de queries lejanas anonimizadas (ver auditoría mobile abajo).
+- **Migración ES sube a 12 imp en la semana (5 la anterior)**, de 1 a 4 por día desde el 11-27, en pos 5–8 salvo el 12-02 (4 imp en pos 26, con "como migrar una membresia a otra plataforma" en pos 86). Google todavía no la releyó (último rastreo 11-13), así que no es efecto del #48. Se mira en la revisión del 12-14.
+- Query conversacional nueva: "how can online maths practice products grade symbolic answers automatically?" → corrección EN, 1 imp en pos 10 (12-02). Es la misma familia que la de equivalencias (pos 2,8). Una sola impresión: no se actúa.
+- Países (7 d): Argentina 15 (pos 13,6), USA, México, España, Reino Unido; Italia 4 imp en pos 1,2 con el clic.
+
+### Indexación (URL Inspection por la API)
+- Todas "Submitted and indexed" con canonical igual al propio: home 11-25, hub ES 11-18, migración ES 11-13, **cobros ES 10-20 (44 días)**, Apoyo Escolar RV 11-23, Lu Apuntes 11-24, Dr. La Rosa 11-15, SIED EN 11-25, evals ES 11-15, evals EN 11-26, corrección ES 11-20, nota de costo EN 11-29.
+- Sitemap: 48 URLs, 0 errores, 0 advertencias, último download 11-30 12:07.
+
+### Crawlers (`bun run crawlers 7`, muestreado; conteos exactos con `bun run crawlers 2`, 12-01 → 12-03)
+- `cf auth whoami` sin errores.
+- Sin novedades frente a ayer: PerplexityBot con hub ES (12-01), nota de costo EN y evals EN (12-02); DuckAssistBot con protección ES (12-02); ChatGPT-User con corrección ES y Apoyo Escolar RV (12-01); OAI-SearchBot con protección EN (2 hoy). ClaudeBot sigue sin volver desde el 11-29.
+- bingbot 14 pedidos en 8 rutas (los 4 casos ES/EN, `/en/cases/`, protección EN hoy). Googlebot 22 pedidos: home, nota de costo ES y EN, corrección EN, SIED ES. No pidió cobros ES ni migración ES.
+
+### Auditoría técnica
+- Crawl de producción: 48/48 URLs del sitemap con 200, canonical self, un H1, sin `noindex` y con JSON-LD que parsea.
+- **Primera medición de rendimiento mobile** (el log nunca la tenía; CrUX no tiene datos por volumen). La API anónima de PageSpeed Insights devolvió cuota diaria agotada, así que se midió con el audit del Chromium de Agora en viewport 390×844 mobile sobre la nota de costo EN (la página con más impresiones): **TTFB 54 ms, LCP 520 ms (el bloque de respuesta corta), CLS 0, 0 KB de JS, 108 KB transferidos en 7 pedidos**, sin overflow horizontal, sin imágenes sin `alt` ni links rotos. El único contraste bajo marcado ("Discuss your product", 1,11) es un falso positivo: el texto oscuro va sobre un gradiente blanco. **El rendimiento mobile está descartado como causa de la brecha de posición.** Todas las páginas comparten la misma plantilla estática.
+
+### Cambios
+- **Ninguno en el sitio.** No vence ninguna revisión hoy y las páginas con señal están en ventana: evals ES mañana, migración (#48) y casos (#52) el 12-14, corrección ES el 12-16. Ningún umbral se alcanzó: "download protection for courses" 9 imp en 28 d en pos 19,1 (umbral 10; el title EN ya dice "from downloading"), "venta de apuntes"/"venta de apuntes universitarios" 5 (umbral 10). La subida de migración ES llega antes de que Google relea la versión del #48: tocarla ahora mezclaría las dos señales.
+
+### Envíos
+- Sin deploy de contenido: no hay `lastmod` nuevos, así que no se reenvía el sitemap ni se manda IndexNow.
+- `request_indexing` sigue sin Chrome. **Si el dueño puede pedirlo a mano en GSC: cobros ES (44 días) y migración ES (20 días, con el #48 sin leer y con impresiones en subida).**
+
+### Pendientes / hipótesis para próximas corridas
+- **12-04**: evals ES ("tutorial de evaluación de agente" 11 imp en 28 d en pos 23,8; actuar solo si aparece una query de evaluación de tutores o correctores). **12-10**: SERP real del hub (AR, profundidad 30). **12-14**: #48 (migración; mirar si la subida de impresiones de la ES sigue y si Google la releyó) y #52 (casos). **12-16**: corrección ES.
+- Ver si la nota de costo EN suma más clics (¿el clic de Italia abre una serie o fue suelto?), si PerplexityBot sigue sumando páginas y si ClaudeBot vuelve.
+- Umbrales vigentes: "download protection for courses" 10 imp sin subir de pos 15; "venta de apuntes"/"vender apuntes digitales" 10. No se persiguen "ai tuition management", "migrate from engrade pro", "auto-marked quizzes" ni "homework".
+- **Cada corrida:** `cf auth whoami` y después `bun run crawlers 7` (si sale muestreado, repetir con 2 días). GSC por la API directa con los scripts de `/tmp/seo41/`. Rendimiento mobile: audit de Agora (la API anónima de PageSpeed no tiene cuota).
+- **Para el dueño, en orden de impacto:** (1) links desde los sitios de los clientes hacia el caso o el hub; (2) Bing Webmaster Tools; (3) pedido manual de indexación de cobros ES y migración ES (o Chrome con CDP para `request_indexing`); (4) `sameAs` con perfiles reales y autor con nombre; (5) el commit `6ce459f` con atribución y los montos de comisión de Hotmart en el pilar.
+- No tocar: casos (#52, 12-14), notas de corrección ES/EN (ES se mira el 12-16), evals ES/EN (12-04), migración ES/EN (12-14), cobros (contenido sin cambios hasta que Google la relea), nota de costo ES/EN (consolidada, criterio del #44), protección, redirecciones e índice de soluciones (consolidados), páginas de servicio de evaluación (cerradas).
+
+### Evolución desde el inicio del log
+
+| Corrida | Ventana 28 d | Clics | Impresiones | Posición |
+|---|---|---|---|---|
+| 1 (10-05) | 09-07 → 10-05 | 4 | ~85 | ~7 (90 d: 29,5) |
+| 2 (10-06) | 09-08 → 10-05 | 4 | 77 | 15,1 |
+| 6 (10-12) | 09-14 → 10-11 | 5 | 89 | 12,3 |
+| 11 (10-19) | 09-21 → 10-18 | 6 | 103 | 8,6 |
+| 13 (10-21) | 09-23 → 10-20 | 8 | 107 | 8,8 |
+| 16 (10-26) | 09-28 → 10-25 | 6 | 119 | 9,3 |
+| 20 (10-30) | 10-02 → 10-29 | 7 | 158 | 7,9 |
+| 22 (11-03) | 10-06 → 11-02 | 7 | 182 | ~7,0 |
+| 24 (11-05) | 10-08 → 11-04 | 6 | 214 | 8,8 (6,9 sin el 11-04) |
+| 26 (11-09) | 10-12 → 11-08 | 5 | 248 | 8,4 (6,8 sin el 11-04) |
+| 28 (11-11) | 10-14 → 11-10 | 4 | 272 | 8,4 (7,0 sin el 11-04) |
+| 30 (11-13) | 10-16 → 11-12 | 4 | 295 | 8,5 (7,2 sin el 11-04) |
+| 31 (11-16) | 10-19 → 11-15 | 3 | 328 | 8,3 (7,1 sin el 11-04) |
+| 32 (11-17) | 10-20 → 11-16 | 3 | 346 | 8,6 (7,5 sin el 11-04) |
+| 33 (11-18) | 10-21 → 11-17 | 2 | 362 | 8,8 (7,7 sin el 11-04) |
+| 34 (11-19) | 10-22 → 11-18 | 2 | 370 | 8,7 (7,7 sin el 11-04) |
+| 35 (11-20) | 10-23 → 11-19 | 2 | 380 | 9,2 (8,3 sin el 11-04) |
+| 36 (11-23) | 10-26 → 11-22 | 3 | 398 | 9,6 |
+| 37 (11-24) | 10-27 → 11-23 | 2 | 408 | 10,3 |
+| 38 (11-25) | 10-28 → 11-24 | 2 | 409 | 10,6 |
+| 39 (11-26) | 10-29 → 11-25 | 2 | 412 | 10,7 |
+| 40 (11-27) | 10-30 → 11-26 | 2 | 419 | 11,9 |
+| 41 (11-30) | 11-02 → 11-29 | 2 | 478 | 13,8 |
+| 42 (12-01) | 11-03 → 11-30 | 2 | 480 | 14,2 |
+| 43 (12-02) | 11-04 → 12-01 | 2 | 489 | 14,0 |
+| 44 (12-03) | 11-05 → 12-02 | 3 | 490 | 13,9 |
