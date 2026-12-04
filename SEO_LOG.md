@@ -3459,3 +3459,96 @@ GSC salió entero de la API directa con los scripts de `/tmp/seo41/` (seguían a
 | 42 (12-01) | 11-03 → 11-30 | 2 | 480 | 14,2 |
 | 43 (12-02) | 11-04 → 12-01 | 2 | 489 | 14,0 |
 | 44 (12-03) | 11-05 → 12-02 | 3 | 490 | 13,9 |
+
+---
+
+## 2026-12-04 — Corrida 45
+
+GSC salió entero de la API directa con los scripts de `/tmp/seo41/` (seguían ahí).
+
+### Métricas generales (GSC, datos hasta 2026-12-03; el 12-02 y el 12-03 son preliminares)
+
+| Ventana | Clics | Impresiones | CTR | Posición |
+|---|---|---|---|---|
+| Últimos 28 d (11-06 → 12-03) | 3 | 524 | 0,6 % | 15,4 |
+| 28 d anteriores (10-09 → 11-05) | 6 | 229 | 2,6 % | 8,8 |
+| Últimos 7 d (11-27 → 12-03) | 1 | 196 | 0,5 % | 21,1 |
+| 7 d anteriores (11-20 → 11-26) | 1 | 112 | 0,9 % | 17,3 |
+
+- **28 d: 524 impresiones, récord (490 ayer), 2,3 veces los 28 d anteriores.** La semana sube un 75 % (196 contra 112). **El 12-03 (preliminar) tiene 51 impresiones, el mejor día del log**, pero en pos 26,5: mobile 29 imp en pos 40,8 contra desktop 21 en 7,9. Son queries lejanas y anonimizadas sobre páginas EN: corrección EN 11 imp en pos 20,9, evaluar un tutor EN 7 en pos 50, cobros EN 4 en 24, migración EN 4 en 60. Ninguna página perdió posición en sus queries propias.
+- Query de universidad (nota de costo EN): 15 imp en la semana en pos 1,1, sin clic. Sigue consolidada (criterio del #44). El clic de Italia del 12-02 no se repitió.
+- Otras queries visibles de la semana: "tutorial de evaluación de agente" 5 imp en pos 23,2; "auto-marked quizzes" 5 en pos 78; "download protection for courses" 3 en pos 17,7 (11 imp en 28 d, ver abajo); marcas de clientes ("apoyo escolar rv" pos 12–15, "sied" 27); la conversacional de equivalencias otra vez en pos 2 (12-03).
+- Países (12-03): USA 9 (pos 11,3), Argentina 4, México 3, Sri Lanka 3 y Turquía 2 en pos 1 (queries anonimizadas).
+
+### Revisión: evals ES (versión reorientada a educación, #22; releída el 11-15)
+
+- **Tres semanas con la versión nueva en el índice y no mejoró:** 23 imp en 28 d en pos 18,0 y 0 clics, todas desde España. La única query visible sigue siendo "tutorial de evaluación de agente": pos 25–27 del 11-18 al 11-19 y pos 22–28 del 11-23 al 12-03 (una sola vez en pos 10, el 12-01). Apareció una vez "ia para evaluación automática" en pos 49 (11-27). No apareció ninguna query sobre evaluar tutores o correctores, que era la condición para ajustar la primera línea.
+- **Diagnóstico:** de las seis notas del blog es la única sin un solo dato propio. Su ejemplo ("pasó de 71 sobre 100 a 84") es ilustrativo. El aprendizaje del 10-28 sigue vigente: ganan las páginas con evidencia propia. Además, la nota de corrección enlaza a evals ("calibrarlo contra juicio humano"), pero evals no enlazaba ni a la nota de corrección ni al caso, que tienen justo un eval real: un juez medido sobre 185 respuestas y un set de 115 correcciones manuales.
+- Evals EN: 9 imp en 28 d en pos 16,3, releída el 11-26. PerplexityBot la pidió el 12-02.
+
+### Cambios
+
+| # | URL | Qué cambió | Por qué (dato) | Hipótesis | Métrica a mirar | Revisión |
+|---|---|---|---|---|---|---|
+| 53 | `/blog/evals-para-agentes-de-ia/` + `/en/blog/evals-for-ai-agents/` | **Sección nueva "Un eval real: el corrector de Apoyo Escolar RV" / "A real eval: the Apoyo Escolar RV grader"**, entre "El juez, cuando hace falta" y "Cómo se usa". Tiene una tabla con los dos sets (185 respuestas pendientes de 12 ejercicios: la IA como juez dio veredictos opuestos para respuestas idénticas y afectó a 80 de 185 alumnos, el 43 %; 115 correcciones manuales: el motor con clave decidió 110, se abstuvo en 5 y acertó las 110) y tres lecciones: el juez se midió y no pasó (resolvía 24 de 25 veces, pero el veredicto cambiaba), los casos salieron de la operación (las 4 diferencias eran errores de la corrección manual) y los fallos son el material del set (`0,188 m` → 188 metros, `Rta: -3` sin signo). Links al caso y a la nota de corrección (ES y EN). **FAQ "¿Se puede usar un modelo para evaluar al agente?"**: una oración con el 43 % (entra al FAQPage). `updated: 2026-12-04` (dateModified, lastmod y llms.txt). **Sin datos nuevos**: todo sale de la nota de corrección y del caso, ya publicados. Title, meta, `answer` y H1 sin cambios. AR no se toca (noindex). | Evals ES: 23 imp en 28 d en pos 18 y 0 clics, estancada después de 3 semanas con la versión nueva en el índice. Era la única nota sin evidencia propia y no enlazaba a la nota de corrección, que sí enlaza hacia ella. | Google relee las dos notas en 1–2 semanas (evals ES se rastrea cada ~2–4 semanas). Con un caso medido, la nota pasa a ser citable para "cómo evaluar un agente/juez de IA" y sube de pos ~23 en su query hacia la página 1–2. El link de vuelta refuerza la nota de corrección ES, que cae desde el 11-06. | Rastreo de las 2 URLs; impresiones, posición y queries (28 d) de evals ES/EN, sobre todo "tutorial de evaluación de agente" y queries con "juez", "judge", "calibrar", "corrector"; impresiones de corrección ES (revisión 12-16); pedidos de bots de IA a evals en `bun run crawlers`. | 2026-12-18 |
+
+### Indexación (URL Inspection por la API)
+- Todas "Submitted and indexed" con canonical igual al propio: home 11-25, evals ES 11-15, evals EN 11-26, migración ES 11-13, **cobros ES 10-20 (45 días)**, corrección ES 11-20, SIED ES 12-02, Lu Apuntes 11-24.
+- Sitemap: 48 URLs, 0 errores, 0 advertencias, último download 12-04 02:04. Reenviado después del deploy.
+
+### Crawlers (`bun run crawlers 2`, 12-02 → 12-04)
+- `cf auth whoami` sin errores.
+- **ChatGPT-User abrió la home 3 veces el 12-03.** OAI-SearchBot sigue con protección EN (2 hoy). PerplexityBot otra vez la nota de costo EN (12-03). ClaudeBot sigue sin volver desde el 11-29. DuckAssistBot no repitió.
+- bingbot: 15 pedidos en 11 rutas (casos SIED y Apoyo Escolar RV, `/en/cases/`, protección EN, tutor ES, RAG EN hoy, `/ar/*`).
+- **Googlebot: solo 4 pedidos en 2 días (`/en/solutions/`)**, contra 22–24 en las corridas anteriores. Puede ser muestreo de la API de Cloudflare o un bache de rastreo. Se mira en la próxima corrida con 7 días.
+
+### Auditoría técnica
+- Crawl de producción: 48/48 URLs del sitemap con 200, canonical self, un H1, sin `noindex` y con JSON-LD que parsea. Evals ES/EN en producción con la sección nueva, JSON-LD válido y los 4 links nuevos en 200.
+
+### Envíos
+- Deploy por push a `main` (run 47330779979, ok). **IndexNow desde CI: 200 para 6 URLs** (evals ES/EN, `/blog/`, `/en/blog/` y lo que arrastra el lastmod).
+- Sitemap reenviado a GSC.
+- `request_indexing` sigue sin Chrome. **Si el dueño puede pedirlo a mano en GSC: cobros ES (45 días), migración ES (21 días, con el #48 sin leer) y ahora evals ES.**
+
+### Umbral alcanzado: "download protection for courses"
+- 11 imp en 28 d (umbral 10), pero el umbral pedía además estar en pos ≤ 15, y está en pos 17–19. El title EN ya dice "from downloading". No se toca la página de protección (consolidada): se vuelve a mirar si baja de pos 15.
+
+### Pendientes / hipótesis para próximas corridas
+- **12-10**: SERP real del hub (AR, profundidad 30). **12-14**: #48 (migración; mirar si sigue la subida de la ES y si Google la releyó) y #52 (casos). **12-16**: corrección ES (28 d después de la relectura del 11-20; mirar si el link nuevo desde evals ayuda). **12-18**: #53 (evals).
+- Ver si Googlebot vuelve a su ritmo normal (7 días en `bun run crawlers`), si ChatGPT-User sigue abriendo la home, si ClaudeBot vuelve y si algún bot de IA pide evals después del cambio.
+- Umbrales vigentes: "download protection for courses" pos ≤ 15 con 10+ imp; "venta de apuntes"/"vender apuntes digitales" 10 imp. No se persiguen "ai tuition management", "migrate from engrade pro", "auto-marked quizzes" ni "homework".
+- **Cada corrida:** `cf auth whoami` y después `bun run crawlers 7` (si sale muestreado, repetir con 2 días). GSC por la API directa con los scripts de `/tmp/seo41/`. Rendimiento mobile: audit de Agora.
+- **Para el dueño, en orden de impacto:** (1) links desde los sitios de los clientes hacia el caso o el hub; (2) Bing Webmaster Tools; (3) pedido manual de indexación de cobros ES, migración ES y evals ES (o Chrome con CDP para `request_indexing`); (4) `sameAs` con perfiles reales y autor con nombre; (5) el commit `6ce459f` con atribución y los montos de comisión de Hotmart en el pilar.
+- No tocar: evals ES/EN (#53, 12-18), casos (#52, 12-14), notas de corrección ES/EN (ES se mira el 12-16), migración ES/EN (12-14), cobros (contenido sin cambios hasta que Google la relea), nota de costo ES/EN (consolidada, criterio del #44), protección, redirecciones e índice de soluciones (consolidados), páginas de servicio de evaluación (cerradas).
+
+### Evolución desde el inicio del log
+
+| Corrida | Ventana 28 d | Clics | Impresiones | Posición |
+|---|---|---|---|---|
+| 1 (10-05) | 09-07 → 10-05 | 4 | ~85 | ~7 (90 d: 29,5) |
+| 2 (10-06) | 09-08 → 10-05 | 4 | 77 | 15,1 |
+| 6 (10-12) | 09-14 → 10-11 | 5 | 89 | 12,3 |
+| 11 (10-19) | 09-21 → 10-18 | 6 | 103 | 8,6 |
+| 13 (10-21) | 09-23 → 10-20 | 8 | 107 | 8,8 |
+| 16 (10-26) | 09-28 → 10-25 | 6 | 119 | 9,3 |
+| 20 (10-30) | 10-02 → 10-29 | 7 | 158 | 7,9 |
+| 22 (11-03) | 10-06 → 11-02 | 7 | 182 | ~7,0 |
+| 24 (11-05) | 10-08 → 11-04 | 6 | 214 | 8,8 (6,9 sin el 11-04) |
+| 26 (11-09) | 10-12 → 11-08 | 5 | 248 | 8,4 (6,8 sin el 11-04) |
+| 28 (11-11) | 10-14 → 11-10 | 4 | 272 | 8,4 (7,0 sin el 11-04) |
+| 30 (11-13) | 10-16 → 11-12 | 4 | 295 | 8,5 (7,2 sin el 11-04) |
+| 31 (11-16) | 10-19 → 11-15 | 3 | 328 | 8,3 (7,1 sin el 11-04) |
+| 32 (11-17) | 10-20 → 11-16 | 3 | 346 | 8,6 (7,5 sin el 11-04) |
+| 33 (11-18) | 10-21 → 11-17 | 2 | 362 | 8,8 (7,7 sin el 11-04) |
+| 34 (11-19) | 10-22 → 11-18 | 2 | 370 | 8,7 (7,7 sin el 11-04) |
+| 35 (11-20) | 10-23 → 11-19 | 2 | 380 | 9,2 (8,3 sin el 11-04) |
+| 36 (11-23) | 10-26 → 11-22 | 3 | 398 | 9,6 |
+| 37 (11-24) | 10-27 → 11-23 | 2 | 408 | 10,3 |
+| 38 (11-25) | 10-28 → 11-24 | 2 | 409 | 10,6 |
+| 39 (11-26) | 10-29 → 11-25 | 2 | 412 | 10,7 |
+| 40 (11-27) | 10-30 → 11-26 | 2 | 419 | 11,9 |
+| 41 (11-30) | 11-02 → 11-29 | 2 | 478 | 13,8 |
+| 42 (12-01) | 11-03 → 11-30 | 2 | 480 | 14,2 |
+| 43 (12-02) | 11-04 → 12-01 | 2 | 489 | 14,0 |
+| 44 (12-03) | 11-05 → 12-02 | 3 | 490 | 13,9 |
+| 45 (12-04) | 11-06 → 12-03 | 3 | 524 | 15,4 |
