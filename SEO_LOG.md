@@ -3477,7 +3477,7 @@ GSC salió entero de la API directa con los scripts de `/tmp/seo41/` (seguían a
 
 - **28 d: 524 impresiones, récord (490 ayer), 2,3 veces los 28 d anteriores.** La semana sube un 75 % (196 contra 112). **El 12-03 (preliminar) tiene 51 impresiones, el mejor día del log**, pero en pos 26,5: mobile 29 imp en pos 40,8 contra desktop 21 en 7,9. Son queries lejanas y anonimizadas sobre páginas EN: corrección EN 11 imp en pos 20,9, evaluar un tutor EN 7 en pos 50, cobros EN 4 en 24, migración EN 4 en 60. Ninguna página perdió posición en sus queries propias.
 - Query de universidad (nota de costo EN): 15 imp en la semana en pos 1,1, sin clic. Sigue consolidada (criterio del #44). El clic de Italia del 12-02 no se repitió.
-- Otras queries visibles de la semana: "tutorial de evaluación de agente" 5 imp en pos 23,2; "auto-marked quizzes" 5 en pos 78; "download protection for courses" 3 en pos 17,7 (11 imp en 28 d, ver abajo); marcas de clientes ("apoyo escolar rv" pos 12–15, "sied" 27); la conversacional de equivalencias otra vez en pos 2 (12-03).
+- Otras queries visibles de la semana: "tutorial de evaluación de agente" 5 imp en pos 23,2; "auto-marked quizzes" 5 en pos 78; "download protection for courses" 3 en pos 17,7 (10 imp en 28 d, ver abajo); marcas de clientes ("apoyo escolar rv" pos 12–15, "sied" 27); la conversacional de equivalencias otra vez en pos 2 (12-03).
 - Países (12-03): USA 9 (pos 11,3), Argentina 4, México 3, Sri Lanka 3 y Turquía 2 en pos 1 (queries anonimizadas).
 
 ### Revisión: evals ES (versión reorientada a educación, #22; releída el 11-15)
@@ -3511,7 +3511,7 @@ GSC salió entero de la API directa con los scripts de `/tmp/seo41/` (seguían a
 - `request_indexing` sigue sin Chrome. **Si el dueño puede pedirlo a mano en GSC: cobros ES (45 días), migración ES (21 días, con el #48 sin leer) y ahora evals ES.**
 
 ### Umbral alcanzado: "download protection for courses"
-- 11 imp en 28 d (umbral 10), pero el umbral pedía además estar en pos ≤ 15, y está en pos 17–19. El title EN ya dice "from downloading". No se toca la página de protección (consolidada): se vuelve a mirar si baja de pos 15.
+- 10 imp en 28 d en pos 19,1 (umbral 10), pero el umbral pedía además estar en pos ≤ 15. El title EN ya dice "from downloading". No se toca la página de protección (consolidada): se vuelve a mirar si baja de pos 15.
 
 ### Pendientes / hipótesis para próximas corridas
 - **12-10**: SERP real del hub (AR, profundidad 30). **12-14**: #48 (migración; mirar si sigue la subida de la ES y si Google la releyó) y #52 (casos). **12-16**: corrección ES (28 d después de la relectura del 11-20; mirar si el link nuevo desde evals ayuda). **12-18**: #53 (evals).
