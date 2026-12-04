@@ -4,7 +4,7 @@ seoTitle: "Evals para agentes de IA en educación: guía práctica — Vantalogi
 description: "Qué es un set de evaluación para un tutor, un asistente o un corrector con IA, cómo se arma con preguntas reales de alumnos y cómo se usa para detectar que la calidad bajó antes de que se queje una cohorte."
 answer: "Un eval es un conjunto de casos reales —preguntas de alumnos, entregas, consultas— con su respuesta correcta escrita al lado, que se corre automáticamente en cada cambio del agente. Con treinta a cien casos alcanza para empezar. Es lo único que convierte «parece que anda mejor» en un número comparable, y sin eso cada cambio de prompt es una apuesta a ciegas."
 date: 2026-07-22
-updated: 2026-10-14
+updated: 2026-12-04
 cluster: confiabilidad
 industry: edtech-y-plataformas-educativas
 useCases:
@@ -21,7 +21,7 @@ faq:
   - question: "¿Cuántos casos necesito para empezar?"
     answer: "Treinta alcanzan para detectar regresiones grandes; cien dan una señal estable. Importa más la distribución que el número: si el 40% de las preguntas reales de los alumnos son sobre fechas de entrega y acceso a las clases, ese 40% tiene que estar representado. Un set de doscientos casos mal distribuidos mide peor que uno de cuarenta bien armado."
   - question: "¿Se puede usar un modelo para evaluar al agente?"
-    answer: "Sí, y es la práctica habitual para criterios difíciles de codificar, como el tono o si la respuesta contestó la pregunta. Pero el juez hay que calibrarlo contra juicio humano sobre una muestra antes de confiar en él: un juez no calibrado tiene sus propios sesgos y te da un número que se mueve sin que el agente haya cambiado."
+    answer: "Sí, y es la práctica habitual para criterios difíciles de codificar, como el tono o si la respuesta contestó la pregunta. Pero el juez hay que calibrarlo contra juicio humano sobre una muestra antes de confiar en él: un juez no calibrado tiene sus propios sesgos y te da un número que se mueve sin que el agente haya cambiado. En una medición nuestra sobre 185 respuestas reales de alumnos, un modelo usado como juez dio veredictos opuestos para respuestas idénticas y afectó al 43 % de los alumnos."
   - question: "¿Cada cuánto hay que actualizar el set?"
     answer: "Cada vez que aparece un caso que el agente falló en producción. Ese es el ciclo: el caso fallado entra al set con su respuesta correcta, se corrige el sistema, el caso queda para siempre como prueba de regresión. En un despliegue activo son entre dos y diez casos nuevos por mes."
 ---
@@ -87,6 +87,21 @@ Funciona, pero hay una condición: hay que calibrarlo. Tomá veinte casos, que l
 Un juez no calibrado es peor que no tener juez, porque da una cifra que parece objetiva.
 
 La [corrección asistida por IA](/soluciones/edtech-y-plataformas-educativas/correccion-asistida/) es el mismo problema visto desde el otro lado: ahí el modelo es el juez y lo que se evalúa es la entrega del alumno. Se calibra igual, contra la nota del docente, criterio por criterio de la rúbrica, y la distancia entre el borrador y la nota final es la métrica que dice si se puede ampliar a otra materia.
+
+## Un eval real: el corrector de Apoyo Escolar RV
+
+En [Apoyo Escolar RV](/casos/apoyo-escolar-rv/), una academia con más de 22.000 estudiantes, había 5.563 respuestas de desarrollo sin corregir. Antes de poner un corrector en producción lo medimos con dos sets de casos reales. El primero descartó un enfoque y el segundo aprobó el otro. Los números completos están en [lo que medimos en 5.563 respuestas reales](/blog/correccion-automatica-de-cuestionarios-con-ia/).
+
+| Set | De dónde salió | Qué mostró |
+|---|---|---|
+| 185 respuestas pendientes de 12 ejercicios | La cola real de corrección | Con la IA dictaminando cada respuesta, 80 de 185 alumnos (43 %) recibieron un veredicto opuesto al de otro alumno con la misma respuesta |
+| 115 correcciones manuales | Notas que la docente ya había puesto | El motor que compara contra una clave decidió 110, se abstuvo en 5 y acertó las 110 |
+
+Tres cosas de este caso valen para cualquier eval:
+
+- **El juez se midió antes de confiar en él, y no pasó.** El modelo resolvía bien el ejercicio (24 de 25 veces), pero su veredicto cambiaba entre llamadas para respuestas idénticas. Sin el set de 185, ese corrector habría llegado a producción.
+- **Los casos salieron de la operación.** Las 115 correcciones manuales ya existían y no hubo que inventar ninguna. Las 4 diferencias con la nota manual resultaron ser errores de la corrección manual: un buen set también audita a las personas.
+- **Los fallos son el material del set.** Los tests cazaron dos errores propios antes de producción: `0,188 m` leído como 188 metros y `Rta: -3` perdiendo el signo. Son justo el tipo de caso que se queda como prueba de regresión.
 
 ## Cómo se usa
 

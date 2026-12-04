@@ -4,7 +4,7 @@ seoTitle: "Evals for AI agents in education: a practical guide — Vantalogics"
 description: "What an evaluation set for an AI tutor, assistant or grader is, how to build one from real student questions, and how to use it to catch a quality drop before a cohort complains."
 answer: "An eval is a set of real cases — student questions, submissions, requests — with the correct answer written beside each, run automatically on every change to the agent. Thirty to a hundred cases is enough to start. It's the only thing that turns \"it seems better\" into a comparable number, and without it every prompt change is a blind bet."
 date: 2026-07-22
-updated: 2026-10-14
+updated: 2026-12-04
 cluster: confiabilidad
 industry: edtech-y-plataformas-educativas
 useCases:
@@ -21,7 +21,7 @@ faq:
   - question: "How many cases do I need to start?"
     answer: "Thirty is enough to catch large regressions; a hundred gives a stable signal. Distribution matters more than count: if 40% of real student questions are about due dates and access to classes, that 40% has to be represented. A badly distributed set of two hundred measures worse than a well-built set of forty."
   - question: "Can a model evaluate the agent?"
-    answer: "Yes, and it's standard practice for criteria that are hard to encode, like tone or whether the answer addressed the question. But the judge has to be calibrated against human judgement on a sample before you trust it. An uncalibrated judge carries its own biases and hands you a number that moves without the agent changing."
+    answer: "Yes, and it's standard practice for criteria that are hard to encode, like tone or whether the answer addressed the question. But the judge has to be calibrated against human judgement on a sample before you trust it. An uncalibrated judge carries its own biases and hands you a number that moves without the agent changing. In one of our measurements on 185 real student answers, a model used as a judge gave opposite verdicts for identical answers and affected 43% of students."
   - question: "How often should the set be updated?"
     answer: "Every time a case fails in production. That's the cycle: the failed case enters the set with its correct answer, the system gets fixed, and the case stays forever as a regression test. On an active deployment that's two to ten new cases a month."
 ---
@@ -87,6 +87,21 @@ It works, with one condition: it has to be calibrated. Take twenty cases, have a
 An uncalibrated judge is worse than no judge, because it produces a figure that looks objective.
 
 [AI-assisted grading](/en/solutions/edtech-and-learning-platforms/assisted-grading/) is the same problem seen from the other side: there the model is the judge and what's being evaluated is the student's submission. It's calibrated the same way, against the teacher's grade, criterion by criterion of the rubric, and the distance between the draft and the final grade is the metric that says whether it can be extended to another subject.
+
+## A real eval: the Apoyo Escolar RV grader
+
+At [Apoyo Escolar RV](/en/cases/apoyo-escolar-rv/), an academy with more than 22,000 students, there were 5,563 ungraded open answers. Before putting a grader into production we measured it with two sets of real cases. The first ruled out one approach and the second approved the other. The full numbers are in [what we measured on 5,563 real answers](/en/blog/automatic-quiz-grading-with-ai/).
+
+| Set | Where it came from | What it showed |
+|---|---|---|
+| 185 pending answers from 12 exercises | The real grading queue | With the AI ruling on each answer, 80 of 185 students (43%) got the opposite verdict to another student with the same answer |
+| 115 manual gradings | Grades the teacher had already given | The engine that compares against an answer key decided 110, abstained on 5 and got all 110 right |
+
+Three things from this case apply to any eval:
+
+- **The judge was measured before anyone trusted it, and it failed.** The model solved the exercise well (24 times out of 25), but its verdict changed between calls for identical answers. Without the set of 185, that grader would have reached production.
+- **The cases came from the operation.** The 115 manual gradings already existed and none had to be made up. The 4 differences from the manual grade turned out to be errors in the manual grading: a good set audits people too.
+- **Failures are what the set is made of.** The tests caught two of our own bugs before production: `0,188 m` read as 188 metres and `Rta: -3` losing its sign. Those are exactly the kind of case that stays as a regression test.
 
 ## Using it
 
