@@ -6,7 +6,7 @@ answer: "An education platform of your own is your academy with your brand, your
 nav: "Education platforms"
 order: 0
 serviceType: "Custom education platform and online academy development"
-updated: 2026-10-20
+updated: 2026-12-07
 translationOf: index
 cases:
   - apoyo-escolar-rv
@@ -21,7 +21,7 @@ faq:
   - question: "Can you stop students from sharing accounts or downloading the videos?"
     answer: "Not 100%. No platform can prevent a screen recording. What you can do is close off easy downloads with streamed video and expiring links, limit simultaneous sessions per account, and stamp the buyer's details on every PDF, so that any copy in circulation points back to its source."
   - question: "Do I need a large academy to have my own platform?"
-    answer: "No. We build platforms for every stage. If you are just starting, we begin with the essentials to sell and teach (catalog, payments, video and progress) and the platform grows with the business: assessments, certificates, more payment methods, AI. Lu Apuntes, for example, sells six study guides to more than 600 students from its own platform: you do not need thousands of students for it to make sense."
+    answer: "No. We build platforms for every stage. If you are just starting, we begin with the essentials to sell and teach (catalog, payments, video and progress) and the platform grows with the business: assessments, certificates, more payment methods, AI. Lu Apuntes, for example, sells nine study guides to more than 600 students from its own platform: you do not need thousands of students for it to make sense."
   - question: "I already use Moodle. What do you do with it?"
     answer: "It depends on what is holding you back. If Moodle works for the academic side but falls short on sales or on the student experience on mobile, we build that layer and integrate it. If it no longer delivers, we migrate users, enrollments and grades to a platform of your own. Moodle exports more data than any course platform, so it is one of the cleanest migrations."
   - question: "Are the code and data owned by the academy?"
@@ -45,7 +45,7 @@ There is no fixed package. Each platform is built with the modules the business 
 | Video and progress | Streamed lessons, resume where you left off, progress per lesson and per course | [Academia Dr. La Rosa](/en/cases/academia-dr-la-rosa/): 154 lessons in the main course |
 | Assessments | Self-assessments, quizzes and assignments with teacher feedback | 14 self-assessments at Academia Dr. La Rosa; graded assignments at Apoyo Escolar RV |
 | Certificates | Certification on completing a program, with the details the institution needs | [Academia SIED](/en/cases/academia-sied/): continuing medical education |
-| Reading material | Personal library and a custom viewer designed for studying on a phone | Lu Apuntes: 1,147 pages of study guides |
+| Reading material | Personal library and a custom viewer designed for studying on a phone | Lu Apuntes: 1,440 pages of study guides ([how to sell study notes online](/en/education-platforms/sell-study-notes-online/)) |
 | Support | Questions to the teacher, WhatsApp groups per course, an AI assistant over the material | Apoyo Escolar RV |
 | Multi-device access | Phone, computer and TV with the same account and the same progress | Academia Dr. La Rosa |
 

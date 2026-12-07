@@ -6,7 +6,7 @@ answer: "For a student to get the course as soon as they pay, with nobody checki
 nav: "Payments and access"
 order: 3
 serviceType: "Payments and automatic access for online academies"
-updated: 2026-10-20
+updated: 2026-12-07
 translationOf: cobros-y-acceso
 cases:
   - apoyo-escolar-rv
@@ -122,7 +122,7 @@ With access separate from payment, every situation has its place:
 - **Migrated students**: each purchase from the previous platform comes in with 12 months of access from the original enrollment date. The details are in [how to migrate an academy](/en/education-platforms/migration/).
 - **Manually granted access**: the administrator picks the expiry date and the record shows it did not come from a payment.
 - **Moving to a higher plan**: the student pays only the difference and the new purchase inherits the expiry date of the original.
-- **Content with a retirement date**: at Lu Apuntes, when a study guide stops being sold, it also stops being shown to those who had it.
+- **Content that is retired**: at Lu Apuntes, archiving a set of notes takes it off sale and existing buyers keep reading it. Only notes with an expiry date stop being readable, and the product page shows that date before payment. How that sale works end to end is in [how to sell study notes online](/en/education-platforms/sell-study-notes-online/).
 
 ## Expiry and renewals
 

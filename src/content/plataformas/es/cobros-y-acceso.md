@@ -6,7 +6,7 @@ answer: "Para que el alumno tenga su curso apenas paga y nadie revise comprobant
 nav: "Cobros y acceso"
 order: 3
 serviceType: "Cobros y acceso automático para academias online"
-updated: 2026-10-20
+updated: 2026-12-07
 cases:
   - apoyo-escolar-rv
   - lu-apuntes
@@ -121,7 +121,7 @@ Con el acceso separado del pago, cada situación tiene su lugar:
 - **Alumnos migrados**: cada compra de la plataforma anterior entra con 12 meses de acceso desde la fecha de inscripción original. Los detalles están en [cómo migrar una academia](/plataformas-educativas/migracion/).
 - **Accesos dados a mano**: el administrador elige la fecha de vencimiento y queda registrado que no vino de un pago.
 - **Pasar a un plan superior**: el alumno paga solo la diferencia y la compra nueva hereda la fecha de vencimiento de la original.
-- **Contenido con fecha de baja**: en Lu Apuntes, cuando un apunte deja de venderse, deja de mostrarse también a quien lo tenía.
+- **Contenido que se retira**: en Lu Apuntes, archivar un apunte lo saca de la venta y quien lo compró lo sigue leyendo. Solo un apunte con fecha de vencimiento deja de leerse, y la ficha muestra esa fecha antes de pagar. Cómo funciona esa venta de punta a punta está en [cómo vender apuntes online](/plataformas-educativas/vender-apuntes-online/).
 
 ## Vencimientos y renovaciones
 

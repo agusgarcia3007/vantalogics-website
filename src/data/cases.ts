@@ -143,14 +143,14 @@ export const CASES: CaseStudy[] = [
         },
       },
       {
-        value: "6",
+        value: "9",
         label: {
           es: "apuntes disponibles",
           en: "study-note products available",
         },
       },
       {
-        value: { es: "1.147", en: "1,147" },
+        value: { es: "1.440", en: "1,440" },
         label: {
           es: "páginas de contenido",
           en: "pages of study content",
@@ -171,11 +171,15 @@ export const CASES: CaseStudy[] = [
       es: "Cobra solo por transferencia: cada orden tiene su propia cuenta virtual y el apunte se habilita cuando entra el dinero, sin revisar comprobantes. Cada cuenta tiene una sola sesión activa, para que no se comparta.",
       en: "It only takes bank transfers: every order gets its own virtual account and the notes unlock when the money arrives, with no receipts to check. Each account has a single active session so it cannot be shared.",
     },
-    updated: "2026-11-30",
-    guides: ["cobros-y-acceso", "proteccion-de-contenido"],
+    updated: "2026-12-07",
+    guides: [
+      "vender-apuntes-online",
+      "cobros-y-acceso",
+      "proteccion-de-contenido",
+    ],
     period: {
-      es: "Producto revisado en sep. 2026",
-      en: "Product reviewed Sep 2026",
+      es: "Producto revisado en dic. 2026",
+      en: "Product reviewed Dec 2026",
     },
     href: {
       es: "https://luapuntes.com/",

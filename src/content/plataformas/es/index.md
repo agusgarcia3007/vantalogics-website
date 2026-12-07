@@ -6,7 +6,7 @@ answer: "Una plataforma educativa propia es tu academia con tu marca, tus alumno
 nav: "Plataformas educativas"
 order: 0
 serviceType: "Desarrollo de plataformas educativas y academias online a medida"
-updated: 2026-10-20
+updated: 2026-12-07
 cases:
   - apoyo-escolar-rv
   - lu-apuntes
@@ -20,7 +20,7 @@ faq:
   - question: "¿Se puede evitar que compartan la cuenta o descarguen los videos?"
     answer: "Evitarlo al 100% no. Ninguna plataforma impide una grabación de pantalla. Lo que sí se puede es cerrar la descarga fácil con video por streaming y enlaces que vencen, limitar las sesiones simultáneas por cuenta y estampar en cada PDF los datos de quien lo compró, para que cualquier copia que circule identifique a su origen."
   - question: "¿Tengo que tener una academia grande para tener plataforma propia?"
-    answer: "No. Armamos plataformas para cada etapa. Si estás arrancando, empezamos con lo esencial para vender y dar clases —catálogo, cobro, video y progreso— y la plataforma crece con el negocio: evaluaciones, certificados, más medios de pago, IA. Lu Apuntes, por ejemplo, vende seis apuntes a más de 600 estudiantes desde su propia plataforma: no hacen falta miles de alumnos para que tenga sentido."
+    answer: "No. Armamos plataformas para cada etapa. Si estás arrancando, empezamos con lo esencial para vender y dar clases —catálogo, cobro, video y progreso— y la plataforma crece con el negocio: evaluaciones, certificados, más medios de pago, IA. Lu Apuntes, por ejemplo, vende nueve apuntes a más de 600 estudiantes desde su propia plataforma: no hacen falta miles de alumnos para que tenga sentido."
   - question: "Ya uso Moodle, ¿qué hacen con eso?"
     answer: "Depende de qué te frena. Si Moodle funciona para lo académico pero falla en la venta o en la experiencia del alumno en el celular, construimos esa capa y la integramos. Si ya no rinde, migramos usuarios, inscripciones y calificaciones a una plataforma propia. Moodle exporta más datos que cualquier plataforma de cursos, así que es de las migraciones más limpias."
   - question: "¿El código y los datos quedan a nombre de la academia?"
@@ -44,7 +44,7 @@ No hay un paquete fijo. Cada plataforma se arma con los módulos que el negocio 
 | Video y progreso | Clases por streaming, retomar donde se dejó, avance por clase y por curso | [Academia Dr. La Rosa](/casos/academia-dr-la-rosa/): 154 clases en el curso principal |
 | Evaluaciones | Autoevaluaciones, cuestionarios y entregas con devolución del docente | 14 autoevaluaciones en Academia Dr. La Rosa; entregas corregidas en Apoyo Escolar RV |
 | Certificados | Certificación al terminar un programa, con los datos que la institución necesita | [Academia SIED](/casos/academia-sied/): educación médica continua |
-| Lectura de material | Biblioteca personal y visor propio pensado para estudiar desde el celular | Lu Apuntes: 1.147 páginas de apuntes |
+| Lectura de material | Biblioteca personal y visor propio pensado para estudiar desde el celular | Lu Apuntes: 1.440 páginas de apuntes ([cómo vender apuntes online](/plataformas-educativas/vender-apuntes-online/)) |
 | Acompañamiento | Consultas al docente, grupos de WhatsApp por curso, asistente de IA sobre el material | Apoyo Escolar RV |
 | Acceso multidispositivo | Celular, computadora y TV con la misma cuenta y el mismo progreso | Academia Dr. La Rosa |
 
