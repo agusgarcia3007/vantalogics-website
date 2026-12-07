@@ -3552,3 +3552,98 @@ GSC salió entero de la API directa con los scripts de `/tmp/seo41/` (seguían a
 | 43 (12-02) | 11-04 → 12-01 | 2 | 489 | 14,0 |
 | 44 (12-03) | 11-05 → 12-02 | 3 | 490 | 13,9 |
 | 45 (12-04) | 11-06 → 12-03 | 3 | 524 | 15,4 |
+
+---
+
+## 2026-12-07 — Corrida 46
+
+GSC salió entero de la API directa con los scripts de `/tmp/seo41/` (seguían ahí).
+
+### Métricas generales (GSC, datos hasta 2026-12-06; el 12-05 y el 12-06 son preliminares)
+
+| Ventana | Clics | Impresiones | CTR | Posición |
+|---|---|---|---|---|
+| Últimos 28 d (11-09 → 12-06) | 3 | 562 | 0,5 % | 16,2 |
+| 28 d anteriores (10-12 → 11-08) | 5 | 248 | 2,0 % | 8,4 |
+| Últimos 7 d (11-30 → 12-06) | 1 | 185 | 0,5 % | 19,1 |
+| 7 d anteriores (11-23 → 11-29) | 0 | 150 | 0 % | 21,1 |
+
+- **28 d: 562 impresiones, récord (524 en la corrida 45), 2,3 veces los 28 d anteriores.** La semana sube un 23 %. Los clics no acompañan: 3 contra 5. El pico del 12-03 (52 imp) no se sostuvo: 26, 22 y 16 los tres días siguientes.
+- Query de universidad (nota de costo EN): 16 imp en la semana en pos 1,1, sin clic (58 en 28 d en pos 2,1).
+- **Corrección ES se recupera: 8 imp en pos 9,2 en la semana, contra 2 la anterior.** Se evalúa el 12-16.
+- Migración ES: 10 imp (5 la anterior), en pos 21,7 por "como migrar una membresia a otra plataforma" (2 en pos 84). Protección ES: 10 (7 la anterior), con "como proteger el contenido de una membresia" en pos 83. La palabra "membresía" aparece en dos guías, pero a más de 80 posiciones. Se anota, no se actúa.
+- "download protection for courses": 11 imp en 28 d en pos 18,9. El umbral pide pos ≤ 15.
+- **Familia "vender apuntes" → caso Lu Apuntes: 7 imp en 28 d en pos 8–10** ("venta de apuntes" 4, "venta de apuntes universitarios" 2, "vender apuntes online" 1), dos de ellas el 12-06 desde Argentina. Ver #54.
+- Dispositivo (7 d): desktop 98 imp en pos 15,0, mobile 84 en 24,5.
+
+### Cambios
+
+| # | URL | Qué cambió | Por qué (dato) | Hipótesis | Métrica a mirar | Revisión |
+|---|---|---|---|---|---|---|
+| 54 | `/plataformas-educativas/vender-apuntes-online/` + `/en/education-platforms/sell-study-notes-online/` (nuevas, `order: 4`) | Guía answer-first con evidencia de Lu Apuntes: cuatro formas de vender, la ficha, una cuenta virtual por compra, lectura sin descarga con los datos del comprador, tabla de fallas en el celular (hojas de ~2 GB de memoria por imágenes de Canva, 10 s de espera al abrir, 54 MB bajados en cinco minutos para un apunte de 12,5 MB), diferencia entre vencer, archivar y actualizar, seis pruebas y 6 FAQ. Sin precios y sin recomendar competidores. Service, WebPage, BreadcrumbList y FAQPage. La enlazan el hub, cobros, migración, protección, `/soluciones/`, `/casos/` y el caso Lu Apuntes (7 páginas por idioma). | La familia "vender apuntes" aparece en pos 8–10 con el caso, que no responde esa intención. **El umbral de 10 imp no se alcanzó (7 en 28 d, 8 en total) y se actúa igual**: la última página nueva es del 10-20, las guías nuevas con evidencia propia son lo que trajo impresiones sin marca, y la guía no altera el texto de las páginas en ventana. SERP (web search US): landings de Sellfy y Payhip y notas sobre Wuolah; la respuesta generada dice que las fuentes "no explican cómo evitar que alguien redistribuya el PDF" ni detallan el cobro por transferencia. | Se indexa en 1–3 días (como #4, #25 y #32) y en 3–4 semanas reemplaza al caso en esas queries, con más variantes ("vender apuntes en pdf", "plataforma para vender apuntes"). Riesgo: que se quede sin demanda, como cobros. | Indexación de las 2 URLs; impresiones, posición y queries con "apuntes"/"notes"; si el caso y la guía se pisan en la misma query. | Indexación 12-10; rendimiento 2027-01-04 |
+| 55 | `/casos/lu-apuntes/` + EN, hub ES/EN | **Datos vencidos corregidos contra luapuntes.com**: 6 → 9 apuntes y 1.147 → 1.440 páginas (suma de las 9 fichas públicas). "Producto revisado en dic. 2026". El caso suma la guía nueva como primera tarjeta. `updated: 2026-12-07`. | El sitio del cliente muestra 9 apuntes y 1.440 páginas. Es un error de datos, así que se corrige aunque los casos estén en ventana (#52). El párrafo de entrada del #52 no cambia. | Ninguna grande sobre tráfico. | Relectura de las 4 URLs. El #52 se lee el 12-14 sabiendo que Lu Apuntes cambió hoy. | 2026-12-14 |
+| 56 | `/plataformas-educativas/cobros-y-acceso/` + EN | **Afirmación falsa corregida**: decía que cuando un apunte deja de venderse también deja de mostrarse a quien lo tenía. En el código (`isSellable` / `isReadable`, commit `6720711` del 2026-08-12) archivar lo saca de la venta y quien lo compró lo sigue leyendo; solo el vencimiento corta la lectura. Link a la guía nueva. `updated: 2026-12-07`. | Error encontrado al verificar los datos del #54. Estaba publicado desde el 10-20. | El `lastmod` nuevo puede hacer que Google relea cobros ES (48 días sin rastreo), aunque con migración ES no alcanzó. | Rastreo de cobros ES. | 2026-12-14 |
+
+- Evidencia del #54, verificada en el repo de Lu Apuntes: `5215113` y `1c1194b` (imágenes de Canva), `2c8703f` (10 s del manifest), `120a90f` (54 MB en cinco minutos), `e55968a` (vencimientos en segundo plano), `c36fc47` (búsqueda), `d12c85b` (lectura vertical), `d879ae3` (copia con marca desde el panel), `4680e82` y `9b27649` (no prometer acceso de por vida), `lib/watermark.ts` (nombre, documento y celular). No se publica el pedido impreso con imprentas (beta).
+
+### Indexación (URL Inspection por la API)
+- Antes del deploy, 16 URLs inspeccionadas, todas "Submitted and indexed" con canonical propio: **home y Lu Apuntes ES 12-04**, SIED ES 12-02, nota de costo EN 11-29, protección ES 11-27, Apoyo Escolar RV, evals EN y hub EN 11-26, corrección EN y Lu Apuntes EN 11-25, Dr. La Rosa 11-24, corrección ES 11-20, hub ES 11-18, **evals ES 11-15 (el #53 sigue sin leer)**, migración ES 11-13, cobros ES 10-20.
+- Casos ES releídos después del #52: SIED y Lu Apuntes.
+- Guía nueva justo después del deploy: ES "URL is unknown to Google", EN "Discovered - currently not indexed". Es lo esperable a minutos de publicar.
+
+### Crawlers (`bun run crawlers 7`, muestreado; `bun run crawlers 2`, 12-05 → 12-07)
+- `cf auth whoami` sin errores.
+- OAI-SearchBot sigue con protección EN (2 hoy). PerplexityBot: nota de costo EN (12-06). ChatGPT-User, ClaudeBot y DuckAssistBot: nada en 2 días. Ningún bot de IA pidió evals después del #53.
+- bingbot: 21 pedidos en 11 rutas (protección EN, migración EN, RAG EN, `/soluciones/`, `/ar/*`).
+- **Googlebot: 4 pedidos en 2 días y ninguno a una página**, igual de bajo que en la corrida 45. URL Inspection muestra rastreos del 12-04, así que no hay bloqueo. No se puede distinguir un bache de rastreo del muestreo de Cloudflare.
+
+### Auditoría técnica
+- Crawl de producción antes (48/48) y después (50/50) del deploy: 200, canonical self, un H1, sin `noindex` y con JSON-LD que parsea. Sin links internos rotos en el build. robots.txt permite a los bots de IA. llms.txt incluye la guía nueva.
+- Guía nueva ES en 390×844: sin overflow horizontal, CLS 0, 0 KB de JS. LCP sin dato en esta medición.
+- SERP real de OpenSEO (AR, profundidad 10) para "vender apuntes online" y "venta de apuntes universitarios": sin filas propias. Es la línea de base del #54.
+
+### Envíos
+- Deploy por push a `main` (commit `8a398f1`, run 47816709907, ok). **IndexNow desde CI: 200 para 10 URLs** (guía nueva, hub, cobros, caso Lu Apuntes e índice de casos, ES y EN).
+- Sitemap reenviado a GSC (50 URLs).
+- El hub no tiene `request_indexing`. **Si el dueño puede pedirlo a mano en GSC: la guía nueva ES, cobros ES (48 días), migración ES (24 días) y evals ES.**
+
+### Pendientes / hipótesis para próximas corridas
+- **12-08**: indexación de la guía nueva. **12-10**: SERP real del hub (AR, profundidad 30). **12-14**: #48 (migración), #52 (casos), #55 y #56. **12-16**: corrección ES. **12-18**: #53 (evals). **2027-01-04**: rendimiento del #54.
+- **Revisar una vez por mes los datos de los 4 casos contra los sitios de los clientes.** Hoy solo se revisó Lu Apuntes: faltan Apoyo Escolar RV, Dr. La Rosa y SIED (después del 12-14).
+- Umbrales vigentes: "download protection for courses" pos ≤ 15 con 10+ imp. Se cierra el de "vender apuntes" (#54). Se anotan las queries con "membresía" (pos 80+). No se persiguen "ai tuition management", "migrate from engrade pro", "auto-marked quizzes" ni "homework".
+- **Cada corrida:** `cf auth whoami` y después `bun run crawlers 7` (si sale muestreado, repetir con 2 días). GSC por la API directa con los scripts de `/tmp/seo41/`. Rendimiento mobile: audit de Agora.
+- **Para el dueño, en orden de impacto:** (1) links desde los sitios de los clientes hacia el caso o el hub; (2) Bing Webmaster Tools; (3) pedido manual de indexación de las 4 URLs de arriba; (4) `sameAs` con perfiles reales y autor con nombre; (5) el commit `6ce459f` con atribución y los montos de comisión de Hotmart en el pilar.
+- No tocar: guía de apuntes (#54), cobros (#56), casos (#52 y #55), evals ES/EN (#53, 12-18), notas de corrección ES/EN (12-16), migración ES/EN (12-14), nota de costo ES/EN (consolidada, criterio del #44), protección, redirecciones e índice de soluciones (consolidados), páginas de servicio de evaluación (cerradas).
+
+### Evolución desde el inicio del log
+
+| Corrida | Ventana 28 d | Clics | Impresiones | Posición |
+|---|---|---|---|---|
+| 1 (10-05) | 09-07 → 10-05 | 4 | ~85 | ~7 (90 d: 29,5) |
+| 2 (10-06) | 09-08 → 10-05 | 4 | 77 | 15,1 |
+| 6 (10-12) | 09-14 → 10-11 | 5 | 89 | 12,3 |
+| 11 (10-19) | 09-21 → 10-18 | 6 | 103 | 8,6 |
+| 13 (10-21) | 09-23 → 10-20 | 8 | 107 | 8,8 |
+| 16 (10-26) | 09-28 → 10-25 | 6 | 119 | 9,3 |
+| 20 (10-30) | 10-02 → 10-29 | 7 | 158 | 7,9 |
+| 22 (11-03) | 10-06 → 11-02 | 7 | 182 | ~7,0 |
+| 24 (11-05) | 10-08 → 11-04 | 6 | 214 | 8,8 (6,9 sin el 11-04) |
+| 26 (11-09) | 10-12 → 11-08 | 5 | 248 | 8,4 (6,8 sin el 11-04) |
+| 28 (11-11) | 10-14 → 11-10 | 4 | 272 | 8,4 (7,0 sin el 11-04) |
+| 30 (11-13) | 10-16 → 11-12 | 4 | 295 | 8,5 (7,2 sin el 11-04) |
+| 31 (11-16) | 10-19 → 11-15 | 3 | 328 | 8,3 (7,1 sin el 11-04) |
+| 32 (11-17) | 10-20 → 11-16 | 3 | 346 | 8,6 (7,5 sin el 11-04) |
+| 33 (11-18) | 10-21 → 11-17 | 2 | 362 | 8,8 (7,7 sin el 11-04) |
+| 34 (11-19) | 10-22 → 11-18 | 2 | 370 | 8,7 (7,7 sin el 11-04) |
+| 35 (11-20) | 10-23 → 11-19 | 2 | 380 | 9,2 (8,3 sin el 11-04) |
+| 36 (11-23) | 10-26 → 11-22 | 3 | 398 | 9,6 |
+| 37 (11-24) | 10-27 → 11-23 | 2 | 408 | 10,3 |
+| 38 (11-25) | 10-28 → 11-24 | 2 | 409 | 10,6 |
+| 39 (11-26) | 10-29 → 11-25 | 2 | 412 | 10,7 |
+| 40 (11-27) | 10-30 → 11-26 | 2 | 419 | 11,9 |
+| 41 (11-30) | 11-02 → 11-29 | 2 | 478 | 13,8 |
+| 42 (12-01) | 11-03 → 11-30 | 2 | 480 | 14,2 |
+| 43 (12-02) | 11-04 → 12-01 | 2 | 489 | 14,0 |
+| 44 (12-03) | 11-05 → 12-02 | 3 | 490 | 13,9 |
+| 45 (12-04) | 11-06 → 12-03 | 3 | 524 | 15,4 |
+| 46 (12-07) | 11-09 → 12-06 | 3 | 562 | 16,2 |
