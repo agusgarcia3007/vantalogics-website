@@ -239,17 +239,17 @@ export const CASES: CaseStudy[] = [
       { es: "Progreso", en: "Progress" },
     ],
     summary: {
-      es: "Academia online de salud con 600+ alumnos, 154 clases en video y 14 autoevaluaciones, con acceso desde el celular y la TV. Caso de Vantalogics.",
-      en: "Online health academy with 600+ students, 154 video lessons and 14 self-assessments, on mobile and TV. A Vantalogics case.",
+      es: "Academia online de salud con 600+ alumnos, 154 clases (138 en video) y 14 autoevaluaciones, con acceso desde el celular y la TV. Caso de Vantalogics.",
+      en: "Online health academy with 600+ students, 154 lessons (138 on video) and 14 self-assessments, on mobile and TV. A Vantalogics case.",
     },
     highlight: {
-      es: "154 clases en video en el curso principal, 14 autoevaluaciones y la misma cuenta y el mismo progreso en el celular, la computadora y la TV.",
-      en: "154 video lessons in the flagship course, 14 self-assessments, and the same account and progress on phone, computer and TV.",
+      es: "154 clases en el curso principal, 138 de ellas en video, 14 autoevaluaciones y la misma cuenta y el mismo progreso en el celular, la computadora y la TV.",
+      en: "154 lessons in the flagship course, 138 of them on video, 14 self-assessments, and the same account and progress on phone, computer and TV.",
     },
-    updated: "2026-11-30",
+    updated: "2026-12-08",
     period: {
-      es: "Producto revisado en sep. 2026",
-      en: "Product reviewed Sep 2026",
+      es: "Producto revisado en dic. 2026",
+      en: "Product reviewed Dec 2026",
     },
     href: {
       es: "https://curso.pulso.health/",
@@ -278,10 +278,10 @@ export const CASES: CaseStudy[] = [
       es: "Desarrollamos una academia para publicar y vender cursos, organizar clases y materiales, acompañar programas asincrónicos, evaluar conocimientos y emitir certificaciones oficiales.",
       en: "We developed an academy to publish and sell courses, organize lessons and materials, support asynchronous programs, assess knowledge and issue official certificates.",
     },
-    students: 850,
+    students: 900,
     metrics: [
       {
-        value: "51",
+        value: "54",
         label: {
           es: "clases en la formación principal",
           en: "lessons in the main program",
@@ -309,17 +309,17 @@ export const CASES: CaseStudy[] = [
       { es: "Certificados", en: "Certificates" },
     ],
     summary: {
-      es: "Educación médica continua para endoscopistas de Latinoamérica: 850+ alumnos, 51 clases, 33 h de formación y certificados oficiales. Caso de Vantalogics.",
-      en: "Continuing medical education for endoscopists across Latin America: 850+ students, 51 lessons, 33 h of training, official certificates. A Vantalogics case.",
+      es: "Educación médica continua para endoscopistas de Latinoamérica: 900+ alumnos, 54 clases, 33 h de formación y certificados oficiales. Caso de Vantalogics.",
+      en: "Continuing medical education for endoscopists across Latin America: 900+ students, 54 lessons, 33 h of training, official certificates. A Vantalogics case.",
     },
     highlight: {
       es: "Forma a endoscopistas de toda Latinoamérica con docentes internacionales, programas asincrónicos, evaluaciones y certificados oficiales al terminar.",
       en: "Trains endoscopists across Latin America with international faculty, asynchronous programs, assessments and official certificates on completion.",
     },
-    updated: "2026-11-30",
+    updated: "2026-12-08",
     period: {
-      es: "Producto revisado en sep. 2026",
-      en: "Product reviewed Sep 2026",
+      es: "Producto revisado en dic. 2026",
+      en: "Product reviewed Dec 2026",
     },
     href: {
       es: "https://platform.siedonline.org/",
