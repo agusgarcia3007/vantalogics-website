@@ -3647,3 +3647,115 @@ GSC salió entero de la API directa con los scripts de `/tmp/seo41/` (seguían a
 | 44 (12-03) | 11-05 → 12-02 | 3 | 490 | 13,9 |
 | 45 (12-04) | 11-06 → 12-03 | 3 | 524 | 15,4 |
 | 46 (12-07) | 11-09 → 12-06 | 3 | 562 | 16,2 |
+
+---
+
+## 2026-12-08 — Corrida 47
+
+GSC salió de la API directa con los scripts de `/tmp/seo41/`.
+
+### Métricas generales (GSC, datos hasta 2026-12-07; el 12-06 y el 12-07 son preliminares)
+
+| Ventana | Clics | Impresiones | CTR | Posición |
+|---|---|---|---|---|
+| Últimos 28 d (11-10 → 12-07) | 3 | 571 | 0,5 % | 16,3 |
+| 28 d anteriores (10-13 → 11-09) | 5 | 264 | 1,9 % | 8,4 |
+| Últimos 7 d (12-01 → 12-07) | 1 | 190 | 0,5 % | 18,8 |
+| 7 d anteriores (11-24 → 11-30) | 0 | 155 | 0 % | 19,9 |
+
+- **28 d: 571 impresiones, récord (562 ayer), 2,2 veces los 28 d anteriores.** La semana sube un 23 %. Los clics siguen sin acompañar (3 contra 5).
+- Query de universidad (nota de costo EN): 16 imp en la semana en pos 1,4, sin clic (57 en 28 d en pos 2,2). Sigue el criterio del #44.
+- Corrección ES: 7 imp en pos 9,3 (3 la semana anterior). Se evalúa el 12-16.
+- Protección EN: 15 imp (6 la anterior). "download protection for courses": 5 en pos 17,2 en la semana y 13 en pos 18,5 en 28 d. El umbral pide pos ≤ 15.
+- Migración ES: 10 imp (5 la anterior), en pos 29,1 por 3 impresiones de "como migrar una membresia a otra plataforma" en pos 83.
+- Apoyo Escolar RV ES: 15 imp (5 la anterior), todas las visibles de marca del cliente ("curso rv" 5 en pos 38,6, "apoyo escolar rv" 5 en 14,2, "apoyo rv" 2 en 7,5).
+- Dispositivo (7 d): desktop 107 imp en pos 15,5, mobile 80 en 23,6. Países: USA 41, Argentina 23, España 22, México 11.
+
+### Revisión: indexación de la guía de apuntes (#54)
+- **Cumplida en menos de un día: ES y EN "Submitted and indexed", rastreadas el 12-07, canonical propio.** La ES ya tiene 1 impresión en pos 9. El rendimiento se mira el 2027-01-04, como estaba previsto.
+- El 12-08 la pidieron OAI-SearchBot (EN), GPTBot (ES y EN) y ClaudeBot (ES y EN), un día después de publicarla.
+
+### `request_indexing` volvió a funcionar
+- **El log decía desde el 11-06 que no había Chrome. Era información vieja:** `gsc-chrome.service` está activo en 127.0.0.1:9222 con la sesión de Search Console. Se usa con `node /projects/mcp-gsc-multi/request-indexing.mjs sc-domain:vantalogics.com 0 <urls>`.
+- Pedidas y aceptadas hoy 4 URLs: cobros ES, migración ES, evals ES y hub ES.
+- **Tres se releyeron el mismo día:** cobros ES (último rastreo 10-20, 49 días), migración ES (11-13, con el #48 sin leer) y hub ES (11-18). Evals ES seguía en 11-15 al cierre.
+- Para esas páginas, el pedido manual consiguió lo que no consiguieron el `lastmod`, el reenvío del sitemap ni los links internos (#49).
+- **La cuota parece compartida por cuenta con las rutinas de Apoyo Escolar RV y NCLEX**, que corren después: como mucho 4 o 5 URLs por corrida y solo con contenido nuevo sin releer.
+
+### Cambios
+
+| # | URL | Qué cambió | Por qué (dato) | Hipótesis | Métrica a mirar | Revisión |
+|---|---|---|---|---|---|---|
+| 57 | `/casos/academia-dr-la-rosa/` + EN, y donde se repite el texto (índices de casos, "Otros casos", llms.txt) | **Dato falso corregido**: decía "154 clases en video". Son 154 clases, 138 en video. "Producto revisado en dic. 2026", `updated: 2026-12-08`. | La ficha pública del curso en curso.pulso.health dice "154 lessons" y "138 video lessons". Los demás datos coinciden: 14 autoevaluaciones, 3 cursos y 600+ estudiantes. | Ninguna sobre tráfico. El dato pasa a coincidir con la fuente que un asistente puede abrir para verificarlo. | Relectura de las 2 URLs. | 2026-12-22 |
+| 58 | `/casos/academia-sied/` + EN, y donde se repite el texto | **Datos vencidos**: 51 → 54 clases en la formación principal y 850+ → 900+ estudiantes. Misma fecha de revisión y `updated`. | platform.siedonline.org muestra "54 lessons" y "932+ Estudiantes". Las 33 horas y los 3 programas coinciden. El total publicado (24.000+) no cambia. | Ídem #57. | Ídem #57. | 2026-12-22 |
+
+- Los casos estaban en ventana (#52). Se tocaron porque son errores de datos. El párrafo de entrada del #52 no cambia, salvo el número de alumnos de SIED y el `highlight` de Dr. La Rosa.
+- **Apoyo Escolar RV: sin cambios.** Coinciden las 9 áreas y las 5 universidades de la home del cliente. Los "22.000+ estudiantes" son cuentas registradas: un conteo agregado de solo lectura da 23.172 cuentas sin administradores y 18.729 con al menos un curso. El sitio del cliente publica "+18.700 estudiantes hicieron nuestros cursos", que es la segunda medida. Quien compare los dos sitios ve números distintos: decisión del dueño (ver abajo). No se revisó "1 año de acceso según el plan".
+- Queda hecha la revisión mensual de los 4 casos. Próxima: enero de 2027.
+
+### Indexación (URL Inspection por la API)
+- 17 URLs inspeccionadas, todas "Submitted and indexed" con canonical propio. Además de las de arriba: Dr. La Rosa ES 12-08, Apoyo Escolar RV 12-07, home y Lu Apuntes ES 12-04, SIED ES 12-02, protección ES 11-27, home EN, hub EN y evals EN 11-26, corrección ES 11-20, protección EN 11-13.
+- El rastreo de Dr. La Rosa es del mismo día del deploy: no se sabe si leyó la versión nueva.
+
+### Crawlers (`bun run crawlers 7`, 12-01 → 12-08)
+- `cf auth whoami` sin errores. La consulta de 2 días salió muestreada; la de 7 dio conteos finos por página, aunque los totales por bot no cierran con la suma.
+- **Googlebot volvió a su ritmo:** 28 rutas en la semana, muchas del 12-07 y el 12-08. El bache de las corridas 45 y 46 se cierra.
+- **ClaudeBot volvió** (no aparecía desde el 11-29): home y las dos guías de apuntes.
+- ChatGPT-User: la home 4 veces en la semana, la última hoy. PerplexityBot: nota de costo EN (5, hoy), evals EN y home EN (12-04). Evals EN tuvo un pedido el día del #53.
+- bingbot: 22 rutas, entre ellas cobros ES y hub ES (12-05).
+
+### Auditoría técnica
+- Crawl de producción antes y después del deploy: 50/50 con 200, canonical self, un H1, sin `noindex` y con JSON-LD que parsea. `http`, `www` y URL sin barra responden 301; una URL inexistente, 404. robots.txt permite a los bots de IA.
+- En producción no queda ningún "850+", "51 clases" ni "154 clases en video" en los casos, los índices ni llms.txt.
+
+### GEO / SERP (web search US)
+- "cómo migrar una membresía a otra plataforma": documentación de Hotmart, Kajabi y MemberPress. La respuesta generada dice que "no hay una guía general e independiente". La guía de migración podría cubrirlo, pero el tema central ahí es mover cobros recurrentes y ningún cliente nuestro usa suscripciones (corrida 42). Sin evidencia propia no se agrega.
+- "download protection for online courses": LearnDash, Moodle, Gumlet y LearnWorlds. No aparecemos.
+- "Vantalogics plataformas educativas a medida": la marca sigue sin aparecer en este buscador.
+
+### Envíos
+- Deploy por push a `main` (run 48056112788, ok). **IndexNow desde CI: 200 para 6 URLs** (los 2 casos y el índice, ES y EN).
+- Sitemap reenviado a GSC (50 URLs). Pedido de indexación de 4 URLs (ver arriba).
+
+### Pendientes / hipótesis para próximas corridas
+- **12-09**: ver si evals ES se releyó. Si no, no repetir el pedido antes del 12-11. Candidatas siguientes: protección EN (11-13, impresiones en subida) y corrección ES solo después de su revisión del 12-16.
+- **12-10**: SERP real del hub (AR, profundidad 30). **12-14**: #52 (casos). **12-16**: corrección ES. **12-18**: #53 (evals).
+- **12-22** (dos semanas después de la relectura de hoy): **#48 (migración; antes 12-14)**, porque la ES recién se leyó hoy; #56 (cobros), para ver si aparece alguna impresión; #57 y #58. **2027-01-04**: #54.
+- Umbrales vigentes: "download protection for courses" pos ≤ 15 con 10+ imp. Se anotan las queries con "membresía" (pos 80+). No se persiguen "ai tuition management", "migrate from engrade pro", "auto-marked quizzes" ni "homework".
+- **Cada corrida:** `cf auth whoami`, `bun run crawlers 7` y 2, GSC con `/tmp/seo41/` y pedido de indexación con el script de arriba para lo que cambió y no se releyó.
+- **Para el dueño, en orden de impacto:** (1) links desde los sitios de los clientes hacia el caso o el hub; (2) Bing Webmaster Tools; (3) decidir si Apoyo Escolar RV se presenta con 22.000+ registrados o con los 18.700 que publica el cliente; (4) `sameAs` con más perfiles reales (hoy GitHub e Instagram) y autor con nombre; (5) el commit `6ce459f` con atribución y los montos de comisión de Hotmart en el pilar. **Ya no hace falta pedir indexación a mano.**
+- No tocar: guía de apuntes (#54), cobros (#56), casos (#52, #55, #57, #58), evals ES/EN (#53), corrección ES/EN (12-16), migración ES/EN (12-22), nota de costo ES/EN (consolidada), protección, redirecciones e índice de soluciones (consolidados), páginas de servicio de evaluación (cerradas).
+
+### Evolución desde el inicio del log
+
+| Corrida | Ventana 28 d | Clics | Impresiones | Posición |
+|---|---|---|---|---|
+| 1 (10-05) | 09-07 → 10-05 | 4 | ~85 | ~7 (90 d: 29,5) |
+| 2 (10-06) | 09-08 → 10-05 | 4 | 77 | 15,1 |
+| 6 (10-12) | 09-14 → 10-11 | 5 | 89 | 12,3 |
+| 11 (10-19) | 09-21 → 10-18 | 6 | 103 | 8,6 |
+| 13 (10-21) | 09-23 → 10-20 | 8 | 107 | 8,8 |
+| 16 (10-26) | 09-28 → 10-25 | 6 | 119 | 9,3 |
+| 20 (10-30) | 10-02 → 10-29 | 7 | 158 | 7,9 |
+| 22 (11-03) | 10-06 → 11-02 | 7 | 182 | ~7,0 |
+| 24 (11-05) | 10-08 → 11-04 | 6 | 214 | 8,8 (6,9 sin el 11-04) |
+| 26 (11-09) | 10-12 → 11-08 | 5 | 248 | 8,4 (6,8 sin el 11-04) |
+| 28 (11-11) | 10-14 → 11-10 | 4 | 272 | 8,4 (7,0 sin el 11-04) |
+| 30 (11-13) | 10-16 → 11-12 | 4 | 295 | 8,5 (7,2 sin el 11-04) |
+| 31 (11-16) | 10-19 → 11-15 | 3 | 328 | 8,3 (7,1 sin el 11-04) |
+| 32 (11-17) | 10-20 → 11-16 | 3 | 346 | 8,6 (7,5 sin el 11-04) |
+| 33 (11-18) | 10-21 → 11-17 | 2 | 362 | 8,8 (7,7 sin el 11-04) |
+| 34 (11-19) | 10-22 → 11-18 | 2 | 370 | 8,7 (7,7 sin el 11-04) |
+| 35 (11-20) | 10-23 → 11-19 | 2 | 380 | 9,2 (8,3 sin el 11-04) |
+| 36 (11-23) | 10-26 → 11-22 | 3 | 398 | 9,6 |
+| 37 (11-24) | 10-27 → 11-23 | 2 | 408 | 10,3 |
+| 38 (11-25) | 10-28 → 11-24 | 2 | 409 | 10,6 |
+| 39 (11-26) | 10-29 → 11-25 | 2 | 412 | 10,7 |
+| 40 (11-27) | 10-30 → 11-26 | 2 | 419 | 11,9 |
+| 41 (11-30) | 11-02 → 11-29 | 2 | 478 | 13,8 |
+| 42 (12-01) | 11-03 → 11-30 | 2 | 480 | 14,2 |
+| 43 (12-02) | 11-04 → 12-01 | 2 | 489 | 14,0 |
+| 44 (12-03) | 11-05 → 12-02 | 3 | 490 | 13,9 |
+| 45 (12-04) | 11-06 → 12-03 | 3 | 524 | 15,4 |
+| 46 (12-07) | 11-09 → 12-06 | 3 | 562 | 16,2 |
+| 47 (12-08) | 11-10 → 12-07 | 3 | 571 | 16,3 |
