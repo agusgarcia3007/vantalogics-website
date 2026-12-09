@@ -52,7 +52,7 @@ Antes de gastar en cualquier tecnología de protección, conviene hacer tres pru
 
 Cerrar eso no le cambia nada al alumno que pagó, y suele ser la mayor parte del problema.
 
-## Video: streaming con enlaces que vencen
+## Protección del video contra la descarga: streaming con enlaces que vencen
 
 El archivo de video original no tiene que ser accesible desde afuera. Se sirve por streaming y cada reproducción arranca con un enlace firmado que vence. En Apoyo Escolar RV ese enlace duraba seis horas y lo bajamos a 30 minutos: solo tiene que servir para empezar a reproducir, y a partir de ahí la reproducción se sostiene sola. Seis horas eran seis horas para pasar la URL por un grupo.
 

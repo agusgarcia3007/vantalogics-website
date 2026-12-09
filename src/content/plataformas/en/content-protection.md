@@ -1,7 +1,7 @@
 ---
 title: "How to protect an online academy's videos and PDFs from downloading and resale"
-seoTitle: "Protect your online course videos and PDFs | Vantalogics"
-description: "What you can stop and what you can't: expiring links, one session per account and PDFs stamped with the buyer's email. With data from a real academy."
+seoTitle: "Download protection for courses: videos and PDFs | Vantalogics"
+description: "What download protection can and can't stop: expiring links, one session per account and PDFs stamped with the buyer's email. With data from a real academy."
 answer: "No platform can prevent a screen recording, so protecting a course is not about blocking: it is making sure nobody without a purchase gets a link to the material, serving video by streaming with links that expire in minutes, keeping an account from being used in two places at once and stamping every PDF with the buyer's email. Casual copying disappears and whatever circulates points back to its source."
 nav: "Content protection"
 order: 2
@@ -53,7 +53,7 @@ Before spending on any protection technology, run three tests from an incognito 
 
 Closing that off changes nothing for the student who paid, and it is usually most of the problem.
 
-## Video: streaming with expiring links
+## Video download protection: streaming with expiring links
 
 The original video file should not be reachable from outside. It is served by streaming and every playback starts with a signed link that expires. At Apoyo Escolar RV that link lasted six hours and we cut it to 30 minutes: it only has to work to start playback, and from there playback sustains itself. Six hours were six hours to pass the URL around a group.
 
