@@ -3759,3 +3759,100 @@ GSC salió de la API directa con los scripts de `/tmp/seo41/`.
 | 45 (12-04) | 11-06 → 12-03 | 3 | 524 | 15,4 |
 | 46 (12-07) | 11-09 → 12-06 | 3 | 562 | 16,2 |
 | 47 (12-08) | 11-10 → 12-07 | 3 | 571 | 16,3 |
+
+---
+
+## 2026-12-09 — Corrida 48
+
+GSC salió de la API directa con los scripts de `/tmp/seo41/`.
+
+### Métricas generales (GSC, datos hasta 2026-12-08; el 12-07 y el 12-08 son preliminares)
+
+| Ventana | Clics | Impresiones | CTR | Posición |
+|---|---|---|---|---|
+| Últimos 28 d (11-11 → 12-08) | 3 | 580 | 0,5 % | 16,5 |
+| 28 d anteriores (10-14 → 11-10) | 4 | 274 | 1,5 % | 8,4 |
+| Últimos 7 d (12-02 → 12-08) | 1 | 193 | 0,5 % | 19,6 |
+| 7 d anteriores (11-25 → 12-01) | 0 | 160 | 0 % | 18,9 |
+
+- **28 d: 580 impresiones, récord (571 ayer), 2,1 veces los 28 d anteriores.** La semana sube un 21 %. Clics sin cambio (1 en la semana).
+- Query de universidad (nota de costo EN): 14 imp en la semana en pos 1,8, sin clic. Sigue el criterio del #44.
+- **Corrección EN: 30 imp en la semana en pos 22,1 (22 en pos 40,1 la anterior).** Las visibles son "auto-marked quizzes" (15 en 28 d, pos 71,8, no se persigue) y una conversacional sobre motores de matemática con respuestas equivalentes (9 en pos 2,7). Corrección ES: 7 en pos 9,3. Se evalúan el 12-16.
+- Protección EN: 15 imp (9 la anterior) en pos 17,7. Ver #59.
+- Familia "apuntes": la guía nueva ES ya recibe "vender apuntes" (pos 11) y "vender apuntes digitales" (pos 9). La EN recibe "buying and selling notes" (pos 2) y "how to buy and sell notes" (pos 26). El caso sigue con "venta de apuntes" (pos 8,5) y "venta de apuntes universitarios" (pos 10). Todavía no se pisan en la misma query. Rendimiento el 2027-01-04.
+- Dispositivo (7 d): desktop 111 imp en pos 16,9, mobile 80 en 23,6. Países: USA 46, Argentina 25, España 18, México 10.
+
+### Umbral alcanzado: "download protection for courses" (protección EN)
+- **15 imp en 28 d en pos 17,9** (6 en la semana en pos 16,2). El umbral de la corrida 32 era 10 impresiones sin subir de pos 15, y la acción prevista era revisar si la página responde "download protection" en el title y los H2.
+- La corrida 45 lo postergó porque el `title` decía "from downloading". **Ese es el H1. El `<title>` real era "Protect your online course videos and PDFs | Vantalogics" y no tenía "download"**, igual que la meta y los H2. Las que rankean (corrida 47: LearnDash, Moodle, Gumlet, LearnWorlds) lo dicen literal.
+
+### Cambios
+
+| # | URL | Qué cambió | Por qué (dato) | Hipótesis | Métrica a mirar | Revisión |
+|---|---|---|---|---|---|---|
+| 59 | `/en/education-platforms/content-protection/` (+ un H2 en la ES) | **Title EN**: "Download protection for courses: videos and PDFs \| Vantalogics" (antes "Protect your online course videos and PDFs"). **Meta EN**: "What download protection can and can't stop: expiring links, …" (156 caracteres; el resto igual). **H2 EN**: "Video download protection: streaming with expiring links". **H2 ES**, para mantener el espejo: "Protección del video contra la descarga: streaming con enlaces que vencen". H1, `answer`, cuerpo, FAQ y `updated` sin cambios: no es contenido nuevo y la página está en el ciclo diario de OAI-SearchBot. | "download protection for courses": 15 imp en 28 d en pos 17,9, la única query visible de la página, que sube de 9 a 15 imp por semana. El title no tenía la palabra de la query. | El title con las palabras de la query lleva la página de pos ~18 a la primera página (≤ 10) en 2–3 semanas, sin perder las impresiones que ya tiene. Si no se mueve, el problema es autoridad y no se insiste. | Posición e impresiones de "download protection for courses" (28 d); queries nuevas con "download"; CTR de protección EN; que OAI-SearchBot la siga pidiendo; la ES no debería moverse. | 2026-12-23 |
+
+### Indexación (URL Inspection por la API)
+- **Evals ES releída el 12-09**, con el #53 incluido (pedido manual de ayer). Evals EN el 12-08.
+- **También releídas el 12-08**: cobros ES (49 días sin rastreo), migración ES, corrección ES y EN, Dr. La Rosa ES. Cobros EN el 11-28.
+- **Pendientes de leer cambios**: SIED ES (12-02, el #58 es del 12-08), **Dr. La Rosa EN (09-30: 70 días sin rastreo, el #57 sin leer)** y protección EN (11-13).
+- Guías de apuntes ES y EN: indexadas, rastreadas el 12-07.
+- Sitemap: 50 URLs, 0 errores, 0 advertencias, último download 12-08. Reenviado.
+
+### Crawlers (`bun run crawlers 2`, 12-07 → 12-09)
+- `cf auth whoami` sin errores.
+- **OAI-SearchBot pidió la guía de apuntes EN (12-08)** además de protección EN (2 hoy). Es la segunda página que entra a su ciclo.
+- GPTBot: 8 páginas el 12-08 (las dos guías de apuntes, home, Dr. La Rosa, migración, costo, RAG, tutor o búsqueda). ClaudeBot: home y las dos guías de apuntes. PerplexityBot: nota de costo EN. **DuckAssistBot volvió: evals EN (12-09).** ChatGPT-User: home (12-08).
+- Googlebot: 38 rutas en 2 días, entre ellas las 301 de las notas retiradas. Sigue en su ritmo normal.
+- bingbot: 10 rutas (`/casos/` 3 veces hoy, evals ES, RAG ES/EN, `/ar/*`).
+
+### Auditoría técnica
+- Build ok (68 páginas). Crawl de producción después del deploy: 50/50 con 200, canonical self, un H1, sin `noindex` y con JSON-LD que parsea. robots.txt permite a los bots de IA. llms.txt 200.
+- En producción: `<title>` y H2 nuevos visibles en protección EN y el H2 nuevo en la ES. No había links internos al ancla vieja del H2.
+
+### Envíos
+- Deploy por push a `main` (commit `586321b`, run 48297819165, ok). IndexNow desde CI no mandó nada porque el `lastmod` no cambió. **IndexNow a mano: 200 para protección ES y EN.**
+- Sitemap reenviado a GSC.
+- **`request_indexing` (cuenta 0): protección EN, Dr. La Rosa EN y SIED ES, las 3 aceptadas.** Dr. La Rosa EN figuraba como ya pedida antes.
+
+### Pendientes / hipótesis para próximas corridas
+- **12-10**: SERP real del hub (AR, profundidad 30) y ver si Google releyó las 3 URLs de hoy. **12-14**: #52 (casos). **12-16**: corrección ES/EN (la EN sube en impresiones). **12-18**: #53 (evals, que ya se releyó). **12-22**: #48 (migración), #56 (cobros), #57 y #58. **12-23**: #59. **2027-01-04**: #54.
+- Umbrales vigentes: se cierra el de "download protection for courses" (#59). Se anotan las queries con "membresía" (pos 80+). No se persiguen "ai tuition management", "migrate from engrade pro", "auto-marked quizzes" ni "homework".
+- **Cada corrida:** `cf auth whoami`, `bun run crawlers 2` (y 7 si hace falta), GSC con `/tmp/seo41/`, pedido de indexación para lo que cambió y no se releyó (máximo 4–5 URLs). Si el cambio no toca `updated`, mandar IndexNow a mano.
+- **Para el dueño, en orden de impacto:** (1) links desde los sitios de los clientes hacia el caso o el hub; (2) Bing Webmaster Tools; (3) decidir si Apoyo Escolar RV se presenta con 22.000+ registrados o con los 18.700 que publica el cliente; (4) `sameAs` con más perfiles reales y autor con nombre; (5) el commit `6ce459f` con atribución y los montos de comisión de Hotmart en el pilar.
+- No tocar: protección ES/EN (#59, 12-23), guía de apuntes (#54), cobros (#56), casos (#52, #55, #57, #58), evals ES/EN (#53), corrección ES/EN (12-16), migración ES/EN (12-22), nota de costo ES/EN (consolidada), redirecciones e índice de soluciones (consolidados), páginas de servicio de evaluación (cerradas).
+
+### Evolución desde el inicio del log
+
+| Corrida | Ventana 28 d | Clics | Impresiones | Posición |
+|---|---|---|---|---|
+| 1 (10-05) | 09-07 → 10-05 | 4 | ~85 | ~7 (90 d: 29,5) |
+| 2 (10-06) | 09-08 → 10-05 | 4 | 77 | 15,1 |
+| 6 (10-12) | 09-14 → 10-11 | 5 | 89 | 12,3 |
+| 11 (10-19) | 09-21 → 10-18 | 6 | 103 | 8,6 |
+| 13 (10-21) | 09-23 → 10-20 | 8 | 107 | 8,8 |
+| 16 (10-26) | 09-28 → 10-25 | 6 | 119 | 9,3 |
+| 20 (10-30) | 10-02 → 10-29 | 7 | 158 | 7,9 |
+| 22 (11-03) | 10-06 → 11-02 | 7 | 182 | ~7,0 |
+| 24 (11-05) | 10-08 → 11-04 | 6 | 214 | 8,8 (6,9 sin el 11-04) |
+| 26 (11-09) | 10-12 → 11-08 | 5 | 248 | 8,4 (6,8 sin el 11-04) |
+| 28 (11-11) | 10-14 → 11-10 | 4 | 272 | 8,4 (7,0 sin el 11-04) |
+| 30 (11-13) | 10-16 → 11-12 | 4 | 295 | 8,5 (7,2 sin el 11-04) |
+| 31 (11-16) | 10-19 → 11-15 | 3 | 328 | 8,3 (7,1 sin el 11-04) |
+| 32 (11-17) | 10-20 → 11-16 | 3 | 346 | 8,6 (7,5 sin el 11-04) |
+| 33 (11-18) | 10-21 → 11-17 | 2 | 362 | 8,8 (7,7 sin el 11-04) |
+| 34 (11-19) | 10-22 → 11-18 | 2 | 370 | 8,7 (7,7 sin el 11-04) |
+| 35 (11-20) | 10-23 → 11-19 | 2 | 380 | 9,2 (8,3 sin el 11-04) |
+| 36 (11-23) | 10-26 → 11-22 | 3 | 398 | 9,6 |
+| 37 (11-24) | 10-27 → 11-23 | 2 | 408 | 10,3 |
+| 38 (11-25) | 10-28 → 11-24 | 2 | 409 | 10,6 |
+| 39 (11-26) | 10-29 → 11-25 | 2 | 412 | 10,7 |
+| 40 (11-27) | 10-30 → 11-26 | 2 | 419 | 11,9 |
+| 41 (11-30) | 11-02 → 11-29 | 2 | 478 | 13,8 |
+| 42 (12-01) | 11-03 → 11-30 | 2 | 480 | 14,2 |
+| 43 (12-02) | 11-04 → 12-01 | 2 | 489 | 14,0 |
+| 44 (12-03) | 11-05 → 12-02 | 3 | 490 | 13,9 |
+| 45 (12-04) | 11-06 → 12-03 | 3 | 524 | 15,4 |
+| 46 (12-07) | 11-09 → 12-06 | 3 | 562 | 16,2 |
+| 47 (12-08) | 11-10 → 12-07 | 3 | 571 | 16,3 |
+| 48 (12-09) | 11-11 → 12-08 | 3 | 580 | 16,5 |
