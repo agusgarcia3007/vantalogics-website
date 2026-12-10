@@ -3856,3 +3856,104 @@ GSC salió de la API directa con los scripts de `/tmp/seo41/`.
 | 46 (12-07) | 11-09 → 12-06 | 3 | 562 | 16,2 |
 | 47 (12-08) | 11-10 → 12-07 | 3 | 571 | 16,3 |
 | 48 (12-09) | 11-11 → 12-08 | 3 | 580 | 16,5 |
+
+---
+
+## 2026-12-10 — Corrida 49
+
+GSC salió de la API directa con los scripts de `/tmp/seo41/`.
+
+### Métricas generales (GSC, datos hasta 2026-12-09; el 12-08 y el 12-09 son preliminares)
+
+| Ventana | Clics | Impresiones | CTR | Posición |
+|---|---|---|---|---|
+| Últimos 28 d (11-12 → 12-09) | 4 | 597 | 0,7 % | 16,5 |
+| 28 d anteriores (10-15 → 11-11) | 4 | 286 | 1,4 % | 8,6 |
+| Últimos 7 d (12-03 → 12-09) | 1 | 199 | 0,5 % | 18,4 |
+| 7 d anteriores (11-26 → 12-02) | 1 | 172 | 0,6 % | 20,3 |
+
+- **28 d: 597 impresiones, récord (580 ayer), 2,1 veces los 28 d anteriores. Los clics se emparejan por primera vez desde la corrida 26 (4 contra 4).** El clic nuevo es del 12-09: "lu apuntes" → caso Lu Apuntes ES (Argentina, mobile).
+- La posición de la semana mejora de 20,3 a 18,4. Los últimos tres días están en pos 11,6, 15,4 y 13,9, contra 19–27 la semana anterior.
+- **Primera señal del #59: "download protection for courses" en pos 7 el 12-09 (2 imp), el mismo día en que Google releyó protección EN con el title nuevo.** Venía en 14,5–19. Un día no alcanza; la revisión sigue el 12-23. En la semana: 8 imp en pos 13,9 (17 en 28 d en pos 16,6).
+- **Cobros EN: 10 imp en la semana en pos 12,1** (4 en pos 50,2 la anterior), todas con queries anónimas. Está en ventana (#56) y Google todavía no leyó el cambio del 12-07: ver Envíos.
+- Query de universidad (nota de costo EN): 15 imp en la semana en pos 2,2, sin clic. Desde el 11-06 la nota suma 161 impresiones y 1 clic. Esta query y "are automatic maths scoring engines accurate with equivalent answers…" (corrección EN, pos 2,7) son preguntas largas y conversacionales: tienen la forma de las consultas que arma el modo IA de Google, donde aparecer cuenta como impresión casi sin clics. Se sigue con el criterio del #44 (reabrir solo si cae de pos 5 de forma sostenida).
+- Familia "apuntes": la guía ES sigue con "vender apuntes" (11) y "vender apuntes digitales" (9). La EN suma "sell my notes" (26). El caso sigue con "venta de apuntes" (8,5) y "venta de apuntes universitarios" (10). Todavía no se pisan en la misma query.
+- Dispositivo (7 d): desktop 110 imp en pos 15,1, mobile 86 en 23,1. Países: USA 53, Argentina 28 (el clic), España 16, México 10, Reino Unido 9.
+
+### Revisión del día (12-10): SERP real del hub (OpenSEO, Google Argentina, desktop, profundidad 30)
+- **"desarrollo de plataformas educativas a medida": vantalogics.com sigue fuera del top 30.** Tercera medición igual (11-19, 11-26 y hoy). Entre medio el hub se releyó (12-08), se sumaron dos guías del cluster que lo enlazan y los casos ganaron el párrafo de autoría (#52). Nada de eso lo movió. Se confirma la lectura de la corrida 39: el problema es de autoridad (links de otros dominios), no del on-page. **No se reescribe el hub.** La próxima medición sirve solo si cambia algo afuera del sitio.
+- Línea de base del #59, misma herramienta (Google USA, desktop, profundidad 30): **"download protection for courses" → protección EN en pos 21**, vista en las 3 lecturas. GSC promedia 16,6 en 28 d y dio pos 7 el 12-09, así que la SERP real va un poco detrás. Se vuelve a medir el 12-23.
+
+### Indexación (URL Inspection por la API)
+- **Releídas después de los pedidos de ayer: protección EN (12-09, con el title del #59) y SIED ES (12-09, con el #58).**
+- **Dr. La Rosa EN sigue en el 09-30 (71 días)** aunque se pidió ayer y antes. Tiene los mismos 6 links internos que SIED EN y que la versión ES, que se releyeron. No es un problema de enlazado. No se repite el pedido antes del 12-14.
+- También releídas: Lu Apuntes ES y EN, SIED EN y `/casos/` (12-09); Dr. La Rosa ES, `/en/cases/`, hub ES, protección ES y corrección EN (12-08); guías de apuntes ES y EN (12-07). Todas "Submitted and indexed" con canonical propio.
+- **Cobros EN sigue en el 11-28**, sin leer el #56 (12-07).
+
+### Crawlers (`bun run crawlers 2`, 12-08 → 12-10)
+- `cf auth whoami` sin errores.
+- OAI-SearchBot: protección EN (2 hoy), sigue en su ciclo diario.
+- **ChatGPT-User: cobros ES, home y Apoyo Escolar RV EN (12-09).** Es la primera vez que ChatGPT-User abre cobros ES.
+- PerplexityBot: tutor o búsqueda semántica EN (12-09, primera vez) y nota de costo EN (hoy). DuckAssistBot: evals EN (12-09). **ClaudeBot y GPTBot: ninguna página en 2 días.**
+- Googlebot: 43 rutas en 2 días, entre ellas los 4 casos, protección EN y la guía de apuntes ES. Ritmo normal.
+- bingbot: 14 rutas (cobros ES, hub EN, SIED, Dr. La Rosa, `/casos/` y `/en/cases/`, protección EN).
+- Los pedidos a `/.env`, `/.git/config`, `/.aws/credentials` y `/wp-config.php` con user agent de ChatGPT-User o de Googlebot son escáneres que falsifican el bot. Todos dan 404 o 403.
+
+### Auditoría técnica
+- Crawl de producción: 50/50 URLs del sitemap con 200, canonical self, un H1, sin `noindex` y con JSON-LD que parsea. robots.txt y llms.txt responden 200. El `<title>` del #59 está en producción.
+- Links internos de los casos: los 8 tienen 6 links de contenido entrantes cada uno, simétrico ES/EN.
+
+### GEO / SERP (web search US)
+- "how much does it cost to add AI tutoring to our university per student": la respuesta generada cita a ibl.ai, OpenEduCat, un estudio de Stanford y un ensayo del Reino Unido. No aparecemos (el bloqueo de Bing de siempre). La respuesta termina con "preguntá si el precio es por asiento o por uso" y "el uso conviene cuando solo una parte de los alumnos lo usa mucho". Es justo la sección "inscriptos no es lo mismo que activos" que agregó el #44: el contenido ya cubre lo que se cita, lo que falta es estar en el índice de Bing.
+- "cómo vender apuntes online sin que los compartan": Sellfy, Payhip, Shopify Community y notas de blogs. La respuesta generada dice que "ninguno garantiza que no se compartan" y que la marca de agua sirve "para disuadir y rastrear". La guía de apuntes (#54) responde eso con datos de un caso real, pero no aparece en este buscador.
+
+### Cambios
+- **Ninguno en el sitio.** No se alcanzó ningún umbral nuevo. Todas las páginas con señal están en ventana: protección (#59, 12-23), cobros (#56, 12-22), casos (#52, 12-14), corrección (12-16), evals (#53, 12-18), migración (#48, 12-22) y la guía de apuntes (#54, 2027-01-04). El hub no se movió con tres semanas de cambios internos, así que reescribirlo no se justifica con datos.
+
+### Envíos
+- **`request_indexing` (cuenta 0): cobros EN, aceptada.** Tiene el #56 sin leer y las impresiones subieron de 4 a 10 en la semana. Una sola URL para no gastar la cuota que comparten las rutinas de Apoyo Escolar RV y NCLEX.
+- No hubo deploy, así que no se mandó IndexNow ni se reenvió el sitemap.
+
+### Pendientes / hipótesis para próximas corridas
+- **12-11**: ver si cobros EN se releyó y si "download protection for courses" se sostiene en pos ≤ 10 con los datos del 12-10. **12-14**: #52 (casos) y Dr. La Rosa EN (si sigue en el 09-30, pedirla una vez más). **12-16**: corrección ES/EN. **12-18**: #53 (evals). **12-22**: #48 (migración), #56 (cobros), #57 y #58. **12-23**: #59 (GSC y SERP real de OpenSEO, USA, profundidad 30, línea de base pos 21). **2027-01-04**: #54.
+- SERP real del hub: no volver a medirla hasta que haya un link externo nuevo hacia el sitio.
+- Umbrales vigentes: ninguno abierto. Se anotan las queries con "membresía" (pos 80+). No se persiguen "ai tuition management", "migrate from engrade pro", "auto-marked quizzes" ni "homework".
+- **Cada corrida:** `cf auth whoami`, `bun run crawlers 2` (y 7 si hace falta), GSC con `/tmp/seo41/`, pedido de indexación para lo que cambió y no se releyó (máximo 4–5 URLs). Si el cambio no toca `updated`, mandar IndexNow a mano.
+- **Para el dueño, en orden de impacto (sin cambios):** (1) links desde los sitios de los clientes hacia el caso o el hub: con tres mediciones planas del hub, es lo único que queda por probar para la keyword principal; (2) Bing Webmaster Tools, porque las respuestas generadas citan lo que nuestras guías ya cubren y no aparecemos; (3) decidir si Apoyo Escolar RV se presenta con 22.000+ registrados o con los 18.700 que publica el cliente; (4) `sameAs` con más perfiles reales y autor con nombre; (5) el commit `6ce459f` con atribución y los montos de comisión de Hotmart en el pilar.
+- No tocar: protección ES/EN (#59, 12-23), guía de apuntes (#54), cobros (#56), casos (#52, #55, #57, #58), evals ES/EN (#53), corrección ES/EN (12-16), migración ES/EN (12-22), nota de costo ES/EN (consolidada), hub (autoridad, no on-page), redirecciones e índice de soluciones (consolidados), páginas de servicio de evaluación (cerradas).
+
+### Evolución desde el inicio del log
+
+| Corrida | Ventana 28 d | Clics | Impresiones | Posición |
+|---|---|---|---|---|
+| 1 (10-05) | 09-07 → 10-05 | 4 | ~85 | ~7 (90 d: 29,5) |
+| 2 (10-06) | 09-08 → 10-05 | 4 | 77 | 15,1 |
+| 6 (10-12) | 09-14 → 10-11 | 5 | 89 | 12,3 |
+| 11 (10-19) | 09-21 → 10-18 | 6 | 103 | 8,6 |
+| 13 (10-21) | 09-23 → 10-20 | 8 | 107 | 8,8 |
+| 16 (10-26) | 09-28 → 10-25 | 6 | 119 | 9,3 |
+| 20 (10-30) | 10-02 → 10-29 | 7 | 158 | 7,9 |
+| 22 (11-03) | 10-06 → 11-02 | 7 | 182 | ~7,0 |
+| 24 (11-05) | 10-08 → 11-04 | 6 | 214 | 8,8 (6,9 sin el 11-04) |
+| 26 (11-09) | 10-12 → 11-08 | 5 | 248 | 8,4 (6,8 sin el 11-04) |
+| 28 (11-11) | 10-14 → 11-10 | 4 | 272 | 8,4 (7,0 sin el 11-04) |
+| 30 (11-13) | 10-16 → 11-12 | 4 | 295 | 8,5 (7,2 sin el 11-04) |
+| 31 (11-16) | 10-19 → 11-15 | 3 | 328 | 8,3 (7,1 sin el 11-04) |
+| 32 (11-17) | 10-20 → 11-16 | 3 | 346 | 8,6 (7,5 sin el 11-04) |
+| 33 (11-18) | 10-21 → 11-17 | 2 | 362 | 8,8 (7,7 sin el 11-04) |
+| 34 (11-19) | 10-22 → 11-18 | 2 | 370 | 8,7 (7,7 sin el 11-04) |
+| 35 (11-20) | 10-23 → 11-19 | 2 | 380 | 9,2 (8,3 sin el 11-04) |
+| 36 (11-23) | 10-26 → 11-22 | 3 | 398 | 9,6 |
+| 37 (11-24) | 10-27 → 11-23 | 2 | 408 | 10,3 |
+| 38 (11-25) | 10-28 → 11-24 | 2 | 409 | 10,6 |
+| 39 (11-26) | 10-29 → 11-25 | 2 | 412 | 10,7 |
+| 40 (11-27) | 10-30 → 11-26 | 2 | 419 | 11,9 |
+| 41 (11-30) | 11-02 → 11-29 | 2 | 478 | 13,8 |
+| 42 (12-01) | 11-03 → 11-30 | 2 | 480 | 14,2 |
+| 43 (12-02) | 11-04 → 12-01 | 2 | 489 | 14,0 |
+| 44 (12-03) | 11-05 → 12-02 | 3 | 490 | 13,9 |
+| 45 (12-04) | 11-06 → 12-03 | 3 | 524 | 15,4 |
+| 46 (12-07) | 11-09 → 12-06 | 3 | 562 | 16,2 |
+| 47 (12-08) | 11-10 → 12-07 | 3 | 571 | 16,3 |
+| 48 (12-09) | 11-11 → 12-08 | 3 | 580 | 16,5 |
+| 49 (12-10) | 11-12 → 12-09 | 4 | 597 | 16,5 |
