@@ -3973,7 +3973,7 @@ GSC salió de la API directa con los scripts de `/tmp/seo41/` (`uv run -q --with
 | Últimos 7 d (12-04 → 12-10) | 2 | 190 | 1,1 % | 15,2 |
 | 7 d anteriores (11-27 → 12-03) | 1 | 197 | 0,5 % | 21,2 |
 
-- **28 d: 622 impresiones y 5 clics, los dos récords del log en esta ventana** (597 y 4 ayer). Los clics pasan a los 28 d anteriores por primera vez desde la corrida 22.
+- **28 d: 622 impresiones y 5 clics, los dos récords del log en esta ventana** (597 y 4 ayer). Los clics superan a los de los 28 d anteriores (5 contra 4); ayer estaban empatados.
 - **La posición semanal mejora de 21,2 a 15,2.** El 12-10 fue el mejor día del log en impresiones desde el pico del 12-03: 41 imp en pos 13,8, con 1 clic (Dr. La Rosa ES, query anónima).
 - **#59 se sostiene: "download protection for courses" en pos 7 (12-09) y pos 6 (12-10), 2 imp cada día.** Antes del title nuevo estaba en 14,5–19. En la semana: 9 imp en pos 11,6. Revisión formal el 12-23 (GSC + SERP real, línea de base pos 21).
 - Guía de apuntes EN: 18 imp en la semana en pos 14,6, con cinco variantes nuevas ("sell note online" pos 8, "buying and selling notes" 2, "sell your notes online" 22, "sell my notes" 27, "how to buy and sell notes" 37). La ES: 6 imp en pos 13,2. El caso Lu Apuntes sigue con "venta de apuntes" y "vender apuntes online" en pos 10. Todavía no se pisan en la misma query. Rendimiento el 2027-01-04.
@@ -3981,7 +3981,7 @@ GSC salió de la API directa con los scripts de `/tmp/seo41/` (`uv run -q --with
 - Query de universidad (nota de costo EN): 14 imp en la semana en pos 2,8 (56 en 28 d en pos 2,3), sin clic. Criterio del #44.
 - "plataforma sied" → caso SIED: 8 imp en la semana en pos 8,4 (12 en 28 d). Es navegacional hacia el sitio del cliente: no se persigue un clic ahí.
 - Evals ES: "tutorial de evaluación de agente" 3 imp en pos 26 (15 en 28 d en pos 24,6). Igual que antes del #53; se evalúa el 12-18.
-- Dispositivo (7 d): desktop 111 imp en pos 15,9, mobile 77 en 14,2 (**mobile pasa a desktop en posición por primera vez**, arrastrado por los casos en búsquedas de marca). Países: USA 54, Argentina 27 (1 clic), España 18, México 9, Reino Unido 9, Colombia 8.
+- Dispositivo (7 d): desktop 111 imp en pos 15,9, mobile 77 en 14,2 (mobile queda mejor que desktop en posición esta semana, arrastrado por los casos en búsquedas de marca; la semana anterior iba en 23,6). Países: USA 54, Argentina 27 (1 clic), España 18, México 9, Reino Unido 9, Colombia 8.
 
 ### Revisión del día (12-11)
 - **Cobros EN releída el 12-10** (pedido manual de ayer), con el #56. Googlebot la pidió 2 veces ese día.
