@@ -3981,7 +3981,7 @@ GSC salió de la API directa con los scripts de `/tmp/seo41/` (`uv run -q --with
 - Query de universidad (nota de costo EN): 14 imp en la semana en pos 2,8 (56 en 28 d en pos 2,3), sin clic. Criterio del #44.
 - "plataforma sied" → caso SIED: 8 imp en la semana en pos 8,4 (12 en 28 d). Es navegacional hacia el sitio del cliente: no se persigue un clic ahí.
 - Evals ES: "tutorial de evaluación de agente" 3 imp en pos 26 (15 en 28 d en pos 24,6). Igual que antes del #53; se evalúa el 12-18.
-- Dispositivo (7 d): desktop 111 imp en pos 15,9, mobile 77 en 14,2 (mobile queda mejor que desktop en posición esta semana, arrastrado por los casos en búsquedas de marca; la semana anterior iba en 23,6). Países: USA 54, Argentina 27 (1 clic), España 18, México 9, Reino Unido 9, Colombia 8.
+- Dispositivo (7 d): desktop 111 imp en pos 15,9, mobile 77 en 14,2 (mobile queda mejor que desktop en posición esta semana, arrastrado por los casos en búsquedas de marca; en la corrida 49 daba 23,1). Países: USA 54, Argentina 27 (1 clic), España 18, México 9, Reino Unido 9, Colombia 8.
 
 ### Revisión del día (12-11)
 - **Cobros EN releída el 12-10** (pedido manual de ayer), con el #56. Googlebot la pidió 2 veces ese día.
