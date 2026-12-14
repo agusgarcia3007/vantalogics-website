@@ -166,11 +166,10 @@ const creativeWork = {
           <div
             class="case-logo appear appear--scale"
             style="--d:0.46s"
-            aria-label={clientName}
           >
             <img
               src={client.logo}
-              alt={client.logoAlt}
+              alt={client.logoAlt || clientName}
               decoding="async"
               loading="lazy"
             />
