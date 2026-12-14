@@ -4057,3 +4057,104 @@ GSC salió de la API directa con los scripts de `/tmp/seo41/` (`uv run -q --with
 | 48 (12-09) | 11-11 → 12-08 | 3 | 580 | 16,5 |
 | 49 (12-10) | 11-12 → 12-09 | 4 | 597 | 16,5 |
 | 50 (12-11) | 11-13 → 12-10 | 5 | 622 | 16,7 |
+
+---
+
+## 2026-12-14 — Corrida 51
+
+GSC salió de la API directa con los scripts de `/tmp/seo41/` (`uv run -q --with google-api-python-client --with google-auth python -I`).
+
+### Métricas generales (GSC, datos hasta 2026-12-13; el 12-12 y el 12-13 son preliminares)
+
+| Ventana | Clics | Impresiones | CTR | Posición |
+|---|---|---|---|---|
+| Últimos 28 d (11-16 → 12-13) | 7 | 665 | 1,1 % | 17,2 |
+| 28 d anteriores (10-19 → 11-15) | 3 | 329 | 0,9 % | 8,4 |
+| Últimos 7 d (12-07 → 12-13) | 4 | 210 | 1,9 % | 15,0 |
+| 7 d anteriores (11-30 → 12-06) | 1 | 187 | 0,5 % | 19,4 |
+
+- **28 d: 7 clics y 665 impresiones, los dos récords del log** (5 y 622 el viernes). Los clics más que duplican a los 28 d anteriores (7 contra 3).
+- **Semana: 4 clics, todos de casos.** Hubo 2 en "lu apuntes" (Argentina, mobile, 12-09 y 12-13), 1 en Dr. La Rosa ES y 1 en `/casos/` (query anónima). La posición semanal mejora de 19,4 a 15,0.
+- **#59 sigue: "download protection for courses" 14 imp en la semana en pos 9,0** (22 en 28 d en pos 12,4). Revisión formal el 12-23.
+- "tutorial de evaluación de agente" → evals ES: 12 imp en la semana en pos 26,2 (24 en 28 d). La demanda crece y la posición no cambia. Se evalúa el 12-18 (#53).
+- Query de universidad (nota de costo EN): 9 imp en la semana en pos 3,8 (50 en 28 d en pos 2,5), sin clic. Criterio del #44.
+- Guía de apuntes EN: 13 imp en la semana repartidas en 9 variantes ("notes selling website" pos 4, "buying and selling notes" 2, "sell note online" 8, "how to sell your notes" 9). Rendimiento el 2027-01-04.
+- Dispositivo (7 d): desktop 116 imp en pos 15,0 (2 clics), mobile 91 en 15,1 (2 clics). Países: USA 55, Argentina 37 (los 2 clics de "lu apuntes"), España 16, México 14, Colombia 9, Reino Unido 9.
+
+### Revisión: #52 (párrafo de autoría en los casos, 11-30)
+- Casos, 28 d antes (11-02 → 11-29): 106 imp y 2 clics (3,8 imp/día). Después (12-01 → 12-13, 13 días): 82 imp y 3 clics (6,3 imp/día). En Google sube, pero el empuje viene de búsquedas de marca de los clientes ("lu apuntes"/"luapuntes" ~40 imp en 28 d, "plataforma sied" 13), que dependen de la demanda de cada marca y no del párrafo. Además Lu Apuntes cambió de datos el 12-07 (#55).
+- Rastreo: los 8 casos se releyeron con la versión nueva (12-08 → 12-12), salvo Dr. La Rosa EN.
+- GEO: en web search (US), "quién desarrolló la plataforma de Lu Apuntes" y "Academia Dr. La Rosa plataforma online de salud" no devuelven ni a los clientes ni a nosotros. Ese buscador no tiene ningún dato de estas marcas, así que el #52 no se puede medir ahí.
+- **Veredicto: se consolida.** Es neutral o positivo y no tiene costo. No se toca más.
+
+### Revisión: Dr. La Rosa EN
+- URL Inspection: sigue en el 09-30 (75 días). Las otras 7 versiones de los casos se releyeron entre el 12-08 y el 12-12. Comparé su `<head>` con SIED EN: mismo canonical, mismos hreflang, mismo robots y 344 palabras contra 331. Tiene los mismos 6 links internos. No hay diferencia técnica.
+- **`request_indexing` (cuenta 0): aceptada**, como estaba previsto.
+
+### Hallazgo: Bing Webmaster Tools (#60)
+- **El sitio no estaba dado de alta, pero Bing ya lo tiene indexado.** La cuenta de Bing Webmaster del Chrome compartido (la del usuario) tenía apoyoescolarrv.com, app.apoyoescolarrv.com, nclexfirsttry.com, uselearnbase.com y girlymode.app, pero no vantalogics.com. Lo agregué a mano (sin importar desde GSC, para no darle a Bing acceso por OAuth) y lo verifiqué con el meta tag `msvalidate.01`.
+- **Site Explorer: 73 URLs indexadas, 5 con aviso, 1 excluida y 0 errores.** Desde octubre el log daba por hecho que "no estamos en el índice de Bing", pero eso salía de búsquedas `site:` bloqueadas con captcha. **Lo que falla es el ranking, no la indexación.** Hay que corregir esa lectura: las respuestas generadas que no nos citan no se explican porque falte el índice, sino por la autoridad y la competencia en cada query.
+- Search Performance en Bing, 10-22 → 12-12: **11 impresiones y 0 clics**. Es la primera medición directa.
+- AI Performance (citas en Copilot y partners), mismo período: **0 citas**. Queda como línea de base.
+- Sitemap: ya figuraba (Bing lo había descubierto el 10-24, última lectura el 12-10, 50 URLs). Lo reenvié hoy.
+- URL Inspection en Bing: indexadas la nota de costo EN, hub ES y EN, protección EN, Lu Apuntes ES, Dr. La Rosa EN y corrección EN. **Las guías de apuntes ES y EN figuraban como "Discovered but not crawled"** desde el 12-07. Pedí su indexación desde Bing (las dos aceptadas; la cuota es de 100 URLs por día).
+- Avisos de Bing: "Title too long" en la nota de costo EN y en Lu Apuntes ES, y "Meta description too long or too short" en la nota de costo EN. No se tocan: la nota de costo está consolidada en Google en pos 2–4 y el aviso es de Bing. También marca `alt` vacío en logos de clientes (ver #61).
+- Cómo usarlo: la búsqueda de URL de Bing no toma el texto escrito por CDP. Hay que setear el valor con el setter nativo de `HTMLInputElement` más un evento `input`, y después hacer clic en "Inspect".
+
+### Crawlers (`bun run crawlers 3`, 12-11 → 12-14)
+- `cf auth whoami` sin errores.
+- OAI-SearchBot: protección EN (3 hoy), sigue en su ciclo diario.
+- ChatGPT-User: cobros ES y home (12-13). El resto son escáneres que falsifican el user agent (`/.env*`, `/.aws/credentials`, `/config.*`), todos 404.
+- PerplexityBot: nota de costo EN (12-11). GPTBot: 3 pedidos, ninguna página. **ClaudeBot, Claude-User y DuckAssistBot: nada.**
+- bingbot: 15 rutas (cobros ES, evals ES y EN, protección ES y EN, hub EN, Apoyo Escolar RV EN, Dr. La Rosa EN). Los 301 son pedidos por http que redirigen a https.
+- Googlebot: 31 rutas, entre ellas Lu Apuntes ES y EN, SIED EN, Apoyo Escolar RV ES y EN, migración EN y el hub EN. Ritmo normal.
+
+### Indexación (URL Inspection de Google por la API)
+- Todas "Submitted and indexed" con canonical propio: casos ES (Dr. La Rosa 12-08; Lu Apuntes, Apoyo Escolar RV y SIED 12-09), casos EN (Lu Apuntes y SIED 12-09, Apoyo Escolar RV 12-12), protección EN (12-09), migración ES (12-08), **migración EN (12-13)** y evals ES (12-09).
+- Dr. La Rosa EN: 09-30 (ver arriba).
+
+### Auditoría técnica
+- Crawl de producción (`audit.py`): 50/50 URLs del sitemap con 200, canonical self, un H1, sin `noindex` y JSON-LD que parsea. robots.txt y llms.txt 200. El meta `msvalidate.01` y los `alt` nuevos están en producción.
+
+### Cambios
+
+| # | URL | Qué cambió | Por qué (dato) | Hipótesis | Métrica a mirar | Revisión |
+|---|---|---|---|---|---|---|
+| 60 | Todo el sitio (`src/layouts/main.astro`) + Bing Webmaster Tools | Meta `msvalidate.01` en el `<head>`. Sitio agregado y verificado en la cuenta de Bing Webmaster del usuario, sitemap reenviado y pedido de indexación en Bing de las dos guías de apuntes. | Bing Webmaster era la tarea pendiente número 2 desde octubre. Las respuestas generadas basadas en Bing citan contenido que nuestras guías cubren, y no aparecemos. Las dos guías de apuntes figuraban "Discovered but not crawled" en Bing. | Con el sitio verificado tenemos datos de Bing (impresiones, citas en Copilot, cobertura) y podemos pedir indexación sin depender de IndexNow. Que las guías de apuntes entren al índice de Bing en una semana. | Estado de las guías en Bing; impresiones en Bing (línea de base: 11 en 52 días); citas en AI Performance (línea de base: 0); URLs indexadas (línea de base: 73). | 2026-12-21 |
+| 61 | `/casos/*` y `/en/cases/*` (`CaseStudyPage.astro`) | El logo del cliente usa el nombre del cliente como `alt` cuando `logoAlt` está vacío (Lu Apuntes y Dr. La Rosa). Se sacó el `aria-label` del `div`, que los lectores de pantalla ignoran. Las tarjetas (`CaseCard.astro`) siguen con `alt=""` porque llevan el nombre en texto al lado. | Bing marca "Alt attribute for images is missing" en Dr. La Rosa EN. En la página del caso el logo no tiene texto al lado, así que el `alt` vacío dejaba la imagen sin nombre. | Ninguna sobre tráfico: es accesibilidad y asociación de la imagen con la marca del cliente. | Que el aviso de Bing desaparezca de los casos. | 2026-12-21 |
+
+- No se tocó contenido: las páginas con señal están en ventana. `updated` no cambió, así que el CI no mandó IndexNow ("no URL changed").
+
+### Envíos
+- Deploys por push a `main`: `eb2162e` (run 49282176482) y el de `alt` (run 49284455302), los dos ok.
+- Google `request_indexing` (cuenta 0): Dr. La Rosa EN, aceptada.
+- Bing: sitemap reenviado; indexación pedida para `/plataformas-educativas/vender-apuntes-online/` y `/en/education-platforms/sell-study-notes-online/`.
+
+### Pendientes / hipótesis para próximas corridas
+- **12-15**: ver si Dr. La Rosa EN se releyó. **12-16**: corrección ES/EN. **12-18**: #53 (evals; "tutorial de evaluación de agente" 24 imp en 28 d en pos ~25). **12-21**: #60 y #61 en Bing. **12-22**: #48 (migración; la EN ya se releyó el 12-13), #56, #57 y #58. **12-23**: #59 (GSC + SERP real de OpenSEO, USA, profundidad 30, línea de base pos 21). **2027-01-04**: #54.
+- **Bing Webmaster entra en la rutina:** en cada corrida, mirar Search Performance y AI Performance de vantalogics.com y pedir indexación en Bing de lo que cambie (cuota de 100 URLs por día, no comparte cupo con Google). Antes de reescribir una página "porque no la cita ChatGPT", verificar en Bing si está indexada y en qué posición.
+- SERP real del hub: no volver a medirla hasta que haya un link externo nuevo.
+- Umbrales vigentes: ninguno abierto. Se anotan las queries con "membresía" (pos 45+) y "plataforma sied" (navegacional). No se persiguen "ai tuition management", "migrate from engrade pro", "auto-marked quizzes" ni "homework".
+- **Cada corrida:** `cf auth whoami`, `bun run crawlers 2` (y 7 si hace falta), GSC con `/tmp/seo41/` vía `uv run`, Bing Webmaster (rendimiento y citas), pedido de indexación para lo que cambió y no se releyó (Google: máximo 4–5 URLs; Bing: sin ese límite).
+- **Para el dueño, en orden de impacto:** (1) links desde los sitios de los clientes hacia el caso o el hub: Bing también lo marca como su recomendación principal ("not enough inbound links from high quality domains"); (2) decidir si Apoyo Escolar RV se presenta con 22.000+ registrados o con los 18.700 que publica el cliente; (3) `sameAs` con más perfiles reales y autor con nombre; (4) el commit `6ce459f` con atribución y los montos de comisión de Hotmart en el pilar. ~~Bing Webmaster Tools~~: hecho el 12-14.
+- No tocar: protección ES/EN (#59, 12-23), guía de apuntes (#54), cobros (#56), casos (#52 consolidado; #55, #57, #58, #61), evals ES/EN (#53), corrección ES/EN (12-16), migración ES/EN (12-22), nota de costo ES/EN (consolidada), hub (autoridad, no on-page), redirecciones e índice de soluciones (consolidados), páginas de servicio de evaluación (cerradas).
+
+### Evolución desde el inicio del log
+
+| Corrida | Ventana 28 d | Clics | Impresiones | Posición |
+|---|---|---|---|---|
+| 1 (10-05) | 09-07 → 10-05 | 4 | ~85 | ~7 (90 d: 29,5) |
+| 6 (10-12) | 09-14 → 10-11 | 5 | 89 | 12,3 |
+| 11 (10-19) | 09-21 → 10-18 | 6 | 103 | 8,6 |
+| 13 (10-21) | 09-23 → 10-20 | 8 | 107 | 8,8 |
+| 20 (10-30) | 10-02 → 10-29 | 7 | 158 | 7,9 |
+| 26 (11-09) | 10-12 → 11-08 | 5 | 248 | 8,4 (6,8 sin el 11-04) |
+| 31 (11-16) | 10-19 → 11-15 | 3 | 328 | 8,3 (7,1 sin el 11-04) |
+| 36 (11-23) | 10-26 → 11-22 | 3 | 398 | 9,6 |
+| 41 (11-30) | 11-02 → 11-29 | 2 | 478 | 13,8 |
+| 46 (12-07) | 11-09 → 12-06 | 3 | 562 | 16,2 |
+| 49 (12-10) | 11-12 → 12-09 | 4 | 597 | 16,5 |
+| 50 (12-11) | 11-13 → 12-10 | 5 | 622 | 16,7 |
+| 51 (12-14) | 11-16 → 12-13 | 7 | 665 | 17,2 |
+
+(Tabla completa corrida por corrida en la corrida 50. Bing, primera medición: 11 impresiones, 0 clics y 0 citas en Copilot entre el 10-22 y el 12-12; 73 URLs indexadas.)
