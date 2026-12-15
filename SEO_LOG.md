@@ -4158,3 +4158,89 @@ GSC salió de la API directa con los scripts de `/tmp/seo41/` (`uv run -q --with
 | 51 (12-14) | 11-16 → 12-13 | 7 | 665 | 17,2 |
 
 (Tabla completa corrida por corrida en la corrida 50. Bing, primera medición: 11 impresiones, 0 clics y 0 citas en Copilot entre el 10-22 y el 12-12; 73 URLs indexadas.)
+
+---
+
+## 2026-12-15 — Corrida 52
+
+GSC salió de la API directa. `/tmp/seo41/` ya no existe, así que los scripts se rehicieron en una ruta persistente: `/root/.local/share/vantalogics-seo/` (ver Herramientas).
+
+### Métricas generales (GSC, datos hasta 2026-12-14; el 12-13 y el 12-14 son preliminares)
+
+| Ventana | Clics | Impresiones | CTR | Posición |
+|---|---|---|---|---|
+| Últimos 28 d (11-17 → 12-14) | 6 | 682 | 0,9 % | 17,4 |
+| 28 d anteriores (10-20 → 11-16) | 4 | 348 | 1,1 % | 8,6 |
+| Últimos 7 d (12-08 → 12-14) | 4 | 224 | 1,8 % | 15,7 |
+| 7 d anteriores (12-01 → 12-07) | 1 | 193 | 0,5 % | 18,6 |
+
+- **28 d: 682 impresiones, récord (665 ayer), casi el doble de los 28 d anteriores.** Los clics pasan de 7 a 6 porque uno salió de la ventana.
+- **La guía de apuntes EN (#54) ya es la página con más impresiones de la semana: 41 en pos 15,9, con su primer clic, a los 8 días de publicada.** Las guías de migración, protección y cobros tenían entre 1 y 3 impresiones en sus primeras dos semanas. La ES suma 10 en pos 13,3.
+- **#59: "download protection for courses" 16 imp en la semana en pos 7,2** (5 en pos 17,2 la anterior). Revisión formal el 12-23.
+- Lu Apuntes ES: 32 imp y 2 clics (8 y 0 la anterior), por "lu apuntes" (16 imp en pos 10,1).
+- "tutorial de evaluación de agente" → evals ES: 12 imp en pos 26,2, sin cambio. Se evalúa el 12-18.
+- Query de universidad (nota de costo EN): 7 imp en pos 3,9 (16 en pos 1,4 la anterior). Dentro del criterio del #44 (reabrir si cae de pos 5 de forma sostenida).
+- Corrección ES: 2 imp (7 la anterior). Corrección EN: 11 en pos 28,8 (28 la anterior). Se evalúan mañana.
+- Canibalización: solo "luapuntes", la marca del cliente, aparece con 5 URLs propias. No se actúa.
+- Dispositivo (7 d): desktop 116 imp en pos 14,2, mobile 104 en 17,6. Países: USA 54, Argentina 42, España 18, México 14.
+
+### Hallazgo: la guía de apuntes había quedado desactualizada en 8 días
+- El repo de Lu Apuntes cambió la lectura entre el 12-12 y el 12-14 (`bec6002`, `f6e45ed`): el servidor dibuja cada página y manda una imagen. Ya no existe la ruta que entregaba el PDF por tramos. Está en producción: el JS público de luapuntes.com pide `/files/…/pages/…`.
+- La guía decía "el visor la va pidiendo por tramos" y "ahora pide solo los tramos que necesita". Era falso desde ayer, en la página que más crece.
+- El cambio es además la respuesta a lo que preguntan los buscadores. En la corrida 50 la respuesta generada para "sell study notes online how to stop people sharing the PDF" ya concluía que lo más fuerte es mostrar la página como imagen. Hoy "PDF viewer without download button can students still save the file" concluye lo mismo y cita un plugin de Moodle (Secure PDF), foros de Canvas y de Adobe. No encontré a nadie que lo cuente con un caso en producción.
+
+### Cambios
+
+| # | URL | Qué cambió | Por qué (dato) | Hipótesis | Métrica a mirar | Revisión |
+|---|---|---|---|---|---|---|
+| 62 | `/plataformas-educativas/vender-apuntes-online/` + `/en/education-platforms/sell-study-notes-online/` | **Dato vencido corregido y sección reescrita**: "La lectura: páginas como imagen en lugar de un PDF". Cuenta por qué un visor que recibe el PDF no alcanza aunque esconda el botón, con una tabla de tres formas de entrega, lo que pasa a resolver el servidor (nitidez, búsqueda, enlaces, topes) y el costo (no se selecciona texto, no lo lee un lector de pantalla). FAQ nueva: "¿Alcanza con sacar el botón de descarga del visor?". Se actualizan `answer`, la FAQ de compartir PDFs, una fila de la tabla de fallas y la prueba 4. `updated: 2026-12-15`. Title, meta y H1 sin cambios. | Error de datos, así que se toca aunque estuviera en ventana. 41 imp en la semana la EN. | La página conserva las queries de "sell notes" y suma alguna sobre evitar la descarga o compartir PDFs. | Impresiones y posición de las dos URLs; queries con "pdf", "download", "share", "compartir" o "descargar". | 2027-01-04 (junto con el #54) |
+
+- **No se publicó** la marca oculta que agregó el cliente el 12-12 ni los valores de los topes: contarlo ayuda a esquivarlos.
+- **Protección ES/EN no se tocó.** No dice nada falso (la parte de PDFs describe a Apoyo Escolar RV) y el #59 se mide el 12-23. Ese día, si el title funcionó, sumar ahí una sección corta sobre páginas como imagen, con link a la guía.
+
+### Indexación (URL Inspection de Google por la API, las 50 URLs del sitemap)
+- **50 de 50 "Submitted and indexed" con canonical propio.** Primera vez en varias corridas que se revisan todas.
+- **Dr. La Rosa EN releída el 12-14** (pedido manual de ayer), después de 75 días. Se cierra ese pendiente.
+- La más atrasada es `/blog/evaluar-un-tutor-de-ia-antes-de-abrirlo/`: último rastreo 09-16, con el cambio del 10-14 sin leer. Pedida hoy.
+
+### Crawlers (`bun run crawlers 2`, 12-13 → 12-15)
+- `cf auth whoami` sin errores.
+- OAI-SearchBot: protección EN (2 hoy). ChatGPT-User: cobros ES y home (12-13). **ClaudeBot, PerplexityBot y DuckAssistBot: nada en 2 días.**
+- Googlebot: 35 rutas, entre ellas las dos guías de apuntes y Dr. La Rosa EN (3 veces). bingbot: 17 rutas, ninguna guía de apuntes.
+
+### Bing Webmaster
+- 10-22 → 12-13: 11 impresiones, 0 clics y 0 citas en AI Performance. Igual que ayer.
+- **Las dos guías de apuntes siguen "Discovered but not crawled"**, un día después del primer pedido. Pedidas de nuevo hoy, con el contenido nuevo.
+
+### Auditoría técnica
+- Crawl de producción después del deploy: 50/50 con 200, canonical self, un H1, sin `noindex`, hreflang, JSON-LD que parsea, imágenes con `alt` y 52 links internos sin rotos. `http`, `www` y URL sin barra dan 301; una inexistente, 404.
+- Avisos menores que el crawl anterior no miraba: 10 metas de más de 165 caracteres (la peor, evals ES con 206) y 15 titles de más de 65. No se tocan en bloque: casi todas tienen pocas impresiones. La de evals ES se ve el 12-18.
+
+### Envíos
+- Deploy por push a `main` (commit `470e387`, run 49536111625, ok). IndexNow desde CI: 200 para las 2 URLs. Sitemap reenviado a GSC, 0 errores.
+- `request_indexing` (cuenta 0): guías de apuntes ES y EN y evaluar un tutor ES, las 3 aceptadas.
+
+### Herramientas
+- `/root/.local/share/vantalogics-seo/`: `gsc.py <fecha_fin>` (todas las ventanas y cruces), `inspect_urls.py [urls]` (sin argumentos revisa el sitemap entero y tarda varios minutos: correr en segundo plano), `audit.mjs` y `bing.sh <tab> <url> [request]`. Los `.py` van con `uv run -q --with google-api-python-client --with google-auth python -I`.
+
+### Pendientes / hipótesis para próximas corridas
+- **12-16**: corrección ES/EN y ver si Google releyó las 3 URLs pedidas hoy. **12-18**: #53 (evals ES; si se toca, acortar la meta de 206 caracteres). **12-21**: #60 y #61 en Bing. **12-22**: #48 (migración), #56, #57 y #58. **12-23**: #59 (GSC + SERP real de OpenSEO, USA, profundidad 30, línea de base pos 21) y sección de páginas como imagen en protección. **2027-01-04**: #54 y #62.
+- **Nuevo en cada corrida: `git log` de `/projects/luapuntes` y `/projects/apoyoescolarrv` desde la corrida anterior.** Si cambió algo que una guía describe, se corrige ese día. También es la mejor fuente de contenido propio.
+- SERP real del hub: no volver a medirla hasta que haya un link externo nuevo.
+- Umbrales vigentes: ninguno abierto. Siguen sin perseguirse "ai tuition management", "migrate from engrade pro", "auto-marked quizzes", "homework" y "plataforma sied".
+- **Para el dueño, en orden de impacto (sin cambios):** (1) links desde los sitios de los clientes hacia el caso o el hub; (2) decidir si Apoyo Escolar RV se presenta con 22.000+ registrados o con los 18.700 que publica el cliente; (3) `sameAs` con más perfiles reales y autor con nombre; (4) el commit `6ce459f` con atribución y los montos de comisión de Hotmart en el pilar.
+- No tocar: guías de apuntes (#54 y #62, 2027-01-04), protección ES/EN (#59, 12-23), cobros (#56), casos, evals ES/EN (#53), corrección ES/EN (12-16), migración ES/EN (12-22), nota de costo ES/EN (consolidada), hub (autoridad, no on-page), redirecciones e índice de soluciones (consolidados), páginas de servicio de evaluación (cerradas).
+
+### Evolución desde el inicio del log
+
+| Corrida | Ventana 28 d | Clics | Impresiones | Posición |
+|---|---|---|---|---|
+| 1 (10-05) | 09-07 → 10-05 | 4 | ~85 | ~7 (90 d: 29,5) |
+| 20 (10-30) | 10-02 → 10-29 | 7 | 158 | 7,9 |
+| 36 (11-23) | 10-26 → 11-22 | 3 | 398 | 9,6 |
+| 46 (12-07) | 11-09 → 12-06 | 3 | 562 | 16,2 |
+| 50 (12-11) | 11-13 → 12-10 | 5 | 622 | 16,7 |
+| 51 (12-14) | 11-16 → 12-13 | 7 | 665 | 17,2 |
+| 52 (12-15) | 11-17 → 12-14 | 6 | 682 | 17,4 |
+
+(Tabla completa corrida por corrida en la corrida 50.)
