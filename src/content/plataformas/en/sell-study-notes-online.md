@@ -2,17 +2,19 @@
 title: "How to sell study notes online from your own platform: payment, delivery and reading without sending PDFs"
 seoTitle: "Sell study notes online on your own platform | Vantalogics"
 description: "How a real platform sells its study notes: bank transfers that clear on their own, reading without downloads and the buyer's details on every page."
-answer: "To sell study notes online without sending PDFs by hand you need four things: a product page that says what each set of notes includes, a payment that clears on its own, a library where the notes appear as soon as the money arrives, and a viewer that shows them without handing over the file, with the buyer's details on every page. Lu Apuntes sells 9 sets of notes across 3 subjects this way, 1,440 pages in total, to more than 600 students, and nobody checks receipts."
+answer: "To sell study notes online without sending PDFs by hand you need four things: a product page that says what each set of notes includes, a payment that clears on its own, a library where the notes appear as soon as the money arrives, and a viewer that shows each page as an image, with the buyer's details, without handing over the file. Lu Apuntes sells 9 sets of notes across 3 subjects this way, 1,440 pages in total, to more than 600 students, and nobody checks receipts."
 nav: "Selling study notes"
 order: 4
 serviceType: "Platforms for selling study notes and digital study material"
-updated: 2026-12-07
+updated: 2026-12-15
 translationOf: vender-apuntes-online
 cases:
   - lu-apuntes
 faq:
   - question: "How do I sell PDF notes without people sharing them?"
-    answer: "Do not hand over the file. If the notes are read inside the platform, there is no PDF to forward. Each page can also carry the buyer's details, and the account can be limited to one active session. A screenshot cannot be prevented, but it shows whose copy it is."
+    answer: "Do not hand over the file. If the platform shows each page as an image, there is no PDF to save or forward. Each page can also carry the buyer's details, and the account can be limited to one active session. A screenshot cannot be prevented, but it shows whose copy it is."
+  - question: "Is it enough to remove the download button from the viewer?"
+    answer: "No. If the viewer receives the PDF, the browser already has the file, whole or in parts, and someone with technical knowledge can save it even without a button. To keep the file from leaving, the server has to draw each page and send only the image. Lu Apuntes has worked this way since December 2026."
   - question: "Can I take bank transfers without checking receipts?"
     answer: "Yes. Each purchase generates its own virtual account and alias. When the money arrives, the provider notifies the platform, which compares the amount with the order and unlocks the notes. Lu Apuntes only takes payments this way: students do not send a receipt or message anyone."
   - question: "How many sets of notes do I need to justify my own platform?"
@@ -62,13 +64,30 @@ Lu Apuntes only takes bank transfers. Each order gets its own virtual account nu
 
 In August 2026 we added a form to claim purchases made outside the platform. We removed it the next day without a single request. The hard cases (incomplete transfers, repeated notifications, double payments) are in [how to charge and grant access automatically](/en/education-platforms/payments-and-access/).
 
-## Reading: a viewer instead of a file
+## Reading: pages as images instead of a PDF
 
-The original PDF sits in private storage and has no public link. When the student opens the notes, the platform generates a copy with their details and the viewer requests it in chunks. Each chunk checks again that the session is still active and that they bought those notes.
+The original PDF sits in private storage and has no public link. When the student opens the notes, the server prepares a copy with their details, draws the page they are reading and sends only that image. The PDF never reaches the phone or the computer.
 
-Three measures work together:
+It did not start that way. Until December 2026 the viewer received the PDF in chunks and drew it in the browser. There was no download button, but to read the full set of notes the browser ended up receiving the full file, and someone with technical knowledge could put it back together. That is true of any viewer that receives the PDF, even if it hides the button.
 
-- **The buyer's details on every page.** Name, ID number and phone, diagonally and in the footer, with the date.
+| How the notes are delivered | What reaches the device | What it takes to copy them |
+| --- | --- | --- |
+| PDF download | The complete file | Forwarding it |
+| PDF viewer with no download button | The file, whole or in chunks | Technical knowledge to save it or put it back together |
+| Pages as images | One image per page opened | Collecting the pages one by one, all with the buyer's details |
+
+Once you send images, the server has to handle what the browser used to do:
+
+- **Sharpness.** Each image is requested for the screen width and zoom, up to 1,800 pixels.
+- **Search.** The server searches the text of the notes and returns the page and the exact spot to highlight.
+- **Links.** The ones in the PDF are placed over the image and can still be tapped.
+- **Reading limits.** There is a maximum number of pages per minute, per hour and per day. It is meant to stop a program trying to download everything, not a person studying, and going over it is recorded.
+
+It also has a cost: the text cannot be selected and a screen reader cannot read the image. If you have students who use one, plan an accessible version for them.
+
+Three measures complete the viewer:
+
+- **The buyer's details on every page.** Name, ID number and phone, with the date. Since December it also shows the holder of the account that made the transfer.
 - **One session per account.** If someone signs in from another device, the previous one goes back to the login screen within about 30 seconds.
 - **Permissions that can be revoked.** Blocking an account removes its access to all its notes.
 
@@ -82,12 +101,12 @@ If students cannot download the PDF, the viewer has to work every time. This is 
 | --- | --- | --- |
 | Blank pages on iPhone and a wait of almost 40 seconds on a computer | Notes exported from Canva with images of 6005 × 3380 pixels: a single page could take up close to 2 GB of memory | The platform shrinks those images when the PDF is uploaded and keeps the original separately |
 | Notes took 10 seconds to start opening | The student was waiting for their stamped copy to finish saving | The copy is shown right away and saved in the background |
-| Five minutes reading a 12.5 MB set of notes downloaded 54 MB | The viewer requested the whole file every time it reopened it | It now requests only the chunks it needs |
+| Five minutes reading a 12.5 MB set of notes downloaded 54 MB | The viewer requested the whole file every time it reopened it | First it moved to requesting only the chunks it needed. Since December 2026 it requests only the image of each page |
 | The viewer asked for a reload after hours in the background | Temporary permissions expired while the tab was hidden | They renew on their own when the student comes back |
 
 You can prevent the first one before uploading anything: if you design in Canva, check the size of your images and open the PDF on a phone that is not new.
 
-The viewer also searches text inside the notes, keeps links working and lets students choose between turning pages and scrolling down.
+The viewer also lets students choose between turning pages and scrolling down.
 
 ## Expire, archive or update
 
@@ -104,7 +123,7 @@ Be careful with the sales copy: if the notes expire, do not promise access forev
 1. **Buy from a phone** and close the tab after transferring. The notes have to appear anyway.
 2. **Open the heaviest notes** on a phone that is several years old.
 3. **Sign in with the same account on another device.** The first session has to close.
-4. **Copy the PDF address** and open it in an incognito window. It must not open.
+4. **Look at what the browser receives.** Open a set of notes with the Network tab of the developer tools in view. If the PDF shows up there, it can be saved even without a button.
 5. **Archive a set of notes** and check that existing buyers can still read it.
 6. **Read the product page as someone who does not know you.** It has to be clear what is included, which exam it is for and how long it can be read.
 

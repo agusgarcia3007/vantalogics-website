@@ -2,16 +2,18 @@
 title: "Cómo vender apuntes online desde tu propia plataforma: cobro, entrega y lectura sin mandar PDFs"
 seoTitle: "Vender apuntes online con plataforma propia | Vantalogics"
 description: "Cómo vende sus apuntes una plataforma real: transferencias que se acreditan solas, lectura sin descarga y los datos del comprador en cada página."
-answer: "Para vender apuntes online sin mandar PDFs a mano hacen falta cuatro cosas: una ficha que diga qué trae cada apunte, un cobro que se acredite solo, una biblioteca donde el apunte aparece apenas entra el pago y un visor que lo muestre sin entregar el archivo, con los datos del comprador en cada página. Lu Apuntes vende así 9 apuntes de 3 materias, 1.440 páginas en total, a más de 600 estudiantes, y nadie revisa comprobantes."
+answer: "Para vender apuntes online sin mandar PDFs a mano hacen falta cuatro cosas: una ficha que diga qué trae cada apunte, un cobro que se acredite solo, una biblioteca donde el apunte aparece apenas entra el pago y un visor que muestre cada página como imagen, con los datos del comprador, sin entregar el archivo. Lu Apuntes vende así 9 apuntes de 3 materias, 1.440 páginas en total, a más de 600 estudiantes, y nadie revisa comprobantes."
 nav: "Vender apuntes"
 order: 4
 serviceType: "Plataformas para vender apuntes y material de estudio digital"
-updated: 2026-12-07
+updated: 2026-12-15
 cases:
   - lu-apuntes
 faq:
   - question: "¿Cómo vendo apuntes en PDF sin que los compartan?"
-    answer: "No entregues el archivo. Si el apunte se lee dentro de la plataforma, no hay un PDF para reenviar. Además, cada página puede llevar los datos de quien lo compró y la cuenta puede tener una sola sesión activa. Una captura de pantalla no se puede impedir, pero muestra de quién es la copia."
+    answer: "No entregues el archivo. Si la plataforma muestra cada página como imagen, no hay un PDF para guardar ni para reenviar. Además, cada página puede llevar los datos de quien lo compró y la cuenta puede tener una sola sesión activa. Una captura de pantalla no se puede impedir, pero muestra de quién es la copia."
+  - question: "¿Alcanza con sacar el botón de descarga del visor?"
+    answer: "No. Si el visor recibe el PDF, el navegador ya tiene el archivo, entero o por partes, y alguien con conocimientos técnicos lo puede guardar aunque no haya botón. Para que el archivo no salga, el servidor tiene que dibujar cada página y mandar solo la imagen. Lu Apuntes funciona así desde diciembre de 2026."
   - question: "¿Puedo cobrar los apuntes por transferencia sin revisar comprobantes?"
     answer: "Sí. Cada compra genera su propia cuenta virtual y su alias. Cuando entra el dinero, el proveedor avisa, la plataforma compara el monto con la orden y habilita el apunte. Lu Apuntes cobra solo así: el alumno no manda el comprobante ni le escribe a nadie."
   - question: "¿Cuántos apuntes necesito para tener una plataforma propia?"
@@ -61,13 +63,30 @@ Lu Apuntes cobra solo por transferencia. Cada orden recibe su propia cuenta virt
 
 En agosto de 2026 sumamos un formulario para reclamar compras hechas por fuera de la plataforma. Lo sacamos al día siguiente, sin una sola solicitud. Los casos difíciles (transferencias incompletas, avisos repetidos, pagos dobles) están en [cómo cobrar y dar acceso automático](/plataformas-educativas/cobros-y-acceso/).
 
-## La lectura: un visor en lugar de un archivo
+## La lectura: páginas como imagen en lugar de un PDF
 
-El PDF original está en un almacenamiento privado y no tiene un enlace público. Cuando el alumno abre el apunte, la plataforma genera una copia con sus datos y el visor la va pidiendo por tramos. En cada tramo se vuelve a comprobar que la sesión siga activa y que tenga el apunte comprado.
+El PDF original está en un almacenamiento privado y no tiene un enlace público. Cuando el alumno abre el apunte, el servidor prepara una copia con sus datos, dibuja la página que está leyendo y le manda solo esa imagen. El PDF no llega al celular ni a la computadora.
 
-Tres medidas trabajan juntas:
+No empezó así. Hasta diciembre de 2026 el visor recibía el PDF por tramos y lo dibujaba en el navegador. No había botón de descarga, pero para leer el apunte completo el navegador terminaba recibiendo el archivo completo, y alguien con conocimientos técnicos podía volver a armarlo. Le pasa a cualquier visor que recibe el PDF, aunque esconda el botón.
 
-- **Datos del comprador en cada página.** Nombre, documento y celular, en diagonal y al pie, con la fecha.
+| Cómo se entrega el apunte | Qué llega al dispositivo | Qué hace falta para copiarlo |
+| --- | --- | --- |
+| PDF para descargar | El archivo completo | Reenviarlo |
+| Visor de PDF sin botón de descarga | El archivo, entero o por tramos | Conocimientos técnicos para guardarlo o volver a armarlo |
+| Páginas como imagen | Una imagen por cada página abierta | Juntar las páginas una por una, todas con los datos del comprador |
+
+Al mandar imágenes, el servidor tiene que resolver lo que antes hacía el navegador:
+
+- **Nitidez.** Cada imagen se pide según el ancho de la pantalla y el zoom, hasta 1.800 píxeles.
+- **Búsqueda.** El servidor busca en el texto del apunte y devuelve la página y el lugar exacto para resaltar.
+- **Enlaces.** Los que trae el PDF se ubican encima de la imagen y se siguen pudiendo tocar.
+- **Topes de lectura.** Hay un máximo de páginas por minuto, por hora y por día. Está pensado para frenar a un programa que quiera bajarse todo, no a quien estudia, y cuando alguien lo pasa queda registrado.
+
+También tiene un costo: el texto no se puede seleccionar y un lector de pantalla no puede leer la imagen. Si tenés alumnos que usan uno, prevé una versión accesible para ellos.
+
+Tres medidas completan el visor:
+
+- **Datos del comprador en cada página.** Nombre, documento y celular, con la fecha. Desde diciembre también figura el titular de la cuenta que hizo la transferencia.
 - **Una sola sesión por cuenta.** Si alguien entra desde otro dispositivo, el anterior vuelve al inicio de sesión en unos 30 segundos.
 - **Permisos que se pueden quitar.** Al bloquear una cuenta, pierde el acceso a todos sus apuntes.
 
@@ -81,12 +100,12 @@ Si el alumno no puede descargar el PDF, el visor tiene que andar bien siempre. E
 | --- | --- | --- |
 | Hojas en blanco en el iPhone y casi 40 segundos de espera en la computadora | Apuntes exportados de Canva con imágenes de 6005 × 3380 píxeles: una sola hoja llegaba a ocupar cerca de 2 GB de memoria | La plataforma achica esas imágenes al subir el PDF y guarda el original aparte |
 | El apunte tardaba 10 segundos en empezar a abrir | El alumno esperaba a que su copia con marca terminara de guardarse | La copia se muestra enseguida y se guarda en segundo plano |
-| En cinco minutos de lectura de un apunte de 12,5 MB se bajaban 54 MB | El visor pedía el archivo entero cada vez que lo reabría | Ahora pide solo los tramos que necesita |
+| En cinco minutos de lectura de un apunte de 12,5 MB se bajaban 54 MB | El visor pedía el archivo entero cada vez que lo reabría | Primero pasó a pedir solo los tramos que necesitaba. Desde diciembre de 2026 pide solo la imagen de cada página |
 | El visor pedía recargar después de horas en segundo plano | Los permisos temporales vencían mientras la pestaña estaba oculta | Se renuevan solos cuando el alumno vuelve |
 
 El primero se puede prevenir antes de subir nada: si diseñás en Canva, revisá el tamaño de las imágenes y abrí el PDF en un celular que no sea nuevo.
 
-El visor también busca texto dentro del apunte, respeta los enlaces y deja elegir entre pasar de página o deslizar las hojas hacia abajo.
+El visor también deja elegir entre pasar de página o deslizar las hojas hacia abajo.
 
 ## Vencer, archivar o actualizar
 
@@ -103,7 +122,7 @@ Un cuidado con el texto de venta: si un apunte vence, no prometas acceso para si
 1. **Comprar desde un celular** y cerrar la pestaña después de transferir. El apunte tiene que aparecer igual.
 2. **Abrir el apunte más pesado** en un teléfono de varios años.
 3. **Entrar con la misma cuenta en otro dispositivo.** La primera sesión tiene que cerrarse.
-4. **Copiar la dirección del PDF** y abrirla en una ventana de incógnito. No tiene que abrir.
+4. **Mirar qué recibe el navegador.** Abrí un apunte con la pestaña Red de las herramientas de desarrollador a la vista. Si ahí aparece el PDF, se puede guardar aunque no haya botón.
 5. **Archivar un apunte** y verificar que quien lo compró lo siga leyendo.
 6. **Leer la ficha como alguien que no te conoce.** Tiene que quedar claro qué trae, para qué examen sirve y hasta cuándo se puede leer.
 
