@@ -4244,3 +4244,96 @@ GSC salió de la API directa. `/tmp/seo41/` ya no existe, así que los scripts s
 | 52 (12-15) | 11-17 → 12-14 | 6 | 682 | 17,4 |
 
 (Tabla completa corrida por corrida en la corrida 50.)
+
+---
+
+## 2026-12-16 — Corrida 53
+
+### Métricas generales (GSC, datos hasta 2026-12-15; el 12-14 y el 12-15 son preliminares)
+
+| Ventana | Clics | Impresiones | CTR | Posición |
+|---|---|---|---|---|
+| Últimos 28 d (11-18 → 12-15) | 6 | 697 | 0,9 % | 17,5 |
+| 28 d anteriores (10-21 → 11-17) | 2 | 363 | 0,6 % | 8,8 |
+| Últimos 7 d (12-09 → 12-15) | 4 | 237 | 1,7 % | 15,7 |
+| 7 d anteriores (12-02 → 12-08) | 1 | 196 | 0,5 % | 19,6 |
+
+- **28 d: 697 impresiones, récord (682 ayer), y el triple de clics que los 28 d anteriores (6 contra 2).**
+- Guía de apuntes EN: 46 imp y 1 clic en la semana, pos 15,1. Es la página con más impresiones.
+- **#59: "download protection for courses" 16 imp en la semana en pos 6,4** (6 en pos 16,2 la anterior). Revisión formal el 12-23.
+- Lu Apuntes ES: 32 imp y 2 clics, por "lu apuntes" (15 imp en pos 9,7).
+- "tutorial de evaluación de agente" → evals ES: 12 imp en pos 25,8, igual. Se evalúa el 12-18.
+- Query de universidad (nota de costo EN): 6 imp en pos 3,5 (14 en pos 1,8 la anterior). Dentro del criterio del #44.
+- Dispositivo (7 d): desktop 120 imp en pos 14,2, mobile 113 en 17,4. Países: USA 51, Argentina 42 (2 clics), España 24, México 15.
+
+### Revisión: corrección ES/EN (#50, FAQ de equivalencias, 11-18)
+
+| Página | 10-22 → 11-05 | 11-06 → 11-18 | 11-19 → 12-15 (después) |
+|---|---|---|---|
+| ES | 27 imp en 15 d (1,8 por día) | 7 en 13 d (0,5 por día) | 17 en 27 d (0,6 por día), pos 13,5 |
+| EN | 20 en 15 d | 18 en 13 d (1,4 por día) | 76 en 27 d (2,8 por día), pos 30,2 |
+
+- **ES: la FAQ no la bajó.** El ritmo ya había caído el 11-06, 12 días antes del cambio, y después quedó igual.
+- **EN: duplica las impresiones por día, casi todas en posiciones lejanas.** De las queries visibles, "auto-marked quizzes" (18 imp, pos 71,9) no se persigue. La que sirve es la conversacional sobre motores de matemática con respuestas equivalentes (10 imp, pos 2,9), y apareció otra: "how can online maths practice products grade symbolic answers automatically?" (1 imp, pos 10).
+- **Veredicto: la FAQ se queda y se profundiza el tema que piden las dos preguntas (#63).**
+
+### Hallazgos
+- **La nota de corrección contaba la mitad de la historia.** El 10-23, ocho días después de publicarla, una auditoría del código de Apoyo Escolar RV encontró respuestas incorrectas que el motor aprobaba (`c1660b85`, en `origin/main`). La nota solo decía que los tests habían cazado dos errores antes de producción. Para comprobarlo se corrieron los mismos pares en el motor de antes y en el actual: `4` contra `4π`, `4√3` contra `4√2`, `-sen(x)` contra `sen(x)`, `22 °C` contra `20 °C` y `1 C` contra `3x10^-6 C` pasaron de aprobados a rechazados o pendientes.
+- **Cobros tenía una regla vencida desde el 11-26** (`78982ddd`): la renovación anticipada con Mercado Pago ahora suma al vencimiento vigente. La revisión del 12-07 no lo vio.
+- **Las tablas de todo el sitio no partían línea.** `.typeset-scroll table` usaba `width: max-content`, así que cada celda iba en un solo renglón. La tabla más ancha medía 2.674 px (migración ES) y la de la guía de apuntes EN 2.458 px, dentro de una columna de unos 790. Casi toda la respuesta quedaba fuera de la pantalla, también en escritorio.
+- **La guía de apuntes ES pasó de "Submitted and indexed" (ayer) a "Crawled – currently not indexed".** La inspección sigue mostrando el rastreo del 12-07, con el texto anterior al #62. Tuvo 5 impresiones el 12-15, así que el estado puede ser transitorio. No se explica por los links: tiene los mismos 7 enlaces internos que la EN, que sí está indexada.
+
+### Cambios
+
+| # | URL | Qué cambió | Por qué (dato) | Hipótesis | Métrica a mirar | Revisión |
+|---|---|---|---|---|---|---|
+| 63 | `/blog/correccion-automatica-de-cuestionarios-con-ia/` + `/en/blog/automatic-quiz-grading-with-ai/` | **Dos secciones nuevas.** "Qué cuenta como la misma respuesta: formatos, unidades y fórmulas": ocho pares respuesta/clave corridos en el motor real, y el límite (no hace álgebra). "La auditoría de octubre: cinco respuestas incorrectas que el motor aprobaba": qué aprobaba, por qué y qué hace ahora. La FAQ 2 suma la auditoría y la lista final, "Probá el corrector con respuestas incorrectas". `updated: 2026-12-16`. Title, meta, H1 y `answer` sin cambios. | Las dos preguntas conversacionales visibles de la EN son de esto. Hoy la respuesta generada para la primera dice que no encontró auditorías independientes de motores comerciales, y para la segunda, que ninguna fuente detalla cómo se implementa la equivalencia. | La EN consolida la pregunta de equivalencias y suma variantes con "symbolic", "equivalent" o "maths". | Impresiones y posición de esas queries; web search de las dos preguntas (¿nos cita?). | 2027-01-06 |
+| 64 | `/plataformas-educativas/cobros-y-acceso/` + `/en/education-platforms/payments-and-access/` | **Dato vencido corregido**: al renovar con Mercado Pago dentro de los 15 días, el plan nuevo empieza cuando vence el actual. FAQ y sección de vencimientos. `updated: 2026-12-16`. | Error de datos, así que se toca aunque estuviera en ventana (#56). | Ninguna sobre tráfico. | Con el #56. | 2026-12-22 |
+| 65 | Todo el sitio (`src/styles/typeset.css`) | Las tablas ocupan el ancho de la columna y las celdas parten línea en escritorio. En celular, cada celda tiene un tope de 17em y las filas quedan compactas. | Tablas de hasta 2.674 px en una columna de 790. Medidas después: todas entran en escritorio. | El lector ve la tabla entera. No se espera efecto directo en ranking. | Revisión visual en la próxima página con tabla nueva. | — |
+| 66 | Pie de todas las páginas ES y EN (`src/i18n/{es,en}.ts`) | Link a la guía de apuntes. | Era la única guía del cluster que faltaba en el pie, y es la que más crece. El #34 (cobros en el pie) fue neutral: no se espera que esto solo resuelva la indexación. | La guía ES vuelve al índice con el pedido de hoy y la versión nueva. | Estado en URL Inspection. | 2026-12-21 |
+
+- **Error propio corregido en la misma corrida:** el primer deploy del #66 dejó el link EN como `/en/en/…` (404) en el pie de las páginas en inglés durante un minuto y medio. Los `href` del pie se localizan solos y van siempre sin `/en/`.
+- **No se publicó** que la renovación por transferencia (Talo) no suma los días: es un hueco abierto del cliente (ver dueño).
+
+### Indexación (URL Inspection de Google, las 50 URLs del sitemap)
+- **49 de 50 indexadas con canonical propio.** La excepción es la guía de apuntes ES (arriba).
+- Evaluar un tutor ES, pedida ayer, se releyó el 12-15: estaba en el 09-16. La guía de apuntes EN figura con el rastreo del 12-14, anterior al #62.
+- Las más atrasadas: tutor de IA ES (10-21), soluciones EdTech ES (11-01) y las dos de corrección asistida (11-02 y 11-03).
+
+### Crawlers (`bun run crawlers 2`, 12-14 → 12-16)
+- El primer intento dio "Authentication error" porque el token de `cf` había vencido. `cf auth whoami` lo renueva: correrlo siempre antes.
+- OAI-SearchBot: protección EN (2 hoy). ChatGPT-User: home (hoy). ClaudeBot, PerplexityBot y DuckAssistBot: nada.
+- bingbot: 16 rutas, ninguna guía de apuntes. Googlebot: 29 rutas, entre ellas corrección ES y evals ES (12-15).
+
+### Bing Webmaster (10-22 → 12-14)
+- 11 impresiones, 0 clics y 0 citas en Copilot. Sin cambios.
+- Las dos guías de apuntes siguen "Discovered but not crawled" después de dos pedidos. No se repitió el pedido.
+
+### Auditoría técnica y envíos
+- Crawl después del último deploy: 50/50 con 200, 52 links internos sin rotos, JSON-LD que parsea, 404 y redirecciones correctas. Siguen los 21 avisos menores de largo de title o meta.
+- Tres deploys por push a `main` (runs 49792650393, 49793121831 y 49793380511), todos ok. IndexNow desde CI con las 4 URLs cambiadas. Sitemap reenviado a GSC.
+- Google `request_indexing` (cuenta 0), 4 aceptadas: guía de apuntes ES, corrección ES y EN, cobros ES. Cobros EN queda sin pedir por el cupo. Bing, 3 aceptadas: corrección ES y EN, cobros EN.
+
+### Herramientas
+- Nuevos en `/root/.local/share/vantalogics-seo/`: `page.py <ruta> <desde> <hasta>` (una página por día, query, país y dispositivo), `refs.py <rutas>` (estado y URLs de referencia según Google), `inlinks.mjs <rutas>` (quién enlaza a cada página) y `engine/` (el motor de corrección antes y después del 10-23, para verificar ejemplos).
+
+### Pendientes / hipótesis para próximas corridas
+- **12-17**: estado de la guía de apuntes ES y relectura de corrección ES/EN y cobros. **12-18**: #53 (evals ES; sumar la lección de la auditoría: el set de 115 daba 110 de 110 y no contenía los casos que rompían el motor; acortar la meta de 206 caracteres). **12-21**: #60, #61 y #66. **12-22**: #48, #56, #57, #58 y #64. **12-23**: #59 (GSC + SERP real de OpenSEO, USA, profundidad 30, línea de base pos 21) y sección de páginas como imagen en protección. **2027-01-04**: #54 y #62. **2027-01-06**: #63.
+- **Si el 12-21 la guía de apuntes ES sigue fuera del índice con la versión nueva leída**, comparar con el caso Lu Apuntes ES, que es el que sale por "vender apuntes online" (pos 10), y decidir cuál de las dos responde esa intención.
+- En cada corrida, además del `git log` de los repos de clientes desde la última, comparar contra la fecha de publicación de cada guía: los dos datos vencidos de hoy eran de octubre y noviembre, y revisar solo desde ayer no los habría encontrado.
+- **Para el dueño, en orden de impacto:** (1) links desde los sitios de los clientes hacia el caso o el hub; (2) **nuevo, en Apoyo Escolar RV:** la renovación anticipada pagada por transferencia no suma los días restantes (`talo.ts` no usa `renewalAccessStart`), y el corrector rechaza `x+y` contra `y+x`; (3) decidir si el caso se presenta con 22.000+ registrados o con los 18.700 que publica el cliente; (4) `sameAs` con más perfiles reales y autor con nombre; (5) el commit `6ce459f` con atribución y los montos de comisión de Hotmart en el pilar.
+- No tocar: corrección ES/EN (#63), guías de apuntes (#54 y #62), protección ES/EN (#59), cobros (#56 y #64), casos, evals ES/EN hasta el 12-18, migración ES/EN (12-22), nota de costo ES/EN (consolidada), hub (autoridad, no on-page), redirecciones e índice de soluciones (consolidados), páginas de servicio de evaluación (cerradas).
+
+### Evolución desde el inicio del log
+
+| Corrida | Ventana 28 d | Clics | Impresiones | Posición |
+|---|---|---|---|---|
+| 1 (10-05) | 09-07 → 10-05 | 4 | ~85 | ~7 (90 d: 29,5) |
+| 20 (10-30) | 10-02 → 10-29 | 7 | 158 | 7,9 |
+| 36 (11-23) | 10-26 → 11-22 | 3 | 398 | 9,6 |
+| 46 (12-07) | 11-09 → 12-06 | 3 | 562 | 16,2 |
+| 51 (12-14) | 11-16 → 12-13 | 7 | 665 | 17,2 |
+| 52 (12-15) | 11-17 → 12-14 | 6 | 682 | 17,4 |
+| 53 (12-16) | 11-18 → 12-15 | 6 | 697 | 17,5 |
+
+(Tabla completa corrida por corrida en la corrida 50.)
