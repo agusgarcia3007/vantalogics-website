@@ -4,7 +4,7 @@ seoTitle: "Corrección automática de cuestionarios con IA: caso real — Vantal
 description: "5.563 respuestas reales: el 99,4 % se corrige contra una clave verificada. Cuando la IA ponía la nota, el 43 % de los alumnos tuvo un veredicto inconsistente."
 answer: "En una academia con 5.563 respuestas de desarrollo sin corregir, el 99,4 % se puede corregir sin IA en el momento de corregir: comparando contra una clave verificada. Cuando la IA dictaminaba respuesta por respuesta, 80 de 185 alumnos (43 %) recibieron un veredicto opuesto al de otro alumno con la misma respuesta. La IA sirve para construir la clave y para redactar la devolución, no para poner la nota."
 date: 2026-10-15
-updated: 2026-11-18
+updated: 2026-12-16
 cluster: casos
 industry: edtech-y-plataformas-educativas
 useCases:
@@ -20,7 +20,7 @@ faq:
   - question: "¿Se puede corregir un cuestionario con ChatGPT u otro modelo de lenguaje?"
     answer: "Se puede usar el modelo para resolver el ejercicio, y lo hace bien: en nuestra medición resolvió el mismo ejercicio correctamente 24 de 25 veces. Lo que no conviene es que dictamine respuesta por respuesta. Sobre 185 respuestas reales, el veredicto cambió entre llamadas para respuestas idénticas y afectó al 43 % de los alumnos. El modelo sirve para construir una clave una vez; la corrección después es una comparación determinística."
   - question: "¿La corrección automática acierta cuando el alumno escribe una respuesta equivalente o en un formato raro?"
-    answer: "Solo si el motor compara valores y no texto. El nuestro convierte unidades (463 cm/s es 4,63 m/s), lee fracciones, notación científica escrita a mano y coma o punto decimal, y separa las respuestas de varias partes por su etiqueta. Contra 115 correcciones manuales que ya existían, decidió 110, se abstuvo en 5 y acertó las 110; las 4 diferencias con la nota manual eran errores de la corrección manual. Cuando no sabe leer un formato devuelve \"no soportado\" y deja la respuesta para la docente en vez de adivinar."
+    answer: "Solo si el motor compara valores y no texto. El nuestro convierte unidades (463 cm/s es 4,63 m/s), lee fracciones, notación científica escrita a mano y coma o punto decimal, y separa las respuestas de varias partes por su etiqueta. Contra 115 correcciones manuales que ya existían, decidió 110, se abstuvo en 5 y acertó las 110; las 4 diferencias con la nota manual eran errores de la corrección manual. Esa muestra no alcanzó: en octubre de 2026 una auditoría del código encontró cinco casos que el motor aprobaba y no debía, como «4» contra «4π», y se corrigieron. Cuando no sabe leer un formato devuelve \"no soportado\" y deja la respuesta para la docente en vez de adivinar."
   - question: "¿Qué pasa con las respuestas que necesitan criterio?"
     answer: "Quedan pendientes para el docente. En una cátedra de física y química fueron el 0,6 % de las respuestas de desarrollo. Para preguntas abiertas en prosa, donde el criterio es la mayor parte del trabajo, el enfoque es otro: rúbrica explícita, borrador con evidencia citada y un docente que firma la nota."
   - question: "¿Hay que cargar las claves a mano?"
@@ -81,6 +81,39 @@ El motor tiene tres salidas, no dos: coincide, no coincide y **no soportado**. L
 
 Lo validamos contra 115 correcciones manuales que ya existían. Decidió 110 y se abstuvo en 5. En las 110 que decidió acertó todas, y las 4 diferencias con la corrección manual resultaron ser errores de la corrección manual. Los tests también cazaron dos errores propios antes de producción: `0,188 m` leído como 188 metros y `Rta: -3` perdiendo el signo.
 
+## Qué cuenta como la misma respuesta: formatos, unidades y fórmulas
+
+Estos pares se corrieron en el motor que está en producción:
+
+| El alumno escribe | La clave dice | Resultado | Por qué |
+|---|---|---|---|
+| `463 cm/s` | `4,63 m/s` | Coincide | Misma magnitud: convierte y compara |
+| `-0,0556` | `-1/18` | Coincide | Fracción y decimal son el mismo valor, con 1 % de tolerancia por redondeo |
+| `2,4.10^-3 mol/s` | `0,0024 mol/s` | Coincide | Lee la notación científica escrita a mano |
+| `20.000 m` | `20000 m` | Coincide | El punto puede ser decimal o de miles: prueba las dos lecturas antes de rechazar |
+| `4,5 m/s` | `4,63 m/s` | No coincide | La diferencia supera el 1 % |
+| `-sen(x)` | `sen(x)` | No coincide | El signo cuenta |
+| `5 m` | `5 s` | No soportado | Son magnitudes distintas: lo mira una persona |
+| `2(x+1)` | `2x+2` | No soportado | Son equivalentes, pero el motor no hace álgebra |
+
+La última fila es el límite de este enfoque. El motor compara valores, no manipula expresiones. Una fórmula escrita solo con letras se compara como texto, así que `x+y` y `y+x` son distintas para él. Cada clave puede guardar formas equivalentes: cuando la docente marca que otra forma también estaba bien, queda registrada y las siguientes se aceptan solas. En esta cátedra alcanza, porque el 90,8 % de las respuestas es un valor. En una materia donde la respuesta suele ser una expresión, la comparación tiene que sumar álgebra computacional que verifique la equivalencia.
+
+## La auditoría de octubre: cinco respuestas incorrectas que el motor aprobaba
+
+Acertar 110 de 110 no demostraba que el motor fuera seguro. Demostraba que esa muestra no tenía los casos que lo rompían. El 23 de octubre de 2026, con la corrección ya en producción, auditamos el código del motor con la pregunta inversa: qué respuestas incorrectas aprobaría.
+
+| Respuesta incorrecta | Clave | Por qué la aprobaba | Ahora |
+|---|---|---|---|
+| `22 °C` | `20 °C` | Pasaba las dos a kelvin, y el 1 % de 293 K son casi 3 grados | No coincide |
+| `1 C` | `3x10^-6 C` | Leía la C de coulomb como grados Celsius | No coincide |
+| `4` | `4π` | Leía el primer número y tomaba el resto por una unidad desconocida. Lo mismo con `4√3` contra `4√2` y `2x-5` contra `2x+3` | No soportado |
+| `-sen(x)` | `sen(x)` | Al limpiar el texto borraba el guion, y con él el signo menos | No coincide |
+| «la velocidad es de 5 m/s y la otra es de 7 m/s» | `5 m/s` | Se quedaba con el primer valor anunciado | No soportado |
+
+Los cinco tienen la misma causa: un paso de normalización que descartaba información y seguía adelante como si no importara. La regla que quedó es que lo que el motor no entiende no se descarta, se informa, y la respuesta pasa a una persona. Cada caso es ahora un test automático, junto con las respuestas correctas que tienen que seguir aprobando.
+
+La auditoría encontró también lo contrario. `2,4.10^-3` no se reconocía como notación científica (había 56 respuestas reales escritas con notación que el motor no leía), y «el auto queda 3 m arriba y el resultado es 12 m» se rechazaba aunque la clave fuera `12 m`. Las dos se leen bien desde entonces.
+
 ## Cómo se construye la clave sin que nadie la cargue
 
 Las claves no se escriben a mano. Se arman con fuentes de evidencia **independientes**, y la independencia importa más que la cantidad:
@@ -135,6 +168,7 @@ Desde agosto de 2026 la corrección corre al momento de la entrega. Lo que no ti
 - **Mirá la forma de las respuestas antes de elegir la técnica.** Si la mayoría es comparable, el problema es de claves, no de juicio.
 - **No dejes que el modelo dictamine respuesta por respuesta.** Que resuelva una vez, con evidencia independiente, y que la corrección sea determinística.
 - **Diseñá la abstención.** Un sistema que puede decir «no sé» es el único al que se le puede delegar la corrección.
+- **Probá el corrector con respuestas incorrectas.** Una muestra de respuestas reales mide cuánto acierta. Los errores que aprueba aparecen cuando le das respuestas mal a propósito, casi iguales a la correcta.
 - **Guardá con qué se corrigió cada respuesta.** Sin eso no hay reversión en bloque, y sin reversión cada error de clave es un reclamo por alumno.
 - **Medí antes de construir.** Medir 185 respuestas evitó poner en producción un corrector que se contradecía con el 43 % de los alumnos.
 

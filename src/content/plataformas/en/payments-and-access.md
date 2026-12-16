@@ -6,7 +6,7 @@ answer: "For a student to get the course as soon as they pay, with nobody checki
 nav: "Payments and access"
 order: 3
 serviceType: "Payments and automatic access for online academies"
-updated: 2026-12-07
+updated: 2026-12-16
 translationOf: cobros-y-acceso
 cases:
   - apoyo-escolar-rv
@@ -21,7 +21,7 @@ faq:
   - question: "What if the student transfers too little or too much?"
     answer: "If they transfer too little, the order stays pending: the provider adds deposits up on the same virtual account and, once the amount is complete, sends the payment-complete notification. If they transfer too much, the course is unlocked anyway and the difference is refunded from the provider's dashboard. If the amount or the currency does not match the order, access is not granted and the case is logged for review."
   - question: "How are expiring plans and renewals handled?"
-    answer: "Access expires on the payment approval date plus the plan's duration. A scheduled task closes each access when it expires and an hourly sweep checks that none was left open. To renew, the student can buy again once 15 days or fewer remain, and moving to a higher plan means paying only the difference while keeping the original expiry date."
+    answer: "Access expires on the payment approval date plus the plan's duration. A scheduled task closes each access when it expires and an hourly sweep checks that none was left open. To renew, the student can buy again once 15 days or fewer remain: when paying with Mercado Pago, the new plan starts counting when the current one expires, so those days are not lost. Moving to a higher plan means paying only the difference while keeping the original expiry date."
   - question: "Can I charge students in other countries?"
     answer: "Yes. Payment methods are chosen based on where the students are. At Apoyo Escolar RV, students outside Argentina pay through PayPal and see the amount in US dollars at the official exchange rate of the moment. To take card payments in other countries we add Stripe or another local processor with the same scheme of notification, reconciliation and permissions."
 ---
@@ -129,6 +129,8 @@ With access separate from payment, every situation has its place:
 At Apoyo Escolar RV each plan lasts a number of months, and access expires on the payment approval date plus that duration. Each expiry is scheduled as a task at purchase time, with three retries if it fails. On top of that, an hourly sweep looks for expired purchases left open. On expiry, the student loses the course and leaves the course's WhatsApp group.
 
 Renewal opens when the access has 15 days or fewer left. Before that, the cart does not allow buying the same plan again, which is the most common way of paying twice by accident.
+
+Renewing early should not cost the student any days. Until November 2026 the new plan counted from the payment date, so anyone renewing ten days before expiry lost those ten days. Now, when the renewal is paid with Mercado Pago inside that window, the new plan starts on the date the current one expires.
 
 ## Before opening sales: six tests
 

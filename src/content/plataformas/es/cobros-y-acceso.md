@@ -6,7 +6,7 @@ answer: "Para que el alumno tenga su curso apenas paga y nadie revise comprobant
 nav: "Cobros y acceso"
 order: 3
 serviceType: "Cobros y acceso automático para academias online"
-updated: 2026-12-07
+updated: 2026-12-16
 cases:
   - apoyo-escolar-rv
   - lu-apuntes
@@ -20,7 +20,7 @@ faq:
   - question: "¿Y si el alumno transfiere de menos o de más?"
     answer: "Si transfiere de menos, la orden queda pendiente: el proveedor suma los depósitos a la misma cuenta virtual y, cuando se completa el monto, llega el aviso de pago completo. Si transfiere de más, el curso se habilita igual y la diferencia se devuelve desde el panel del proveedor. Si el monto o la moneda no coinciden con la orden, el acceso no se habilita y el caso queda registrado para revisarlo."
   - question: "¿Cómo se manejan los planes con vencimiento y las renovaciones?"
-    answer: "El acceso vence en la fecha de aprobación del pago más la duración del plan. Una tarea programada cierra cada acceso al vencer y un barrido cada hora revisa que no quede ninguno abierto. Para renovar, el alumno puede volver a comprar cuando le quedan 15 días o menos, y si pasa a un plan superior paga solo la diferencia y conserva su fecha de vencimiento."
+    answer: "El acceso vence en la fecha de aprobación del pago más la duración del plan. Una tarea programada cierra cada acceso al vencer y un barrido cada hora revisa que no quede ninguno abierto. Para renovar, el alumno puede volver a comprar cuando le quedan 15 días o menos: si paga con Mercado Pago, el plan nuevo empieza a contar cuando vence el actual y no pierde esos días. Si pasa a un plan superior paga solo la diferencia y conserva su fecha de vencimiento."
   - question: "¿Puedo cobrarles a alumnos de otros países?"
     answer: "Sí. Los medios de pago se eligen según dónde están los alumnos. En Apoyo Escolar RV, quien está fuera de Argentina paga por PayPal y ve el monto en dólares convertido a la cotización oficial del momento. Para cobrar con tarjeta en otros países se suma Stripe u otro procesador local con el mismo esquema de aviso, conciliación y permisos."
 ---
@@ -128,6 +128,8 @@ Con el acceso separado del pago, cada situación tiene su lugar:
 En Apoyo Escolar RV cada plan dura una cantidad de meses, y el acceso vence en la fecha de aprobación del pago más esa duración. Cada vencimiento se programa como una tarea al momento de la compra, con tres reintentos si falla. Además, un barrido cada hora busca compras vencidas que hayan quedado abiertas. Al vencer, el alumno pierde el curso y sale del grupo de WhatsApp del curso.
 
 La renovación se habilita cuando al acceso le quedan 15 días o menos. Antes de eso, el carrito no deja volver a comprar el mismo plan, que es la forma más común de pagar dos veces sin querer.
+
+Renovar antes no le tiene que costar días al alumno. Hasta noviembre de 2026 el plan nuevo contaba desde el día del pago, así que quien renovaba diez días antes de vencer perdía esos diez días. Ahora, cuando la renovación se paga con Mercado Pago dentro de esa ventana, el plan nuevo arranca en la fecha en que vence el actual.
 
 ## Antes de abrir la venta: seis pruebas
 

@@ -368,7 +368,18 @@
     }
     &:where(.typeset-scroll table) {
       width: max-content;
+      min-width: 100%;
       max-width: none;
+      @media (width >= 64rem) {
+        width: 100%;
+      }
+    }
+    &:where(.typeset-scroll td) {
+      max-width: 17em;
+      @media (width >= 64rem) {
+        min-width: 8em;
+        max-width: none;
+      }
     }
     &:where(thead th) {
       font-weight: 500;
