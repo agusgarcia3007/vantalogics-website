@@ -125,6 +125,10 @@ export const es = {
             href: "/plataformas-educativas/cobros-y-acceso/",
             label: "Cobrar y dar acceso",
           },
+          {
+            href: "/plataformas-educativas/vender-apuntes-online/",
+            label: "Vender apuntes online",
+          },
           { href: "/casos/", label: "Casos" },
           { href: "#proceso", label: "Cómo trabajamos" },
         ],
