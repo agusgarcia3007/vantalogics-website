@@ -127,7 +127,7 @@ export const en: Dictionary = {
             label: "Payments and access",
           },
           {
-            href: "/en/education-platforms/sell-study-notes-online/",
+            href: "/education-platforms/sell-study-notes-online/",
             label: "Sell study notes online",
           },
           { href: "/cases/", label: "Case studies" },
