@@ -4337,3 +4337,80 @@ GSC salió de la API directa. `/tmp/seo41/` ya no existe, así que los scripts s
 | 53 (12-16) | 11-18 → 12-15 | 6 | 697 | 17,5 |
 
 (Tabla completa corrida por corrida en la corrida 50.)
+
+---
+
+## 2026-12-17 — Corrida 54
+
+### Métricas generales (GSC, datos hasta 2026-12-16; el 12-15 y el 12-16 son preliminares)
+
+| Ventana | Clics | Impresiones | CTR | Posición |
+|---|---|---|---|---|
+| Últimos 28 d (11-19 → 12-16) | 6 | 725 | 0,8 % | 17,5 |
+| 28 d anteriores (10-22 → 11-18) | 2 | 373 | 0,5 % | 8,8 |
+| Últimos 7 d (12-10 → 12-16) | 3 | 251 | 1,2 % | 15,7 |
+| 7 d anteriores (12-03 → 12-09) | 1 | 201 | 0,5 % | 18,5 |
+
+- **28 d: 725 impresiones, récord (697 ayer).**
+- Guía de apuntes EN: 56 imp y 1 clic en la semana, pos 15,9. ES: 17 imp (4 la anterior), pos 15,8. Sigue siendo el contenido que más rápido creció.
+- #59: "download protection for courses" 16 imp en la semana en pos 6,2 (8 en pos 13,9 la anterior). Revisión el 12-23.
+- "tutorial de evaluación de agente" → evals ES: 13 imp en pos 25,9, sin cambio. Se evalúa mañana.
+- Query de universidad (nota de costo EN): 4 imp en pos 3,0 (15 en pos 2,2). Posición dentro del criterio del #44; bajaron las impresiones.
+- **Nuevo: "vender apuntes", "vender apuntes online" y "vender apuntes digitales" ya muestran dos URLs propias**, el caso Lu Apuntes y la guía ES. Son de 1 a 5 imp por query en 28 d, con el caso en pos 9–14. El caso ya enlaza a la guía. No se actúa con este volumen; se decide con el #54.
+- Dispositivo (7 d): desktop 138 imp en pos 14,8, mobile 111 en 17,1. Países: USA 55, Argentina 44 (1 clic), España 30, México 16, Colombia 11.
+
+### Indexación (URL Inspection de Google, las 50 URLs que tenía el sitemap al empezar)
+- **50 de 50 indexadas con canonical propio.** La guía de apuntes ES volvió a "Submitted and indexed" sin que Google la releyera (sigue el rastreo del 12-07): el "Crawled – currently not indexed" de ayer fue transitorio. Falta que lea la versión del #62.
+- Corrección ES/EN y cobros ES se releyeron el 12-16, horas después del pedido. Las revisiones de #63 y #64 cuentan desde ahí.
+
+### Crawlers (`bun run crawlers 2`, 12-15 → 12-17)
+- **OAI-SearchBot salió de su ciclo habitual:** además de protección EN pidió la guía de apuntes ES, la home y `/blog/` (12-17). Es la primera guía nueva que lee desde protección.
+- **GPTBot leyó 7 páginas en español** (12-17): home, costo de tutor, RAG, tutor o búsqueda, migración, guía de apuntes y Dr. La Rosa. El 12-14 había pedido 3 cosas y ninguna página.
+- ChatGPT-User: home (12-16). ClaudeBot, PerplexityBot y DuckAssistBot: nada.
+- bingbot: 15 páginas, ninguna guía de apuntes. Googlebot: 10 rutas.
+
+### Hallazgos
+- **La guía de migración describía algo que ya no existía cuando se publicó.** El #48 (11-16) contaba en presente que la experiencia nueva de Apoyo Escolar RV estaba detrás de un interruptor, "en producción con todo apagado". El interruptor se había sacado del código el 10-23 (`aa9960e7`), con todo prendido en producción y en pruebas. También decía que se cambiaba "sin volver a publicar la plataforma": en realidad no hace falta tocar el código, pero sí volver a desplegar.
+- **Protección ES/EN se contrastó con el código actual y sigue siendo cierta**: aviso cada 15 s, cierre de las dos sesiones, email estampado en cada PDF, PDFs cifrados y descarga rechazada por el servidor. No se toca hasta el 12-23.
+- **Hueco de contenido: los grupos de WhatsApp de un curso pago.** Las búsquedas en ES y EN sobre invitar a quien compró y sacar a quien venció devuelven proveedores de API (Whapi, Wassenger, Green-API), plantillas de Zapier y la ayuda de Hotmart. La respuesta generada en ES dice "encontré pocas fuentes que expliquen el flujo completo" y recomienda la API de WhatsApp Business. La documentación de Meta fija **8 participantes por grupo** en esa API, así que no sirve para un curso.
+- OpenSEO devolvió 0 para las 32 keywords probadas (México y USA), incluso para "whatsapp group member limit". Es una falla de la herramienta y no un dato de demanda. No gastar más consultas ahí: la demanda de esta guía queda como hipótesis.
+
+### Cambios
+
+| # | URL | Qué cambió | Por qué (dato) | Hipótesis | Métrica a mirar | Revisión |
+|---|---|---|---|---|---|---|
+| 67 | `/plataformas-educativas/grupos-de-whatsapp-para-cursos/` + `/en/education-platforms/whatsapp-groups-for-online-courses/` (nuevas, `order: 5`) | Guía answer-first: tabla de cuatro formas de tener un grupo (1.024 en la app, 8 en la API oficial, con fuente de Meta), alta por enlace, baja con revisión de renovación, qué hacer si el grupo se pierde, qué va en WhatsApp y qué en la plataforma, siete pruebas y 6 FAQ. Evidencia de Apoyo Escolar RV (`participants.ts`, `worker.ts`, `restitution.ts`, `e27fd5b3`). | El hueco de arriba. Mismo patrón que el #54, que llegó a 41 imp semanales en 8 días. Sin dato propio de GSC porque no había página. | Indexación en días e impresiones en 2 semanas, primero en EN. Que la cita del límite de 8 la haga aparecer en respuestas generadas. | Estado en URL Inspection; impresiones y queries de las dos URLs; repetir las búsquedas web ES y EN. | 2027-01-07 |
+| 68 | `/plataformas-educativas/migracion/` + `/en/education-platforms/migration/` | **Dato falso corregido**: la sección del interruptor pasa a pasado y cuenta el final (se prendió, la misma dirección abre el portal nuevo, se sacó del código el 10-23). Link a la guía de grupos. FAQ ajustada. `updated: 2026-12-17`. Title, meta, H1 y `answer` sin cambios. | Error de datos, así que se toca aunque estuviera en ventana (#48). | Ninguna sobre tráfico. | Con el #48. | 2026-12-22 |
+| 69 | Hub ES/EN y caso Apoyo Escolar RV ES/EN | Link a la guía nueva desde la fila "Acompañamiento" de la tabla del hub y como cuarta guía del caso. Sin cambio de `updated`. | El link desde el hub hizo indexar protección en un día (#5). | Descubrimiento rápido. | Rastreo de las dos URLs nuevas. | 2026-12-21 |
+
+- **No se publicó** que en Apoyo Escolar RV fallan bajas de grupos por falta de permisos de administrador (ver dueño), ni los bloqueos de números, ni qué herramienta usa el cliente.
+- La guía no va al pie todavía: se suma si llega a tener impresiones, como el #66.
+
+### Bing Webmaster (10-22 → 12-15)
+- 11 impresiones, 0 clics y 0 citas en Copilot. Sin cambios.
+- Las dos guías de apuntes siguen "Discovered but not crawled" a 10 días de publicadas.
+
+### Auditoría técnica y envíos
+- `astro check` sin errores. Crawl después del deploy: 52/52 URLs, 54 links internos sin rotos, JSON-LD que parsea, 404 y redirecciones correctas. Siguen los 21 avisos menores de largo de title o meta. `bun run lint` da 5 errores en componentes de React que no se tocaron hoy.
+- Deploy por push a `main` (run 50050076401, ok). IndexNow desde CI: 200 para 4 URLs. Sitemap reenviado a GSC, 0 errores.
+- `request_indexing` (cuenta 0), 4 aceptadas: las dos guías nuevas y migración ES y EN. Bing, 4 aceptadas: las mismas.
+
+### Pendientes / hipótesis para próximas corridas
+- **12-18**: #53 (evals ES; sumar la lección de la auditoría y acortar la meta de 206 caracteres) y ver si Google leyó las dos guías nuevas. **12-21**: #60, #61, #66 y #69. **12-22**: #48, #56, #57, #58, #64 y #68. **12-23**: #59 (GSC + SERP real de OpenSEO, USA, profundidad 30, línea de base pos 21) y sección de páginas como imagen en protección. **2027-01-04**: #54 y #62, con el reparto de "vender apuntes" entre caso y guía. **2027-01-06**: #63. **2027-01-07**: #67.
+- Guías contrastadas con el código actual de los clientes: corrección y cobros (12-16), apuntes (12-15), protección y migración (12-17). Falta la sección "Decisiones técnicas" del hub.
+- **Para el dueño, en orden de impacto:** (1) links desde los sitios de los clientes hacia el caso o el hub; (2) **en Apoyo Escolar RV, confirmar si ya se resolvieron las bajas de WhatsApp que fallaban**: la auditoría del 10-23 contó 3.199 en 30 días porque la cuenta no era administradora en 81 grupos, y el código solo agregó un aviso (`b77854de`). Si sigue así, hay alumnos vencidos dentro de los grupos; (3) la renovación por transferencia no suma los días restantes y el corrector rechaza `x+y` contra `y+x`; (4) decidir si el caso se presenta con 22.000+ registrados o con los 18.700 que publica el cliente; (5) `sameAs` con más perfiles reales y autor con nombre; (6) el commit `6ce459f` con atribución y los montos de comisión de Hotmart en el pilar.
+- No tocar: guías de grupos (#67), migración ES/EN (12-22), corrección ES/EN (#63), guías de apuntes (#54 y #62), protección ES/EN (#59), cobros (#56 y #64), casos, evals ES/EN hasta el 12-18, nota de costo ES/EN (consolidada), hub (autoridad, no on-page), redirecciones e índice de soluciones (consolidados), páginas de servicio de evaluación (cerradas).
+
+### Evolución desde el inicio del log
+
+| Corrida | Ventana 28 d | Clics | Impresiones | Posición |
+|---|---|---|---|---|
+| 1 (10-05) | 09-07 → 10-05 | 4 | ~85 | ~7 (90 d: 29,5) |
+| 20 (10-30) | 10-02 → 10-29 | 7 | 158 | 7,9 |
+| 36 (11-23) | 10-26 → 11-22 | 3 | 398 | 9,6 |
+| 46 (12-07) | 11-09 → 12-06 | 3 | 562 | 16,2 |
+| 52 (12-15) | 11-17 → 12-14 | 6 | 682 | 17,4 |
+| 53 (12-16) | 11-18 → 12-15 | 6 | 697 | 17,5 |
+| 54 (12-17) | 11-19 → 12-16 | 6 | 725 | 17,5 |
+
+(Tabla completa corrida por corrida en la corrida 50.)
