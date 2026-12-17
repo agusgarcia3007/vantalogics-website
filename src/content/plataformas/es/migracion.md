@@ -6,7 +6,7 @@ answer: "Migrar una academia no es copiar videos: es mover alumnos, compras y ac
 nav: "Migración"
 order: 1
 serviceType: "Migración de academias online a una plataforma propia"
-updated: 2026-11-16
+updated: 2026-12-17
 cases:
   - apoyo-escolar-rv
 faq:
@@ -17,7 +17,7 @@ faq:
   - question: "¿Qué pasa con las suscripciones activas?"
     answer: "No se mudan solas. La tarjeta del suscriptor queda guardada en el procesador de la plataforma anterior y no se puede transferir. Hay dos caminos: dejar que las suscripciones vigentes terminen allá y cobrar las nuevas en la plataforma propia, o pedirle a cada suscriptor que se vuelva a suscribir, idealmente con un incentivo."
   - question: "¿Se puede migrar sin cerrar la academia un fin de semana?"
-    answer: "Sí. Se migra por etapas, con los alumnos usando la plataforma todo el tiempo: las compras se importan con su fecha original, que también fija cuándo vence cada acceso; las funciones nuevas se prenden con un solo interruptor sin que cambie la dirección del curso; y las ventas que entraron mientras tanto se suman en una segunda pasada sin duplicar nada. La plataforma anterior queda unas semanas en solo lectura."
+    answer: "Sí. Se migra por etapas, con los alumnos usando la plataforma todo el tiempo: las compras se importan con su fecha original, que también fija cuándo vence cada acceso; las funciones nuevas se prenden todas juntas, con un solo interruptor y sin que cambie la dirección del curso; y las ventas que entraron mientras tanto se suman en una segunda pasada sin duplicar nada. La plataforma anterior queda unas semanas en solo lectura."
   - question: "¿Se puede migrar desde Moodle?"
     answer: "Sí. Moodle exporta usuarios en CSV y cursos como copias de seguridad, y al tener acceso a la base de datos también se pueden extraer inscripciones y calificaciones. Es la migración con más datos disponibles; el trabajo está en adaptar la estructura de Moodle al recorrido de la plataforma nueva."
   - question: "¿Qué pasa con los enlaces y el posicionamiento de la plataforma anterior?"
@@ -83,13 +83,15 @@ No hace falta elegir un fin de semana y cambiar todo de golpe. En Apoyo Escolar 
 
 Si el acceso a un curso dura un tiempo fijo, el acceso migrado vence contando desde el día en que el alumno compró en la plataforma anterior, no desde el día de la migración. En Apoyo Escolar RV cada compra importada vence 12 meses después de su fecha de compra original. Contarlo desde el día de la importación le regalaría a cada alumno el tiempo que ya había usado. Por eso el archivo maestro conserva la fecha de cada pedido (paso 1) y las fechas se normalizan con cuidado (paso 2): un error de formato acá cambia cuándo pierde el acceso cada persona.
 
-### La experiencia nueva se prende con un solo interruptor
+### La experiencia nueva se prendió con un solo interruptor
 
-El portal del curso, el progreso, la comunidad, el chat del curso y la gamificación se prenden y se apagan juntos, con un único interruptor que se cambia sin volver a publicar la plataforma. Con el interruptor apagado, la dirección del curso que el alumno tiene guardada lo lleva al mismo reproductor de siempre, así que no nota nada. Mientras tanto, las funciones nuevas no existen en ese entorno: sus 38 puntos de acceso responden como si no estuvieran, y nada a medio terminar queda a la vista. La misma versión corre en el entorno de pruebas con todo prendido y en producción con todo apagado, hasta el día del cambio.
+El portal del curso, el progreso, la comunidad, el chat del curso y la gamificación se construyeron detrás de un único interruptor, que se cambia sin tocar el código. Con el interruptor apagado, la dirección del curso que el alumno tenía guardada lo llevaba al mismo reproductor de siempre, así que no notaba nada. Las funciones nuevas no existían en ese entorno: sus 38 puntos de acceso respondían como si no estuvieran, y nada a medio terminar quedaba a la vista. La misma versión corría en el entorno de pruebas con todo prendido y en producción con todo apagado.
+
+Cuando se prendió en producción, esa misma dirección pasó a abrir el portal nuevo, sin que el alumno tuviera que cambiar un enlace. El 23 de octubre de 2026, con todo prendido en los dos entornos, sacamos el interruptor del código. Conviene agendar ese último paso: un interruptor que ya nadie va a apagar es código de más que hay que seguir probando.
 
 ### Los accesos se restituyen por derecho, no por lo que se observó
 
-Cuando hay que mover a un grupo de alumnos a un lugar nuevo, la lista sale de las compras completadas y vigentes, no de registros de quién estaba. En Apoyo Escolar RV hubo que abrir un grupo de consultas nuevo y la base no sabía quién había entrado al anterior: 10.184 de 10.709 eventos registrados decían que se había enviado el enlace por email, no que la persona se hubiera unido. La audiencia se armó desde las compras con consultoría vigente. El envío no se habilita hasta que se corre una simulación con esa lista, y cualquier cambio en la lista obliga a simular de nuevo. Los avisos salen a 30 por minuto y cada uno lleva un identificador fijo por grupo y por alumno, así que apretar enviar dos veces no manda dos emails.
+Cuando hay que mover a un grupo de alumnos a un lugar nuevo, la lista sale de las compras completadas y vigentes, no de registros de quién estaba. En Apoyo Escolar RV hubo que abrir un grupo de consultas nuevo y la base no sabía quién había entrado al anterior: 10.184 de 10.709 eventos registrados decían que se había enviado el enlace por email, no que la persona se hubiera unido. La audiencia se armó desde las compras con consultoría vigente. El envío no se habilita hasta que se corre una simulación con esa lista, y cualquier cambio en la lista obliga a simular de nuevo. Los avisos salen a 30 por minuto y cada uno lleva un identificador fijo por grupo y por alumno, así que apretar enviar dos veces no manda dos emails. Cómo se ordenan después las altas y las bajas está en [grupos de WhatsApp para cursos online](/plataformas-educativas/grupos-de-whatsapp-para-cursos/).
 
 ## Video: dos formatos conviviendo por un tiempo
 

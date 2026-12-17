@@ -45,7 +45,7 @@ No hay un paquete fijo. Cada plataforma se arma con los módulos que el negocio 
 | Evaluaciones | Autoevaluaciones, cuestionarios y entregas con devolución del docente | 14 autoevaluaciones en Academia Dr. La Rosa; entregas corregidas en Apoyo Escolar RV |
 | Certificados | Certificación al terminar un programa, con los datos que la institución necesita | [Academia SIED](/casos/academia-sied/): educación médica continua |
 | Lectura de material | Biblioteca personal y visor propio pensado para estudiar desde el celular | Lu Apuntes: 1.440 páginas de apuntes ([cómo vender apuntes online](/plataformas-educativas/vender-apuntes-online/)) |
-| Acompañamiento | Consultas al docente, grupos de WhatsApp por curso, asistente de IA sobre el material | Apoyo Escolar RV |
+| Acompañamiento | Consultas al docente, [grupos de WhatsApp por curso](/plataformas-educativas/grupos-de-whatsapp-para-cursos/), asistente de IA sobre el material | Apoyo Escolar RV |
 | Acceso multidispositivo | Celular, computadora y TV con la misma cuenta y el mismo progreso | Academia Dr. La Rosa |
 
 ## Plataforma propia, Hotmart, Tiendup, un SaaS o Moodle

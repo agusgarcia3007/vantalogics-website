@@ -6,7 +6,7 @@ answer: "Migrating an academy is not copying videos: it is moving students, purc
 nav: "Migration"
 order: 1
 serviceType: "Online academy migration to a platform of your own"
-updated: 2026-11-16
+updated: 2026-12-17
 translationOf: migracion
 cases:
   - apoyo-escolar-rv
@@ -18,7 +18,7 @@ faq:
   - question: "What happens to active subscriptions?"
     answer: "They do not move on their own. The subscriber's card stays stored with the previous platform's processor and cannot be transferred. There are two paths: let current subscriptions run out there and charge new ones on your own platform, or ask each subscriber to subscribe again, ideally with an incentive."
   - question: "Can you migrate without shutting the academy down for a weekend?"
-    answer: "Yes. You migrate in stages, with students using the platform the whole time: purchases are imported with their original date, which also sets when each access expires; new features are switched on with a single switch without changing the course URL; and sales that came in meanwhile are added in a second pass without duplicating anything. The previous platform stays read-only for a few weeks."
+    answer: "Yes. You migrate in stages, with students using the platform the whole time: purchases are imported with their original date, which also sets when each access expires; new features are switched on all together, with a single switch and without changing the course URL; and sales that came in meanwhile are added in a second pass without duplicating anything. The previous platform stays read-only for a few weeks."
   - question: "Can you migrate from Moodle?"
     answer: "Yes. Moodle exports users as CSV and courses as backups, and with database access you can also extract enrollments and grades. It is the migration with the most data available; the work lies in adapting Moodle's structure to the new platform's learning path."
   - question: "What happens to the links and search rankings of the previous platform?"
@@ -84,13 +84,15 @@ You do not have to pick a weekend and switch everything at once. At Apoyo Escola
 
 If access to a course lasts a fixed period, migrated access expires counting from the day the student bought on the previous platform, not from the day of the migration. At Apoyo Escolar RV every imported purchase expires 12 months after its original purchase date. Counting from the import day would give every student back the time they had already used. That is why the master file keeps the date of every order (step 1) and dates are normalized carefully (step 2): a format error here changes when each person loses access.
 
-### The new experience is switched on with a single switch
+### The new experience was switched on with a single switch
 
-The course portal, progress, community, course chat and gamification are switched on and off together, with a single switch that can be changed without redeploying the platform. With the switch off, the course URL the student has saved takes them to the same player as always, so they notice nothing. Meanwhile, the new features do not exist in that environment: their 38 endpoints respond as if they were not there, and nothing half-finished is visible. The same build runs in the test environment with everything on and in production with everything off, until the day of the switch.
+The course portal, progress, community, course chat and gamification were built behind a single switch that can be changed without touching the code. With the switch off, the course URL the student had saved took them to the same player as always, so they noticed nothing. The new features did not exist in that environment: their 38 endpoints responded as if they were not there, and nothing half-finished was visible. The same build ran in the test environment with everything on and in production with everything off.
+
+When it was switched on in production, that same URL started opening the new portal, without the student having to change a link. On October 23, 2026, with everything on in both environments, we removed the switch from the code. Put that last step on the calendar: a switch nobody will ever turn off is extra code you have to keep testing.
 
 ### Access is restored by entitlement, not by what was observed
 
-When a group of students has to be moved to a new place, the list comes from completed, current purchases, not from records of who was there. At Apoyo Escolar RV a new Q&A group had to be opened and the database did not know who had joined the previous one: 10,184 of 10,709 recorded events said the link had been sent by email, not that the person had joined. The audience was built from purchases with current tutoring access. Sending is not enabled until a simulation has been run with that list, and any change to the list requires simulating again. Notices go out at 30 per minute and each one carries a fixed identifier per group and student, so pressing send twice does not send two emails.
+When a group of students has to be moved to a new place, the list comes from completed, current purchases, not from records of who was there. At Apoyo Escolar RV a new Q&A group had to be opened and the database did not know who had joined the previous one: 10,184 of 10,709 recorded events said the link had been sent by email, not that the person had joined. The audience was built from purchases with current tutoring access. Sending is not enabled until a simulation has been run with that list, and any change to the list requires simulating again. Notices go out at 30 per minute and each one carries a fixed identifier per group and student, so pressing send twice does not send two emails. How to keep joins and removals in order afterwards is covered in [WhatsApp groups for online courses](/en/education-platforms/whatsapp-groups-for-online-courses/).
 
 ## Video: two formats side by side for a while
 

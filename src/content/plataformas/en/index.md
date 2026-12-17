@@ -46,7 +46,7 @@ There is no fixed package. Each platform is built with the modules the business 
 | Assessments | Self-assessments, quizzes and assignments with teacher feedback | 14 self-assessments at Academia Dr. La Rosa; graded assignments at Apoyo Escolar RV |
 | Certificates | Certification on completing a program, with the details the institution needs | [Academia SIED](/en/cases/academia-sied/): continuing medical education |
 | Reading material | Personal library and a custom viewer designed for studying on a phone | Lu Apuntes: 1,440 pages of study guides ([how to sell study notes online](/en/education-platforms/sell-study-notes-online/)) |
-| Support | Questions to the teacher, WhatsApp groups per course, an AI assistant over the material | Apoyo Escolar RV |
+| Support | Questions to the teacher, [WhatsApp groups per course](/en/education-platforms/whatsapp-groups-for-online-courses/), an AI assistant over the material | Apoyo Escolar RV |
 | Multi-device access | Phone, computer and TV with the same account and the same progress | Academia Dr. La Rosa |
 
 ## Your own platform, Hotmart, Tiendup, a SaaS or Moodle
