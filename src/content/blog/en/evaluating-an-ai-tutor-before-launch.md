@@ -25,7 +25,7 @@ faq:
 
 An AI tutor over course content works well in the tests the team that built it runs, because the team tests what it expects to happen. The problems are in what isn't expected, and in education those cases are fairly specific.
 
-What follows are the five case types we include in the evaluation set, and why the second one matters most.
+What follows are the five case types we include in the evaluation set, and why the second one matters most. The script that runs them and counts how many pass is in the [AI agent evaluation tutorial](/en/blog/evals-for-ai-agents/).
 
 ## Type 1: the answer is in the material
 

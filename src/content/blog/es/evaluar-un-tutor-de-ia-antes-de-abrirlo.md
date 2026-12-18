@@ -24,7 +24,7 @@ faq:
 
 Un tutor de IA sobre el contenido de un curso funciona bien en las pruebas que hace el equipo que lo construyó, porque el equipo prueba lo que espera que pase. Los problemas están en lo que no se espera, y en educación esos casos son bastante específicos.
 
-Lo que sigue son los cinco tipos de caso que incluimos en el set de evaluación, y por qué el segundo es el que más importa.
+Lo que sigue son los cinco tipos de caso que incluimos en el set de evaluación, y por qué el segundo es el que más importa. El script para correrlos y contar cuántos pasan está en el [tutorial de evaluación de agentes de IA](/blog/evals-para-agentes-de-ia/).
 
 ## Tipo 1: la respuesta está en el material
 
