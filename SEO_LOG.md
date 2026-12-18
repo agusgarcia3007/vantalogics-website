@@ -4442,7 +4442,7 @@ GSC salió de la API directa. `/tmp/seo41/` ya no existe, así que los scripts s
 | "tutorial de evaluación de agente" (ES) | 14 imp, pos 24,4 | 17 imp, pos 26,0 |
 | Impresiones por día, nota ES | 0,9 | 2,0 |
 | Países de la nota ES (filas visibles) | España | España y México |
-| Nota EN | 9 imp | 3 imp, sin queries visibles |
+| Nota EN | 9 imp | 2 imp, sin queries visibles |
 
 - **La evidencia propia no movió la posición.** Subieron la demanda y los países, no el lugar. La causa más probable es la intención: la query pide un tutorial, y la nota no tenía pasos, ni código, ni la palabra "tutorial". En el #59, alinear el title con la query acompañó una suba de pos ~17 a ~6.
 - SERP (web search US, ES y EN): Google ADK y Vertex AI, IBM watsonx, Elastic y LangSmith. Todo atado a un producto. Las respuestas generadas dicen que no encuentran "un ejemplo de código concreto en español" ni un tutorial que combine un tutor educativo con un set y código.
