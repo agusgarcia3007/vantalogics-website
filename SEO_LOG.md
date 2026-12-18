@@ -4414,3 +4414,87 @@ GSC salió de la API directa. `/tmp/seo41/` ya no existe, así que los scripts s
 | 54 (12-17) | 11-19 → 12-16 | 6 | 725 | 17,5 |
 
 (Tabla completa corrida por corrida en la corrida 50.)
+
+
+---
+
+## 2026-12-18 — Corrida 55
+
+### Métricas generales (GSC, datos hasta 2026-12-17; el 12-16 y el 12-17 son preliminares)
+
+| Ventana | Clics | Impresiones | CTR | Posición |
+|---|---|---|---|---|
+| Últimos 28 d (11-20 → 12-17) | 7 | 741 | 0,9 % | 17,4 |
+| 28 d anteriores (10-23 → 11-19) | 2 | 380 | 0,5 % | 9,2 |
+| Últimos 7 d (12-11 → 12-17) | 3 | 238 | 1,3 % | 16,2 |
+| 7 d anteriores (12-04 → 12-10) | 2 | 194 | 1,0 % | 15,2 |
+
+- **28 d: 741 impresiones, récord (725 ayer), y 7 clics, igual que el máximo de esta ventana en las últimas semanas (12-14).**
+- **Guía de apuntes EN: segundo clic.** 49 imp y 2 clics en la semana, pos 17,0. Con 11 días publicada ya tiene tantos clics en 28 d como el caso Lu Apuntes ES.
+- #59: "download protection for courses" 16 imp en la semana en pos 6,2, igual que ayer. Revisión el 12-23.
+- Query de universidad (nota de costo EN): 2 imp en pos 1,0 (14 en pos 2,8 la anterior). La posición está dentro del criterio del #44. Bajan las impresiones: 13 la página esta semana contra 34.
+- Dispositivo (7 d): desktop 134 imp en pos 15,8, mobile 102 en 17,0. Países: USA 55, Argentina 44 (1 clic), España 32, México 16, Colombia 11, Reino Unido 8 (1 clic).
+
+### Revisión: #53 (eval real de Apoyo Escolar RV en la nota de evals, 12-04, leído por Google el 12-08 y 12-09)
+
+| | Antes (11-11 → 12-08, 28 d) | Después (12-09 → 12-17, 9 d) |
+|---|---|---|
+| "tutorial de evaluación de agente" (ES) | 14 imp, pos 24,4 | 17 imp, pos 26,0 |
+| Impresiones por día, nota ES | 0,9 | 2,0 |
+| Países de la nota ES (filas visibles) | España | España y México |
+| Nota EN | 9 imp | 3 imp, sin queries visibles |
+
+- **La evidencia propia no movió la posición.** Subieron la demanda y los países, no el lugar. La causa más probable es la intención: la query pide un tutorial, y la nota no tenía pasos, ni código, ni la palabra "tutorial". En el #59, alinear el title con la query acompañó una suba de pos ~17 a ~6.
+- SERP (web search US, ES y EN): Google ADK y Vertex AI, IBM watsonx, Elastic y LangSmith. Todo atado a un producto. Las respuestas generadas dicen que no encuentran "un ejemplo de código concreto en español" ni un tutorial que combine un tutor educativo con un set y código.
+- **Veredicto: se itera (#70).**
+
+### Cambios
+
+| # | URL | Qué cambió | Por qué (dato) | Hipótesis | Métrica a mirar | Revisión |
+|---|---|---|---|---|---|---|
+| 70 | `/blog/evals-para-agentes-de-ia/` + `/en/blog/evals-for-ai-agents/` | **La nota pasa a ser un tutorial en cinco pasos con código** (Python sin dependencias: set en JSON, script que corre el set y frena el despliegue, función para calibrar al juez). Title, H1, meta (de 206 a 153 caracteres) y `answer` nuevos, dos FAQ nuevas. **Resultado propio:** un set de 14 casos corrido contra las dos versiones del corrector de Apoyo Escolar RV da 6/14 antes de la auditoría de octubre y 14/14 ahora, aunque el de antes había acertado 110 de 110 en la muestra real. Se sacaron cifras sin fuente ("80 % del valor", "150 casos a los seis meses", que además contradecía a "2 a 10 por mes"). Misma URL. `updated: 2026-12-18`. AR no se toca (noindex). | La tabla de arriba: 31 imp en 5 semanas, estancada en pos 24–26, y un hueco en español confirmado por la búsqueda. | La query sube de pos ~26 a la página 1–2 y aparecen variantes con "tutorial", "evaluación de agentes", "código" o "python". La EN empieza a mostrar queries. | Posición de "tutorial de evaluación de agente"; queries nuevas ES y EN; repetir las búsquedas web. | 2027-01-08 |
+| 71 | `/blog/evaluar-un-tutor-de-ia-antes-de-abrirlo/` + EN | Link en la introducción hacia el tutorial. Sin cambio de `updated`. | Es la nota más cercana y no tenía ningún link en el texto. | Refuerza el #70 y separa intenciones: qué casos probar ahí, cómo correrlos acá. | Con el #70. | 2027-01-08 |
+
+- El código publicado es idéntico, carácter por carácter, al que se corrió. Queda en `/root/.local/share/vantalogics-seo/tutorial-evals/` (`VERSION=antes|ahora python3 evaluar.py`). `calibrar.py` se probó con jueces simulados, no con un modelo.
+- **Corregido antes de publicar:** el borrador daba a entender que el set de 14 casos era de octubre. Se armó hoy con los hallazgos de la auditoría, y así lo dice la nota.
+
+### Indexación (URL Inspection de Google, las 52 URLs del sitemap)
+- **52 de 52 indexadas con canonical propio.** Las dos guías de grupos (#67) entraron el 12-17, el mismo día que se publicaron. Migración ES se releyó el 12-17.
+- Sin leer desde el #62: guía de apuntes ES (12-07) y EN (12-14). Pedidas de nuevo hoy. Migración EN sigue en el 12-13, sin el #68.
+- Las más atrasadas: tutor de IA ES (10-21), soluciones EdTech ES (11-01), corrección asistida ES y EN (11-02 y 11-03).
+
+### Crawlers (`bun run crawlers 2`, 12-16 → 12-18)
+- **GPTBot leyó 10 páginas el 12-17**, entre ellas las dos guías de grupos el día que salieron. OAI-SearchBot pidió hoy la de grupos EN, y sigue con protección EN.
+- bingbot: 23 páginas, **y por primera vez una guía de apuntes (ES, 12-17)**. Googlebot: 13 páginas. ClaudeBot, PerplexityBot y ChatGPT-User: nada.
+
+### Bing Webmaster (10-22 → 12-16)
+- 12 impresiones (11 ayer), 0 clics y 0 citas en Copilot.
+- Evals ES y EN, indexadas. Las guías de apuntes y las de grupos figuran "Discovered but not crawled"; la de apuntes ES ya tiene el pedido de bingbot del 12-17, así que el panel puede venir atrasado.
+
+### Repos de clientes desde la última corrida
+- Apoyo Escolar RV: SEO propio y una corrección de velocidad del panel. Lu Apuntes: nada. Ninguna guía queda desactualizada por eso.
+
+### Auditoría técnica y envíos
+- `astro check` sin errores. Crawl después del deploy: 52/52 URLs, 54 links internos sin rotos, JSON-LD que parsea, 404 y redirecciones correctas. Los avisos de largo de title o meta bajan de 21 a 19.
+- Deploy por push a `main`, ok. IndexNow desde CI para las dos notas y los dos índices del blog. Sitemap reenviado a GSC.
+- `request_indexing` (cuenta 0), 4 aceptadas: evals ES y EN, guías de apuntes ES y EN. Bing, 2 aceptadas: evals ES y EN.
+
+### Pendientes / hipótesis para próximas corridas
+- **12-21**: #60, #61, #66 y #69; ver si Google releyó evals y las guías de apuntes. **12-22**: #48, #56, #57, #58, #64 y #68. **12-23**: #59 (GSC + SERP real de OpenSEO, USA, profundidad 30, línea de base pos 21) y sección de páginas como imagen en protección. **2027-01-04**: #54 y #62, con el reparto de "vender apuntes" entre caso y guía. **2027-01-06**: #63. **2027-01-07**: #67. **2027-01-08**: #70 y #71.
+- Falta contrastar con el código actual la sección "Decisiones técnicas" del hub.
+- **Para el dueño, sin cambios, en orden de impacto:** (1) links desde los sitios de los clientes hacia el caso o el hub; (2) en Apoyo Escolar RV, confirmar si ya se resolvieron las bajas de WhatsApp que fallaban; (3) la renovación por transferencia no suma los días restantes y el corrector rechaza `x+y` contra `y+x`; (4) 22.000+ registrados o los 18.700 que publica el cliente; (5) `sameAs` con más perfiles reales y autor con nombre; (6) el commit `6ce459f` con atribución y los montos de comisión de Hotmart en el pilar.
+- No tocar: evals ES/EN (#70), guías de grupos (#67), migración ES/EN (12-22), corrección ES/EN (#63), guías de apuntes (#54 y #62), protección ES/EN (#59), cobros (#56 y #64), casos, nota de costo ES/EN (consolidada), hub (autoridad, no on-page), redirecciones e índice de soluciones (consolidados), páginas de servicio de evaluación (cerradas).
+
+### Evolución desde el inicio del log
+
+| Corrida | Ventana 28 d | Clics | Impresiones | Posición |
+|---|---|---|---|---|
+| 1 (10-05) | 09-07 → 10-05 | 4 | ~85 | ~7 (90 d: 29,5) |
+| 20 (10-30) | 10-02 → 10-29 | 7 | 158 | 7,9 |
+| 36 (11-23) | 10-26 → 11-22 | 3 | 398 | 9,6 |
+| 46 (12-07) | 11-09 → 12-06 | 3 | 562 | 16,2 |
+| 53 (12-16) | 11-18 → 12-15 | 6 | 697 | 17,5 |
+| 54 (12-17) | 11-19 → 12-16 | 6 | 725 | 17,5 |
+| 55 (12-18) | 11-20 → 12-17 | 7 | 741 | 17,4 |
+
+(Tabla completa corrida por corrida en la corrida 50.)
