@@ -4498,3 +4498,92 @@ GSC salió de la API directa. `/tmp/seo41/` ya no existe, así que los scripts s
 | 55 (12-18) | 11-20 → 12-17 | 7 | 741 | 17,4 |
 
 (Tabla completa corrida por corrida en la corrida 50.)
+
+
+---
+
+## 2026-12-21 — Corrida 56
+
+### Métricas generales (GSC, datos hasta 2026-12-20; el 12-19 y el 12-20 son preliminares)
+
+| Ventana | Clics | Impresiones | CTR | Posición |
+|---|---|---|---|---|
+| Últimos 28 d (11-23 → 12-20) | 6 | 803 | 0,7 % | 18,1 |
+| 28 d anteriores (10-26 → 11-22) | 3 | 399 | 0,8 % | 9,6 |
+| Últimos 7 d (12-14 → 12-20) | 1 | 253 | 0,4 % | 18,0 |
+| 7 d anteriores (12-07 → 12-13) | 4 | 213 | 1,9 % | 14,9 |
+
+- **28 d: 803 impresiones, récord (741 el viernes) y el doble que los 28 d anteriores.** Los clics bajan: 1 en la semana contra 4.
+- **España pasa de 16 a 47 impresiones por semana** y queda segunda, detrás de USA (60) y delante de Argentina (28).
+- Guía de apuntes EN: 65 imp y 1 clic en la semana (36 y 1 la anterior), pos 17,4. Ya es la segunda página del sitio en 28 d (101 imp).
+- #59: "download protection for courses" 18 imp en la semana en pos 6,1 (14 en 9,0). Revisión el 12-23.
+- #70, señal temprana: "tutorial de evaluación de agente" 19 imp en la semana en pos 18,2 (12 en 26,2). Google releyó la nota el 12-18. La página estuvo en 9,0 el 12-18, 15,3 el 12-19 y 34,0 el 12-20, así que todavía es ruido. OpenSEO la ve en pos 21 en España. Se evalúa el 01-08.
+- La query de universidad (nota de costo EN) no aparece en la semana (9 imp la anterior). La nota baja de 24 a 7 imp. En 28 d la query sigue en pos 2,6 con 38 imp. A vigilar.
+
+### Revisiones de hoy
+
+| # | Resultado |
+|---|---|
+| 60 (Bing Webmaster) | **A medias.** Da datos y permite pedir indexación, pero las dos guías de apuntes siguen "Discovered but not crawled" a 14 días, aunque bingbot pidió la ES el 12-17. 13 impresiones (11 al empezar), 0 clics y 0 citas en Copilot. No se repite el pedido para esas dos. |
+| 61 (alt de los logos) | **Hecho.** El `alt` con el nombre del cliente está en producción en Lu Apuntes ES/EN y Dr. La Rosa ES. No se volvió a mirar el aviso en el panel de Bing. |
+| 66 (apuntes en el pie) | **Neutral, como el #34.** La guía ES está indexada, pero Google no la relee desde el 12-07. Pedida otra vez hoy. |
+| 69 (links a la guía de grupos) | **Funcionó.** Las dos guías se indexaron el 12-17, el día que salieron. |
+
+### Hallazgos
+- **"Membresía" no aparecía ni una vez en el contenido del sitio, y Google ya nos mostraba para eso en España.** "como migrar una membresia (a otra plataforma)": 9 imp en 28 d, pos 64–72, en la guía de migración. "como proteger el contenido de una membresia": 5 imp en pos 88,6, en la de protección ES. OpenSEO confirma las posiciones reales en España: 72 y 88.
+- La SERP de esas queries es ayuda de producto (MemberPress, Hotmart Club, Kajabi) y trata casi siempre cómo *entrar* a esa plataforma. Las respuestas generadas dicen que no encuentran nada sobre reautorizar tarjetas ni evitar el cobro doble al salir de Hotmart.
+- **La guía de migración afirmaba algo falso desde que se publicó:** "la tarjeta del suscriptor … no se puede transferir". Stripe documenta el traslado de tarjetas entre procesadores PCI en los dos sentidos, y si la cuenta es propia, la suscripción ya está ahí. Nunca se había contrastado con la fuente.
+- **ChatGPT-User abrió la guía de grupos de WhatsApp ES el 12-19**, a dos días de publicada: alguien la recibió como fuente en una conversación. Es la guía que más rápido llegó a eso.
+
+### Cambios
+
+| # | URL | Qué cambió | Por qué (dato) | Hipótesis | Métrica a mirar | Revisión |
+|---|---|---|---|---|---|---|
+| 72 | `/plataformas-educativas/migrar-una-membresia/` + `/en/education-platforms/migrate-a-membership/` (nuevas, `order: 6`) | Guía answer-first sobre la parte recurrente: tabla de cinco formas de cobrar y qué se puede mudar en cada una, qué pasa al desconectar una plataforma de Stripe, tres reglas de Mercado Pago (la pausa de 90 días se cancela sola), tabla de seis estados de miembro, seis pasos para mover los cobros, qué hacer cuando hay que volver a suscribirse, cómo proteger el contenido de una membresía, seis pruebas y 6 FAQ. | Las queries de arriba, sin página ni vocabulario que las respondiera. La migración de un curso vendido una vez es otra intención. | Indexación en 1 a 3 días. "como migrar una membresia a otra plataforma" pasa de pos ~70 a menos de 30 en 3 semanas, con la guía nueva en lugar de la de migración. | Posición y URL que Google elige para las dos queries; estado en URL Inspection; repetir las búsquedas web. | 2027-01-11 |
+| 73 | `/plataformas-educativas/migracion/` + EN | **Dato falso corregido** en la FAQ de suscripciones y en el punto 9 del checklist, con link a la guía nueva. `updated: 2026-12-21`. Title, meta, H1 y `answer` sin cambios. | Error de datos, así que se toca aunque estuviera en ventana (#48 y #68). | Ninguna sobre tráfico. | Con el #72, para ver si se reparten las queries. | 2027-01-11 |
+| 74 | Hub ES/EN | Una oración con link a la guía nueva en la sección de migración. Sin cambio de `updated`. | El link desde el hub hizo indexar rápido protección (#5) y grupos (#69). | Descubrimiento rápido. | Rastreo de las dos URLs. | 2026-12-23 |
+
+- **Qué es propio y qué no:** Apoyo Escolar RV no cobra en forma automática, y la guía lo dice. Lo propio son las fechas y los accesos (12 meses desde la compra original, renovación desde 15 días antes, dos controles de vencimiento). Lo de tarjetas y suscripciones sale de la documentación de Stripe, WooCommerce, Mercado Pago y Ghost, enlazada en cada punto.
+- **Sin fuente directa:** que en Hotmart el suscriptor tiene que volver a suscribirse. Las páginas de ayuda de Hotmart no se pudieron leer (devuelven solo el título). Ya lo decía la guía de migración. Falta confirmarlo con su documentación.
+- No se agregó "membresía" a protección ES: es el control del #59 hasta el 12-23.
+
+### Indexación (URL Inspection de Google, las 52 URLs que tenía el sitemap al empezar)
+- **52 de 52 indexadas con canonical propio.** Evals ES y EN se releyeron el 12-18, horas después del pedido.
+- Sin leer desde el #62: guía de apuntes ES (12-07) y EN (12-14). Migración EN sigue en el 12-13.
+- Las más atrasadas: tutor de IA ES (10-21), soluciones EdTech ES (11-01), corrección asistida ES y EN (11-02 y 11-03).
+
+### Crawlers (`bun run crawlers 7`, 12-14 → 12-21)
+- OAI-SearchBot: protección EN todos los días, y además protección ES, las dos guías de grupos, apuntes ES, la home y `/blog/`. GPTBot: 14 páginas. ChatGPT-User: la home y grupos ES. En los últimos 3 días, ClaudeBot, PerplexityBot y DuckAssistBot no pidieron nada.
+- bingbot: 19 páginas en 3 días, entre ellas evals ES hoy y evals EN el 12-19. Googlebot: 12 páginas.
+
+### Repos de clientes desde la última corrida
+- Apoyo Escolar RV: redirecciones de cursos renombrados y un arreglo del calendario. Lu Apuntes: compilación de la API. Ninguna guía queda desactualizada.
+
+### Auditoría técnica y envíos
+- `astro check` sin errores. Crawl después del deploy: 54/54 URLs, 56 links internos sin rotos, 404 y redirecciones correctas. Siguen los 19 avisos menores de largo de title o meta. Las siete fuentes externas de la guía responden 200.
+- Deploy por push a `main` (run 50796969377, ok). IndexNow desde CI. Sitemap reenviado a GSC.
+- `request_indexing` (cuenta 0), 5 aceptadas: las dos guías nuevas, migración ES y EN, guía de apuntes ES. Bing, 4 aceptadas: las dos nuevas y migración ES y EN.
+
+### Herramientas
+- `inspect_urls.py` ahora consulta en paralelo: todo el sitemap en 1 minuto. Nuevo `check-dist.mjs <rutas>`: title, meta, canonical, hreflang, JSON-LD y sitemap de una página en `dist/`, antes de publicar.
+
+### Pendientes / hipótesis para próximas corridas
+- **12-22**: #48, #56, #57, #58, #64 y #68. **12-23**: #59 (GSC + SERP real de OpenSEO, USA, profundidad 30, línea de base pos 21), #74, sección de páginas como imagen en protección y vocabulario de "membresía" en protección ES. **2027-01-04**: #54 y #62, con el reparto de "vender apuntes" entre caso y guía. **2027-01-06**: #63. **2027-01-07**: #67. **2027-01-08**: #70 y #71. **2027-01-11**: #72 y #73.
+- Buscar otras palabras que el sitio no usa y Google ya asocia con nosotros, como pasó con "membresía": comparar cada query visible contra el texto de la página que rankea.
+- Contrastar con documentación oficial las afirmaciones sobre terceros (Hotmart, Tiendup, Moodle) de las guías de migración y el hub. La sección "Decisiones técnicas" del hub también sigue pendiente contra el código.
+- **Para el dueño, sin cambios, en orden de impacto:** (1) links desde los sitios de los clientes hacia el caso o el hub; (2) en Apoyo Escolar RV, confirmar si ya se resolvieron las bajas de WhatsApp que fallaban; (3) la renovación por transferencia no suma los días restantes y el corrector rechaza `x+y` contra `y+x`; (4) 22.000+ registrados o los 18.700 que publica el cliente; (5) `sameAs` con más perfiles reales y autor con nombre; (6) el commit `6ce459f` con atribución y los montos de comisión de Hotmart en el pilar.
+- No tocar: guías de membresía (#72), migración ES/EN (#73), evals ES/EN (#70), guías de grupos (#67), corrección ES/EN (#63), guías de apuntes (#54 y #62), protección ES/EN (#59, hasta el 12-23), cobros (#56 y #64), casos, nota de costo ES/EN (consolidada), hub (autoridad, no on-page), redirecciones e índice de soluciones (consolidados), páginas de servicio de evaluación (cerradas).
+
+### Evolución desde el inicio del log
+
+| Corrida | Ventana 28 d | Clics | Impresiones | Posición |
+|---|---|---|---|---|
+| 1 (10-05) | 09-07 → 10-05 | 4 | ~85 | ~7 (90 d: 29,5) |
+| 20 (10-30) | 10-02 → 10-29 | 7 | 158 | 7,9 |
+| 36 (11-23) | 10-26 → 11-22 | 3 | 398 | 9,6 |
+| 46 (12-07) | 11-09 → 12-06 | 3 | 562 | 16,2 |
+| 54 (12-17) | 11-19 → 12-16 | 6 | 725 | 17,5 |
+| 55 (12-18) | 11-20 → 12-17 | 7 | 741 | 17,4 |
+| 56 (12-21) | 11-23 → 12-20 | 6 | 803 | 18,1 |
+
+(Tabla completa corrida por corrida en la corrida 50.)
