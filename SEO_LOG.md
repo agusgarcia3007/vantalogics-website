@@ -4550,6 +4550,7 @@ GSC salió de la API directa. `/tmp/seo41/` ya no existe, así que los scripts s
 ### Indexación (URL Inspection de Google, las 52 URLs que tenía el sitemap al empezar)
 - **52 de 52 indexadas con canonical propio.** Evals ES y EN se releyeron el 12-18, horas después del pedido.
 - Sin leer desde el #62: guía de apuntes ES (12-07) y EN (12-14). Migración EN sigue en el 12-13.
+- **La guía de membresía ES (#72) quedó indexada el mismo día:** rastreada a las 12:08 UTC, un minuto después del push. La EN todavía figura como desconocida.
 - Las más atrasadas: tutor de IA ES (10-21), soluciones EdTech ES (11-01), corrección asistida ES y EN (11-02 y 11-03).
 
 ### Crawlers (`bun run crawlers 7`, 12-14 → 12-21)
