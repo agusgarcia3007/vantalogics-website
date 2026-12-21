@@ -117,7 +117,7 @@ Every change goes first through a test environment with its own data. Database c
 
 ## If you already have students on another platform
 
-It is the most common case and the most daunting one. No course platform offers an automatic move out: Hotmart exports sales reports, Tiendup exports enrollees per course and WooCommerce exports orders, each with its own format and its own errors. We lay out the full process in [how to migrate an academy from Hotmart, Tiendup or WordPress](/en/education-platforms/migration/), with what we did in a real case.
+It is the most common case and the most daunting one. No course platform offers an automatic move out: Hotmart exports sales reports, Tiendup exports enrollees per course and WooCommerce exports orders, each with its own format and its own errors. We lay out the full process in [how to migrate an academy from Hotmart, Tiendup or WordPress](/en/education-platforms/migration/), with what we did in a real case. If you charge every month, what changes is what happens to cards and renewals: that is in [how to migrate a membership to another platform](/en/education-platforms/migrate-a-membership/).
 
 ## AI on the platform
 

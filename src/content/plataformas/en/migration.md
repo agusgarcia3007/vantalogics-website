@@ -6,7 +6,7 @@ answer: "Migrating an academy is not copying videos: it is moving students, purc
 nav: "Migration"
 order: 1
 serviceType: "Online academy migration to a platform of your own"
-updated: 2026-12-17
+updated: 2026-12-21
 translationOf: migracion
 cases:
   - apoyo-escolar-rv
@@ -16,7 +16,7 @@ faq:
   - question: "Is student progress lost?"
     answer: "It depends on what the source platform exports. Lesson-by-lesson progress almost never comes out in the exports. Tiendup does include the percentage completed per course, which is useful to show students where they were. It is best to decide before the migration what gets kept and tell students, rather than letting them find out."
   - question: "What happens to active subscriptions?"
-    answer: "They do not move on their own. The subscriber's card stays stored with the previous platform's processor and cannot be transferred. There are two paths: let current subscriptions run out there and charge new ones on your own platform, or ask each subscriber to subscribe again, ideally with an incentive."
+    answer: "It depends on who stores the cards. If you were charging through your own Stripe account or another processor of yours, the subscriptions can be kept or the cards can be transferred between processors. If the platform charged on your behalf, as Hotmart does, the card does not leave it: you let the paid time run out or ask each subscriber to subscribe again, without losing days."
   - question: "Can you migrate without shutting the academy down for a weekend?"
     answer: "Yes. You migrate in stages, with students using the platform the whole time: purchases are imported with their original date, which also sets when each access expires; new features are switched on all together, with a single switch and without changing the course URL; and sales that came in meanwhile are added in a second pass without duplicating anything. The previous platform stays read-only for a few weeks."
   - question: "Can you migrate from Moodle?"
@@ -110,7 +110,7 @@ Moving video between providers is also a migration. At Apoyo Escolar RV, video w
 6. Access emails written, tested and sent from an authenticated sender so they do not land in spam.
 7. Purchase links on social media, ads, emails and your bio ready to change.
 8. 301 redirects for the old URLs, if they were on your domain.
-9. A plan for active subscriptions: let them expire or ask subscribers to sign up again.
+9. A plan for active subscriptions: keep them, let them expire or ask subscribers to sign up again. How to decide is in [how to migrate a membership to another platform](/en/education-platforms/migrate-a-membership/).
 10. Extra support the first week: questions will come in even if everything goes well.
 11. The previous platform kept active for a few more weeks, read-only, in case some data needs to be recovered.
 

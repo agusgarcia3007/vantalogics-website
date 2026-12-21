@@ -116,7 +116,7 @@ Cada cambio pasa primero por un entorno de prueba con datos propios. Los cambios
 
 ## Si ya tenés alumnos en otra plataforma
 
-Es el caso más común y el que más miedo da. Ninguna plataforma de cursos ofrece una mudanza automática hacia afuera: Hotmart exporta reportes de ventas, Tiendup exporta inscriptos por curso y WooCommerce exporta pedidos, cada uno con su formato y sus errores. Armamos el proceso completo en [cómo migrar una academia de Hotmart, Tiendup o WordPress](/plataformas-educativas/migracion/), con lo que hicimos en un caso real.
+Es el caso más común y el que más miedo da. Ninguna plataforma de cursos ofrece una mudanza automática hacia afuera: Hotmart exporta reportes de ventas, Tiendup exporta inscriptos por curso y WooCommerce exporta pedidos, cada uno con su formato y sus errores. Armamos el proceso completo en [cómo migrar una academia de Hotmart, Tiendup o WordPress](/plataformas-educativas/migracion/), con lo que hicimos en un caso real. Si cobrás todos los meses, lo que cambia es qué pasa con las tarjetas y las renovaciones: está en [cómo migrar una membresía a otra plataforma](/plataformas-educativas/migrar-una-membresia/).
 
 ## IA sobre la plataforma
 

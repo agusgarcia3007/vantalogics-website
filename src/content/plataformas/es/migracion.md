@@ -6,7 +6,7 @@ answer: "Migrar una academia no es copiar videos: es mover alumnos, compras y ac
 nav: "Migración"
 order: 1
 serviceType: "Migración de academias online a una plataforma propia"
-updated: 2026-12-17
+updated: 2026-12-21
 cases:
   - apoyo-escolar-rv
 faq:
@@ -15,7 +15,7 @@ faq:
   - question: "¿Se pierde el progreso de los alumnos?"
     answer: "Depende de lo que exporte la plataforma de origen. El avance clase por clase casi nunca sale en los exports. Tiendup sí incluye el porcentaje completado por curso, que sirve para mostrarle al alumno dónde estaba. Conviene decidir antes de la migración qué se conserva y avisarlo, en vez de que el alumno lo descubra."
   - question: "¿Qué pasa con las suscripciones activas?"
-    answer: "No se mudan solas. La tarjeta del suscriptor queda guardada en el procesador de la plataforma anterior y no se puede transferir. Hay dos caminos: dejar que las suscripciones vigentes terminen allá y cobrar las nuevas en la plataforma propia, o pedirle a cada suscriptor que se vuelva a suscribir, idealmente con un incentivo."
+    answer: "Depende de quién guarda las tarjetas. Si cobrabas con tu propia cuenta de Stripe u otro procesador, las suscripciones se pueden conservar o las tarjetas se pueden trasladar entre procesadores. Si la plataforma cobraba por vos, como Hotmart, la tarjeta no sale de ahí: se deja terminar lo ya pagado o se le pide a cada suscriptor que se vuelva a suscribir, sin perder días."
   - question: "¿Se puede migrar sin cerrar la academia un fin de semana?"
     answer: "Sí. Se migra por etapas, con los alumnos usando la plataforma todo el tiempo: las compras se importan con su fecha original, que también fija cuándo vence cada acceso; las funciones nuevas se prenden todas juntas, con un solo interruptor y sin que cambie la dirección del curso; y las ventas que entraron mientras tanto se suman en una segunda pasada sin duplicar nada. La plataforma anterior queda unas semanas en solo lectura."
   - question: "¿Se puede migrar desde Moodle?"
@@ -109,7 +109,7 @@ Mover video entre proveedores también es una migración. En Apoyo Escolar RV el
 6. Emails de acceso redactados, probados y con el remitente autenticado para no caer en spam.
 7. Enlaces de compra en redes, anuncios, emails y biografía listos para cambiar.
 8. Redirecciones 301 de las URLs viejas, si estaban en tu dominio.
-9. Plan para las suscripciones activas: dejarlas vencer o pedir que se vuelvan a suscribir.
+9. Plan para las suscripciones activas: conservarlas, dejarlas vencer o pedir que se vuelvan a suscribir. Cómo decidirlo está en [cómo migrar una membresía a otra plataforma](/plataformas-educativas/migrar-una-membresia/).
 10. Soporte reforzado la primera semana: van a llegar consultas aunque todo salga bien.
 11. La plataforma anterior activa unas semanas más, en solo lectura, por si hace falta rescatar un dato.
 
