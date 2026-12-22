@@ -1,141 +1,142 @@
 {
-  "version": 2,
   "skills": {
     "accessibility": {
-      "source": "skills.sh",
-      "sourceUrl": "https://skills.sh/p/mUwIsVZuIzULUtCz",
-      "sourceType": "well-known",
-      "computedHash": "cacc5d441eaf300610cef9d4041a6476ad08199150e738bfc1e4ae4af5c74bbd",
-      "wellKnownDigest": "sha256:a9f096529082513ec04fa1da9f25e061fff2e4daae77f0bc13e3e277860737a9"
+      "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "computedHash": "c668809f5df57feb87cc06f1bc37fb340d1d92e26bacb6edbeab9258d22e76a5",
+      "skillPath": "skills/accessibility/SKILL.md",
+      "source": "addyosmani/web-quality-skills",
+      "sourceType": "github"
     },
     "anti-ui-slop": {
-      "source": "skills.sh",
-      "sourceUrl": "https://skills.sh/p/mUwIsVZuIzULUtCz",
-      "sourceType": "well-known",
-      "computedHash": "bd153b06c001ecdc0e3194b3f6eecd1fcb9915d169453fef6dfcd595a79d140d",
-      "wellKnownDigest": "sha256:651c8cb2bf0e1ac39d175937e042722cbe77d2d96787f13e8fc3fb928bf01190"
+      "commit": "69540481f81e9ffa9873b4e691b0f660ce3c7cde",
+      "computedHash": "c16a8b493925981a5390ef47a5509e577ae14b4cb99c2c38ffc8a3b198005574",
+      "skillPath": "skills/anti-ui-slop/SKILL.md",
+      "source": "uizze/uizze",
+      "sourceType": "github"
     },
     "cannibalization-check": {
-      "source": "marketingskills/seo",
-      "sourceType": "github",
+      "computedHash": "2dfd52ad1a3c6c4e65bc1b96f03034cb5bd067a5e1f62c0402852c590c0463ac",
       "skillPath": "skills/cannibalization-check/SKILL.md",
-      "computedHash": "2dfd52ad1a3c6c4e65bc1b96f03034cb5bd067a5e1f62c0402852c590c0463ac"
+      "source": "marketingskills/seo",
+      "sourceType": "github"
     },
     "copywriting": {
-      "source": "skills.sh",
-      "sourceUrl": "https://skills.sh/p/mUwIsVZuIzULUtCz",
-      "sourceType": "well-known",
-      "computedHash": "5a4b08f257642a3c50bdbf4cbb994d725783f056b318d9b9478f77c3bc0a58f1",
-      "wellKnownDigest": "sha256:bc81a6ceaa5d4745f040169f232a418a2923fdb8545d64410e4dcf446e8ee12d"
+      "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+      "computedHash": "2446a866518cae9503a96bb691c7233521bb99d0fc54b33a18d8bd8c4555609b",
+      "skillPath": "skills/copywriting/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
     },
     "emil-design-eng": {
-      "source": "skills.sh",
-      "sourceUrl": "https://skills.sh/p/mUwIsVZuIzULUtCz",
-      "sourceType": "well-known",
-      "computedHash": "d80dbb053bf35f3ef9f3ffe493054b76d93f4ae5e2c85a97ee1222677471a622",
-      "wellKnownDigest": "sha256:3e4c7e2b34a2fef2f972c1836d3d7925e39875623a76ee1b7a2026a5b32c1454"
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "04a0079d8c7ffa2223872da7ec4422608ceefa5e07b714355ed9b7000c028b3d",
+      "skillPath": "skills/emil-design-eng/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
     },
     "exceed-quality-threshold": {
-      "source": "marketingskills/seo",
-      "sourceType": "github",
+      "computedHash": "a6b11378575e241f13b3dbfe4334242b9352f883e66087a00324a11631b96418",
       "skillPath": "skills/exceed-quality-threshold/SKILL.md",
-      "computedHash": "a6b11378575e241f13b3dbfe4334242b9352f883e66087a00324a11631b96418"
+      "source": "marketingskills/seo",
+      "sourceType": "github"
     },
     "gsap-scrolltrigger": {
-      "source": "skills.sh",
-      "sourceUrl": "https://skills.sh/p/mUwIsVZuIzULUtCz",
-      "sourceType": "well-known",
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
       "computedHash": "c29c5a0fb1506a7f577fe68282eafc6df14b8d2b8ecd24f1f05836f5a0957b67",
-      "wellKnownDigest": "sha256:b1997611820c8b7fdac73312492b1af00308649af0e5ca3426ef905f1903a98d"
+      "skillPath": "skills/gsap-scrolltrigger/SKILL.md",
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
     },
     "impeccable": {
-      "source": "skills.sh",
-      "sourceUrl": "https://skills.sh/p/mUwIsVZuIzULUtCz",
-      "sourceType": "well-known",
-      "computedHash": "741237dacc5a9b6a795a976bfcb8559a69e203ba12c0d6dc7e6ade5db24887b1",
-      "wellKnownDigest": "sha256:326a1113765dd23e7d4bddee9b52ed2135cfd112b01b7ea3fe60ae904a858558"
+      "commit": "9a949fb543d44cfb406f61bcab99d95d7f12cf1d",
+      "computedHash": "9f6e6f0fd92b99da1f632fb867b454e39769a4189e6382108b9dc4dfe2b5cc3a",
+      "ref": "skill-v4.0.4",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "source": "pbakaus/impeccable",
+      "sourceType": "github"
     },
     "improve": {
-      "source": "skills.sh",
-      "sourceUrl": "https://skills.sh/p/mUwIsVZuIzULUtCz",
-      "sourceType": "well-known",
-      "computedHash": "dcfe3bf68cee1413ba9d5de65572cb1005091709fb1b28342e45d5c4b39171a2",
-      "wellKnownDigest": "sha256:23e0b490bf5ce01f5e2e80347334859a64ab12988dc2465fba073c81048f97cb"
+      "commit": "cac56e1ebd3c279aa9153616cfeac7b174ab90f9",
+      "computedHash": "9e8fe9ea4f9a0e4155801d1624e38ca23798467bb88b447efaa5120f7b1fe802",
+      "skillPath": "skills/improve/SKILL.md",
+      "source": "shadcn/improve",
+      "sourceType": "github"
     },
     "internal-link-builder": {
-      "source": "marketingskills/seo",
-      "sourceType": "github",
+      "computedHash": "c9cff79972f5e123d025a24cde023353bc7271484d35e65533897a2830f438cc",
       "skillPath": "skills/internal-link-builder/SKILL.md",
-      "computedHash": "c9cff79972f5e123d025a24cde023353bc7271484d35e65533897a2830f438cc"
+      "source": "marketingskills/seo",
+      "sourceType": "github"
     },
     "keyword-opportunity-finder": {
-      "source": "marketingskills/seo",
-      "sourceType": "github",
+      "computedHash": "f21125596bd5f9d0751dde1f24f39d34218183482f5188f5a044829f085a626e",
       "skillPath": "skills/keyword-opportunity-finder/SKILL.md",
-      "computedHash": "f21125596bd5f9d0751dde1f24f39d34218183482f5188f5a044829f085a626e"
+      "source": "marketingskills/seo",
+      "sourceType": "github"
     },
     "programmatic-seo": {
-      "source": "coreyhaines31/marketingskills",
-      "sourceType": "github",
+      "computedHash": "f37db3caa28d6e8e7d4bc0b73e65db26cae7dfb15b53d97f58a0f2330bca545b",
       "skillPath": "skills/programmatic-seo/SKILL.md",
-      "computedHash": "f37db3caa28d6e8e7d4bc0b73e65db26cae7dfb15b53d97f58a0f2330bca545b"
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
     },
     "refresh-vs-new-content": {
-      "source": "marketingskills/seo",
-      "sourceType": "github",
+      "computedHash": "b30ace0eab823f661afca7a3b9613bfd902fa2d4f22816efc4f815d43a6a44c2",
       "skillPath": "skills/refresh-vs-new-content/SKILL.md",
-      "computedHash": "b30ace0eab823f661afca7a3b9613bfd902fa2d4f22816efc4f815d43a6a44c2"
+      "source": "marketingskills/seo",
+      "sourceType": "github"
     },
     "remotion-best-practices": {
-      "source": "skills.sh",
-      "sourceUrl": "https://skills.sh/p/mUwIsVZuIzULUtCz",
-      "sourceType": "well-known",
-      "computedHash": "1fe9a8a9a093320a24810697b7f8e5de1b0be4dcd18f54fa6b1a9894dcd75adf",
-      "wellKnownDigest": "sha256:b6f312896f623dea6dc436a288b279f022854581f86b397043fb4fb9ba85bcb8"
+      "commit": "2d814248b8204fd4ee081ec67a8d334f020a3b88",
+      "computedHash": "ec90bf764e7a4235eceb114157d9fec15c030527bf9dd238c83a74e9ae04c6d9",
+      "skillPath": "skills/remotion-best-practices/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
     },
     "schema-fix-writer": {
-      "source": "marketingskills/seo",
-      "sourceType": "github",
+      "computedHash": "3e6cf7473fcae479e012e77bd013bea72e7a94eca1b907e619713394296d5418",
       "skillPath": "skills/schema-fix-writer/SKILL.md",
-      "computedHash": "3e6cf7473fcae479e012e77bd013bea72e7a94eca1b907e619713394296d5418"
+      "source": "marketingskills/seo",
+      "sourceType": "github"
     },
     "seo-aeo-best-practices": {
-      "source": "skills.sh",
-      "sourceUrl": "https://skills.sh/p/mUwIsVZuIzULUtCz",
-      "sourceType": "well-known",
-      "computedHash": "50a391de14a734037ab0f9706a185d0494edbc94205afa0a5d7e7707d8872168",
-      "wellKnownDigest": "sha256:a6b02aa58062bd61d9f1b44304f634450a74110e0dfe77c27531c296d8e161df"
+      "commit": "28fe93318e5017f51b8e867afd8236745be93db5",
+      "computedHash": "3dd0a23b819eb148b81ebc609dfe0827491018591afc0c35dc0401013300b5a1",
+      "skillPath": "skills/seo-aeo-best-practices/SKILL.md",
+      "source": "sanity-io/agent-toolkit",
+      "sourceType": "github"
     },
     "seo-growth-loop": {
-      "source": "marketingskills/seo",
-      "sourceType": "github",
+      "computedHash": "afafc9db2a0a2440c73ff4aebbf6ffd3ffc4910841948fb8c18a364613e27f7d",
       "skillPath": "skills/seo-growth-loop/SKILL.md",
-      "computedHash": "afafc9db2a0a2440c73ff4aebbf6ffd3ffc4910841948fb8c18a364613e27f7d"
+      "source": "marketingskills/seo",
+      "sourceType": "github"
     },
     "site-architecture": {
-      "source": "coreyhaines31/marketingskills",
-      "sourceType": "github",
+      "computedHash": "b705d5e242192822cdb1aa2efb48f3efc1fe10cdb97f444066c37a5fd629db88",
       "skillPath": "skills/site-architecture/SKILL.md",
-      "computedHash": "b705d5e242192822cdb1aa2efb48f3efc1fe10cdb97f444066c37a5fd629db88"
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
     },
     "three-best-practices": {
-      "source": "joyco-studio/skills",
-      "sourceType": "github",
+      "computedHash": "a3cab083460975790edcec5ef4dc55aec4ba71f8a2a9163c2031f775ce8c8606",
       "skillPath": "skills/three-best-practices/SKILL.md",
-      "computedHash": "a3cab083460975790edcec5ef4dc55aec4ba71f8a2a9163c2031f775ce8c8606"
+      "source": "joyco-studio/skills",
+      "sourceType": "github"
     },
     "title-meta-rewriter": {
-      "source": "marketingskills/seo",
-      "sourceType": "github",
+      "computedHash": "eb35d2cbacb329817270189d99f7c0f25c54e6bea270e6769801a98dd3715247",
       "skillPath": "skills/title-meta-rewriter/SKILL.md",
-      "computedHash": "eb35d2cbacb329817270189d99f7c0f25c54e6bea270e6769801a98dd3715247"
+      "source": "marketingskills/seo",
+      "sourceType": "github"
     },
     "vercel-react-best-practices": {
-      "source": "skills.sh",
-      "sourceUrl": "https://skills.sh/p/mUwIsVZuIzULUtCz",
-      "sourceType": "well-known",
-      "computedHash": "9a7b9d21ca4fdde0c531647a94f8b843a7d17a011cdc490e34fc7b8007466e46",
-      "wellKnownDigest": "sha256:7459708cf5d16fd98ee4d8bdf538b88b566effc7fb1c5cd962c929ad3b8ea8eb"
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5b2570ca07db182833ba721f0f2c4482370a91a2d4b494050c3388fb8efe6a05",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
