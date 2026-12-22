@@ -4588,3 +4588,89 @@ GSC salió de la API directa. `/tmp/seo41/` ya no existe, así que los scripts s
 | 56 (12-21) | 11-23 → 12-20 | 6 | 803 | 18,1 |
 
 (Tabla completa corrida por corrida en la corrida 50.)
+
+
+---
+
+## 2026-12-22 — Corrida 57
+
+### Métricas generales (GSC, datos hasta 2026-12-21; el 12-20 y el 12-21 son preliminares)
+
+| Ventana | Clics | Impresiones | CTR | Posición |
+|---|---|---|---|---|
+| Últimos 28 d (11-24 → 12-21) | 6 | 821 | 0,7 % | 18,0 |
+| 28 d anteriores (10-27 → 11-23) | 2 | 409 | 0,5 % | 10,3 |
+| Últimos 7 d (12-15 → 12-21) | 1 | 245 | 0,4 % | 18,4 |
+| 7 d anteriores (12-08 → 12-14) | 4 | 228 | 1,8 % | 15,6 |
+
+- **28 d: 821 impresiones, récord (803 ayer), el doble que los 28 d anteriores.** Los clics de la semana siguen en 1.
+- Guía de apuntes EN: 67 imp en la semana (41 la anterior), pos 18,2. Primera página del sitio en 28 d: 108 imp y 2 clics.
+- #70: "tutorial de evaluación de agente" 25 imp en la semana en pos 17,5 (12 en 26,2). Sigue subiendo; se evalúa el 01-08.
+- #59: "download protection for courses" 16 imp en pos 6,4, sin cambio. Revisión mañana.
+- La query de universidad (nota de costo EN) sigue sin aparecer en la semana; la nota baja de 20 a 4 imp. En 28 d la query conserva pos 2,1 con 36 imp. No hay nada on-page que la explique: la página no se tocó y la posición se mantiene.
+- Países (7 d): USA 60, España 47 (pos 27,9), Argentina 22, México 19, Colombia 18, Reino Unido 14 (1 clic). Dispositivo: desktop 148 imp en pos 22,6, mobile 97 en 11,9.
+
+### Revisiones de hoy
+
+| # | Resultado |
+|---|---|
+| 48 (migración, sección por etapas, 11-16) | **No movió la posición.** ES pasó de 18 imp en pos 8,4 a 30 en pos 27,1, pero 10 de esas imp son las queries de "membresía" en España en pos 64–72, que ahora tiene su propia guía (#72). Lo demás son queries anónimas, cerca de una por semana, en pos 1–9, como antes. La hipótesis de subir a pos 3–5 no se cumplió. No se itera: la página tuvo tres cambios de datos desde entonces (#68, #73) y el reparto de queries con la guía de membresía se mira el 01-11. EN: 14 imp en pos 50, todas de "migrate from engrade pro", otra intención. |
+| 56 y 64 (cobros, datos corregidos) | **Cerrados.** Sin hipótesis de tráfico. ES se releyó el 12-16, con el #64. EN no se relee desde el 12-10, así que todavía no tiene el #64: pedida hoy. EN pasa de 1 a 25 imp en 28 d (pos 23,9), sin queries visibles. |
+| 57 y 58 (datos de Dr. La Rosa y SIED) | **Cerrados.** Google releyó Dr. La Rosa ES y EN el 12-14, SIED ES el 12-09 y SIED EN el 12-20. SIED ES sube de 7 a 19 imp en la semana en pos 8,6, casi todas de "plataforma sied". |
+| 68 (migración, interruptor en pasado) | **Cerrado.** Google releyó migración ES y EN el 12-21, con el #68 y el #73. |
+
+### Hallazgos
+- **El hub publicaba una tarifa de Hotmart que ya no es cierta.** Decía "9,9 % + USD 0,50 por venta de más de USD 15". La tabla actual del centro de ayuda de Hotmart (artículo 208298448, leído hoy en el Chrome de noVNC: curl solo devuelve el título) dice 9,9 % + USD 1,00 para ventas de más de USD 15 en la misma moneda. El USD 0,50 quedó solo en un párrafo que contradice a la tabla de la misma página. El ejemplo de "USD 12.480 por año" también estaba mal.
+- **Tiendup: los topes son ciertos, lo de los docentes no.** Los planes siguen en 3, 10 y 30 cursos, pero el hub decía que "docentes o integraciones no se pueden agregar". Tiendup da 4 instructores en el plan Negocio, ilimitados en Empresa, e integraciones de email marketing y Calendly. Ahora vende también suscripciones con cobro recurrente, que entran a la cuenta del vendedor.
+- **"Decisiones técnicas" del hub, contrastada con el código actual: todo sigue siendo cierto.** En Lu Apuntes, la tabla de permisos (`entitlements`), el pago releído en la API de Talo con monto y moneda verificados y cada aviso registrado por id y estado, y la sesión única con aviso a los 30 s (`meQuery`, `SESSION_REVOKED`). En Apoyo Escolar RV, la marca personal solo en PDFs (`pdf-watermark.ts`; la del video se sacó en `4081efd1` y no volvió).
+- **Palabras de las queries que las páginas no usan:** la guía de apuntes EN junta queries del lado del alumno que vende sus propios apuntes ("sell my notes", "buy my notes", "how to buy and sell notes", "how to sell notes online"): unas 35 imp en 28 d, en pos 20–46. La nota de corrección EN recibe "auto-marked quizzes" (11 imp en pos 78, sobre todo Reino Unido) y dice "automatic marking" una sola vez. Las dos están en ventana (#62 hasta el 01-04, y Google todavía no leyó el #62 en EN; #63 hasta el 01-06). Se deciden en esas revisiones.
+- **OAI-SearchBot pidió la guía de membresía EN el 12-22, al día siguiente de publicarla**, y GPTBot leyó las dos versiones el 12-21.
+
+### Cambios
+
+| # | URL | Qué cambió | Por qué (dato) | Hipótesis | Métrica a mirar | Revisión |
+|---|---|---|---|---|---|---|
+| 75 | `/plataformas-educativas/` + `/en/education-platforms/` | **Datos de terceros corregidos.** Fila de Hotmart: "9,9 % de cada venta más un cargo fijo por transacción", sin montos en dólares. El ejemplo de USD 12.480 por año pasa a la regla sin dinero: duplicar las ventas duplica lo que se le paga a la plataforma, y en los cursos baratos el cargo fijo pesa más. Fila de Tiendup: se saca "docentes"; queda lo que ningún plan trae (trayectos entre cursos, entregas que corrige un docente, integración con sistemas propios). "Tarifas y planes revisados en diciembre de 2026". `updated: 2026-12-22`. Title, meta, H1 y `answer` sin cambios. | Los dos hallazgos de arriba. Es la página de dinero, y los motores de IA citan justamente estas comparaciones. Sacar los montos cumple además la regla de no publicar dinero, que tenía abierta la excepción de Hotmart (pendiente 6 del dueño). | Ninguna sobre tráfico. La comparación pasa a coincidir con las fuentes que enlaza. | Relectura de las dos URLs. | 2026-12-29 |
+
+### Indexación (URL Inspection de Google, las 54 URLs del sitemap)
+- **54 de 54 indexadas con canonical propio.** Las dos guías de membresía (#72) quedaron indexadas el 12-21.
+- La guía de apuntes ES sigue sin releerse desde el 12-07, aunque se pidió el 12-18 y el 12-21. Pedida otra vez hoy.
+- Las más atrasadas: tutor de IA ES (10-21), soluciones EdTech ES (11-01), corrección asistida ES y EN (11-02 y 11-03).
+- `inspect_urls.py` cayó con un error 500 de la API en una URL: ahora reintenta hasta cuatro veces.
+
+### Crawlers (`bun run crawlers 2`, 12-20 → 12-22)
+- OAI-SearchBot: protección EN (como todos los días) y membresía EN. GPTBot: 6 páginas, entre ellas las dos de membresía. PerplexityBot: la home EN. ChatGPT-User y ClaudeBot: nada.
+- bingbot: 14 páginas, entre ellas Dr. La Rosa ES y EN hoy y la guía de apuntes EN el 12-21. Googlebot: 13 páginas, migración ES tres veces y las dos de membresía.
+
+### Bing Webmaster (10-22 → 12-20)
+- 13 impresiones, 0 clics, sin cambios.
+- Membresía EN y apuntes EN figuran "Discovered but not crawled"; la de apuntes EN ya la pidió bingbot el 12-21, así que el panel viene atrasado.
+- El panel de IndexNow muestra envíos hasta el 12-17, pero los deploys del 12-18 y el 12-21 recibieron 200 en el CI. También es atraso del panel, no una falla del envío.
+
+### Repos de clientes desde la última corrida
+- Apoyo Escolar RV: un cambio de SEO propio (`d643d07b`). Lu Apuntes: nada desde el 12-18. Ninguna guía queda desactualizada.
+
+### Auditoría técnica y envíos
+- `astro check` sin errores; build de 72 páginas. `check-dist.mjs` del hub ES/EN: title, meta, canonical, hreflang, JSON-LD (Service, WebPage, BreadcrumbList, FAQPage) y sitemap correctos, `dateModified` 2026-12-22.
+- Deploy por push a `main` (run 51053469764, ok). IndexNow desde CI: 200 para las dos URLs del hub. Crawl de producción: 54/54 URLs, 56 links internos sin rotos, 404 y redirecciones correctas; siguen los 19 avisos menores de largo de title o meta.
+- Sitemap reenviado a GSC. `request_indexing` (cuenta 0), 4 aceptadas: hub ES y EN, cobros EN y guía de apuntes ES. Bing: pedido enviado para el hub ES y EN (las dos ya figuran indexadas).
+
+### Pendientes / hipótesis para próximas corridas
+- **12-23**: #59 (GSC + SERP real de OpenSEO, USA, profundidad 30, línea de base pos 21), #74, sección de páginas como imagen en protección y vocabulario de "membresía" en protección ES. **12-29**: #75 (relectura del hub). **2027-01-04**: #54 y #62, con el reparto de "vender apuntes" entre caso y guía y las queries de alumnos que venden sus apuntes en la guía EN. **2027-01-06**: #63, con "auto-marked" en la nota de corrección EN. **2027-01-07**: #67. **2027-01-08**: #70 y #71. **2027-01-11**: #48 junto con #72 y #73.
+- Lo que queda de terceros sin fuente directa: que en Hotmart el suscriptor tiene que volver a suscribirse (guías de migración y de membresía). El centro de ayuda de Hotmart se lee con el Chrome de noVNC, no con curl: buscar ahí el artículo de suscripciones.
+- **Para el dueño, en orden de impacto:** (1) links desde los sitios de los clientes hacia el caso o el hub; (2) en Apoyo Escolar RV, confirmar si ya se resolvieron las bajas de WhatsApp que fallaban; (3) la renovación por transferencia no suma los días restantes y el corrector rechaza `x+y` contra `y+x`; (4) 22.000+ registrados o los 18.700 que publica el cliente; (5) `sameAs` con más perfiles reales y autor con nombre; (6) el commit `6ce459f` con atribución (los montos de Hotmart ya no están en el hub).
+- No tocar: hub ES/EN (#75), guías de membresía (#72), migración ES/EN (#73), evals ES/EN (#70), guías de grupos (#67), corrección ES/EN (#63), guías de apuntes (#54 y #62), protección ES/EN (#59, hasta mañana), cobros, casos, nota de costo ES/EN (consolidada), redirecciones e índice de soluciones (consolidados), páginas de servicio de evaluación (cerradas).
+
+### Evolución desde el inicio del log
+
+| Corrida | Ventana 28 d | Clics | Impresiones | Posición |
+|---|---|---|---|---|
+| 1 (10-05) | 09-07 → 10-05 | 4 | ~85 | ~7 (90 d: 29,5) |
+| 20 (10-30) | 10-02 → 10-29 | 7 | 158 | 7,9 |
+| 36 (11-23) | 10-26 → 11-22 | 3 | 398 | 9,6 |
+| 46 (12-07) | 11-09 → 12-06 | 3 | 562 | 16,2 |
+| 54 (12-17) | 11-19 → 12-16 | 6 | 725 | 17,5 |
+| 56 (12-21) | 11-23 → 12-20 | 6 | 803 | 18,1 |
+| 57 (12-22) | 11-24 → 12-21 | 6 | 821 | 18,0 |
+
+(Tabla completa corrida por corrida en la corrida 50.)
