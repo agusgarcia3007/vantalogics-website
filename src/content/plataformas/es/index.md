@@ -6,7 +6,7 @@ answer: "Una plataforma educativa propia es tu academia con tu marca, tus alumno
 nav: "Plataformas educativas"
 order: 0
 serviceType: "Desarrollo de plataformas educativas y academias online a medida"
-updated: 2026-12-07
+updated: 2026-12-22
 cases:
   - apoyo-escolar-rv
   - lu-apuntes
@@ -54,19 +54,19 @@ Son las opciones con las que llegan casi todas las academias que nos escriben, y
 
 | Opción | Cómo cobra | Dónde se queda corta |
 | --- | --- | --- |
-| Hotmart | 9,9% + USD 0,50 por venta de más de USD 15 | La comisión crece con cada venta, el alumno queda en un área de miembros ajena y la experiencia es la misma que la de cualquier otro curso |
-| Tiendup | Abono mensual en pesos; el plan fija el tope de cursos (3, 10 o 30) | Pasar el tope obliga a cambiar de plan, y trayectos, entregas corregidas, docentes o integraciones no se pueden agregar |
+| Hotmart | 9,9% de cada venta más un cargo fijo por transacción | La comisión crece con cada venta, el alumno queda en un área de miembros ajena y la experiencia es la misma que la de cualquier otro curso |
+| Tiendup | Abono mensual en pesos; el plan fija el tope de cursos (3, 10 o 30) | Pasar el tope obliga a cambiar de plan, y lo que ningún plan trae (trayectos entre cursos, entregas que corrige un docente, integración con tus propios sistemas) no se puede agregar |
 | SaaS de cursos (Teachable, Thinkific, Kajabi) | Abono mensual; algunos suman comisión en los planes bajos | Sirven para video más cuestionario; cuando lo que te diferencia es cómo se aprende, no hay dónde construirlo |
 | Moodle | Licencia gratuita; se pagan servidor, configuración y mantenimiento de plugins | Pensado para lo académico formal: vender a público general y estudiar desde el celular quedan en segundo plano |
 | Plataforma propia con Vantalogics | Sin comisión por venta; el alcance se arma según la etapa de la academia | Con tu marca, tus alumnos y tus datos, y crece módulo a módulo cuando el negocio lo pide |
 
-Tarifas relevadas en septiembre de 2026 en el [centro de ayuda de Hotmart](https://help.hotmart.com/es/article/208298448) y en la [página de planes de Tiendup](https://tiendup.com/page/e-learning).
+Tarifas y planes revisados en diciembre de 2026 en el [centro de ayuda de Hotmart](https://help.hotmart.com/es/article/208298448) y en la [página de planes de Tiendup](https://tiendup.com/page/e-learning).
 
 ## La cuenta que conviene hacer antes de decidir
 
 El precio de un desarrollo, mirado solo, no dice nada. Se compara contra lo que hoy cuesta quedarse.
 
-Con Hotmart es una multiplicación. Una academia que vende 100 cursos de USD 100 por mes le deja a la plataforma USD 1.040 por mes (9,9% más USD 0,50 por venta): **USD 12.480 por año**, y el número crece con cada venta. Con Tiendup el costo no es la comisión sino el techo: pasar el tope de cursos obliga a cambiar de plan, y lo que ningún plan hace no se puede agregar.
+Con Hotmart es una multiplicación. De cada venta se queda con el 9,9% más un cargo fijo por transacción, así que **una academia que duplica lo que vende duplica lo que le paga a la plataforma**, todos los meses y sin techo. En los cursos baratos el cargo fijo pesa todavía más sobre cada venta. Con Tiendup el costo no es la comisión sino el techo: pasar el tope de cursos obliga a cambiar de plan, y lo que ningún plan hace no se puede agregar.
 
 A eso sumale las horas que hoy se van en tareas que la plataforma no resuelve: revisar comprobantes de transferencia, dar accesos a mano, contestar "no me llegó el curso", perseguir a quien comparte la cuenta. Ese costo no aparece en ninguna factura, pero se paga igual todos los meses.
 

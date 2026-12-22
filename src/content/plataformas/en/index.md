@@ -6,7 +6,7 @@ answer: "An education platform of your own is your academy with your brand, your
 nav: "Education platforms"
 order: 0
 serviceType: "Custom education platform and online academy development"
-updated: 2026-12-07
+updated: 2026-12-22
 translationOf: index
 cases:
   - apoyo-escolar-rv
@@ -55,19 +55,19 @@ These are the options almost every academy that contacts us is coming from, and 
 
 | Option | How it charges | Where it falls short |
 | --- | --- | --- |
-| Hotmart | 9.9% + USD 0.50 per sale over USD 15 | The commission grows with every sale, the student lives in someone else's members area and the experience is the same as any other course |
-| Tiendup | Monthly fee in Argentine pesos; the plan sets the course cap (3, 10 or 30) | Going over the cap forces a plan change, and learning paths, graded assignments, teachers or integrations cannot be added |
+| Hotmart | 9.9% of every sale plus a fixed fee per transaction | The commission grows with every sale, the student lives in someone else's members area and the experience is the same as any other course |
+| Tiendup | Monthly fee in Argentine pesos; the plan sets the course cap (3, 10 or 30) | Going over the cap forces a plan change, and what no plan includes (paths across courses, assignments a teacher grades, integration with your own systems) cannot be added |
 | Course SaaS (Teachable, Thinkific, Kajabi) | Monthly fee; some add a commission on lower plans | They work for video plus a quiz; when what sets you apart is how people learn, there is nowhere to build it |
 | Moodle | Free license; you pay for the server, setup and plugin maintenance | Designed for formal academics: selling to the general public and studying on a phone come second |
 | Your own platform with Vantalogics | No commission per sale; the scope is shaped to the academy's stage | Your brand, your students and your data, growing module by module as the business needs it |
 
-Fees checked in September 2026 in the [Hotmart help center](https://help.hotmart.com/es/article/208298448) and on the [Tiendup plans page](https://tiendup.com/page/e-learning).
+Fees and plans reviewed in December 2026 in the [Hotmart help center](https://help.hotmart.com/es/article/208298448) and on the [Tiendup plans page](https://tiendup.com/page/e-learning).
 
 ## The math worth doing before you decide
 
 The price of a build, on its own, says nothing. It has to be compared against what staying put costs today.
 
-With Hotmart it is a multiplication. An academy that sells 100 courses at USD 100 a month leaves the platform USD 1,040 a month (9.9% plus USD 0.50 per sale): **USD 12,480 a year**, and the number grows with every sale. With Tiendup the cost is not the commission but the ceiling: going over the course cap forces a plan change, and what no plan does cannot be added.
+With Hotmart it is a multiplication. It keeps 9.9% of every sale plus a fixed fee per transaction, so **an academy that doubles its sales doubles what it pays the platform**, every month and with no ceiling. On low-priced courses the fixed fee weighs even more on each sale. With Tiendup the cost is not the commission but the ceiling: going over the course cap forces a plan change, and what no plan does cannot be added.
 
 Add to that the hours that go today into tasks the platform does not handle: checking transfer receipts, granting access by hand, answering "my course never arrived", chasing whoever is sharing an account. That cost does not show up on any invoice, but it gets paid every month all the same.
 
