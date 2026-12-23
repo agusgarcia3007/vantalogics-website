@@ -6,7 +6,7 @@ answer: "No platform can prevent a screen recording, so protecting a course is n
 nav: "Content protection"
 order: 2
 serviceType: "Content protection for online academies"
-updated: 2026-10-06
+updated: 2026-12-23
 translationOf: proteccion-de-contenido
 cases:
   - apoyo-escolar-rv
@@ -20,6 +20,8 @@ faq:
     answer: "At Apoyo Escolar RV we tried it in August 2026 and removed it. A stamp over the player is easy to crop and covers the lesson. The personal watermark stayed on the PDFs, where it does work: it is stamped into the file and survives any copy."
   - question: "What about a student who studies on a computer and a phone?"
     answer: "It depends on what is limited. With a single session per account, as at Lu Apuntes, signing in from another device sends the previous one back to the login screen. If what is limited is simultaneous playback, as at Apoyo Escolar RV, the student can keep both sessions open and is only stopped when playing video on both at the same time."
+  - question: "Is removing the download button from the PDF viewer enough?"
+    answer: "No. If the viewer receives the PDF, the browser already has the file, whole or in chunks, and someone with technical knowledge can save it even without a button. To keep the file from leaving the server, the server has to draw each page and send only the image, with the buyer's details. That is how Lu Apuntes works since December 2026."
   - question: "Do I need DRM?"
     answer: "Almost never at first. It costs money every month, complicates the player and tends to fail on TVs and older browsers. Links only for buyers, streaming with expiring links, session control and personally watermarked PDFs solve most of the problem. DRM makes sense if, with all of that in place, content keeps leaking through downloads of the stream."
   - question: "What do I do when I find my course being resold?"
@@ -36,10 +38,11 @@ An academy that finds its course being resold usually thinks the same thing: som
 | Video by streaming with expiring links | Downloading the video in one click, passing the URL around | A technical buyer with a streaming downloader | None |
 | Session or simultaneous playback control | Shared accounts | The account owner downloading or recording | Annoys whoever uses two devices at once |
 | Buyer's email stamped on every PDF | Anonymous resale of the PDF | Copying, but the copy identifies the buyer | None |
+| PDF pages as images, without handing over the file | Saving the PDF from the viewer, even without a download button | Photos or screenshots, page by page | Can't select text, and a screen reader can't read the page |
 | Hardware DRM | Capture on Safari, iOS and Android with Widevine L1 | Capture on desktop Chrome | Monthly cost and failures on older devices |
 | Disabling right-click or detecting developer tools | Nothing | Everything | Annoying |
 
-The first four add up and change nothing for the legitimate student. That is the baseline. DRM is evaluated afterwards, if needed.
+The first four add up and change nothing for the legitimate student. That is the baseline. Pages as images and DRM have a cost for the student and are evaluated afterwards, depending on what is leaking.
 
 ## First, find where the content is leaking
 
@@ -77,6 +80,20 @@ The PDF is the easiest thing to resell because it is a complete file. There the 
 A detail that only shows up in production: out of 2,239 course PDFs, 23 came encrypted with an owner password. They opened without asking for anything, but stamping them without decrypting produced a file that asked for a password that did not exist. Now they are decrypted before stamping, and all 23 were checked to keep their pages and their text.
 
 Each piece of material also has its own download setting. Whatever is marked as not downloadable is viewed inside the platform and the server rejects the download request.
+
+## PDFs that can be read but not downloaded: pages as images
+
+Hiding the download button is not enough. A regular PDF viewer receives the file, whole or in chunks, to draw it in the browser. To read the whole material, the browser ends up with the whole file, and someone with technical knowledge can save it or put it back together.
+
+The alternative is that the PDF never leaves the server. At Lu Apuntes, since December 2026, the original sits in private storage with no public link. When a student opens a set of notes, the server draws the page they are reading, with the buyer's details, and sends only that image.
+
+| How the PDF is delivered | What reaches the device | What it takes to copy it |
+| --- | --- | --- |
+| Downloadable PDF | The whole file | Forwarding it |
+| PDF viewer without a download button | The file, whole or in chunks | Technical knowledge to save it |
+| Pages as images | One image per page opened | Collecting the pages one by one, all with the buyer's details |
+
+It has a cost: the text can't be selected and a screen reader can't read the image. Search and the PDF's links have to be handled by the server. It pays off when the material is the product, like notes sold on their own, and much less when the PDF complements video lessons. How we built it at Lu Apuntes, including what broke when reading on a phone, is in [how to sell study notes online](/en/education-platforms/sell-study-notes-online/).
 
 ## Why we don't put a watermark over the video
 

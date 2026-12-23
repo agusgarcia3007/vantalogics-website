@@ -6,7 +6,7 @@ answer: "Ninguna plataforma impide una grabación de pantalla, así que proteger
 nav: "Protección de contenido"
 order: 2
 serviceType: "Protección de contenido para academias online"
-updated: 2026-10-06
+updated: 2026-12-23
 cases:
   - apoyo-escolar-rv
   - lu-apuntes
@@ -19,6 +19,8 @@ faq:
     answer: "En Apoyo Escolar RV la probamos en agosto de 2026 y la sacamos. Un sello sobre el reproductor se recorta fácil y tapa la clase. La marca personal quedó en los PDFs, donde sí funciona: va estampada en el archivo y sobrevive a cualquier copia."
   - question: "¿Qué pasa con el alumno que estudia en la computadora y en el celular?"
     answer: "Depende de qué se limite. Con una sesión única por cuenta, como en Lu Apuntes, al entrar desde otro dispositivo el anterior vuelve al inicio de sesión. Si lo que se limita es la reproducción simultánea, como en Apoyo Escolar RV, el alumno puede tener las dos sesiones abiertas y solo se lo frena si reproduce video en las dos al mismo tiempo."
+  - question: "¿Alcanza con sacar el botón de descarga del visor de PDF?"
+    answer: "No. Si el visor recibe el PDF, el navegador ya tiene el archivo, entero o por tramos, y alguien con conocimientos técnicos lo puede guardar aunque no haya botón. Para que el archivo no salga del servidor, el servidor tiene que dibujar cada página y mandar solo la imagen, con los datos del comprador. Así funciona Lu Apuntes desde diciembre de 2026."
   - question: "¿Necesito DRM?"
     answer: "Casi nunca al principio. Cuesta todos los meses, complica el reproductor y suele fallar en televisores y navegadores viejos. Con enlaces solo para quien compró, streaming con enlaces que vencen, control de sesiones y PDFs con marca personal se resuelve la mayor parte del problema. DRM tiene sentido si, con todo eso andando, el contenido sigue saliendo por descarga del stream."
   - question: "¿Qué hago cuando encuentro mi curso revendido?"
@@ -35,10 +37,11 @@ Una academia que descubre su curso revendido suele pensar en lo mismo: alguien g
 | Video por streaming con enlaces que vencen | Bajar el video con un clic, pasar la URL a otros | Un comprador técnico con un descargador de streaming | Ninguno |
 | Control de sesiones o de reproducción simultánea | Cuentas compartidas | Que el dueño de la cuenta descargue o grabe | Molesta a quien usa dos dispositivos a la vez |
 | Email del comprador estampado en cada PDF | Reventa anónima del PDF | Que se copie, pero la copia lo identifica | Ninguno |
+| Páginas del PDF como imagen, sin entregar el archivo | Guardar el PDF desde el visor, aunque no tenga botón de descarga | Fotos o capturas, página por página | No puede seleccionar texto y un lector de pantalla no lee la página |
 | DRM por hardware | Captura en Safari, iOS y Android con Widevine L1 | Captura en Chrome de escritorio | Costo mensual y fallas en dispositivos viejos |
 | Bloquear clic derecho o detectar herramientas de desarrollador | Nada | Todo | Molesta |
 
-Las cuatro primeras se suman entre sí y no le cambian nada al alumno legítimo. Esa es la base. DRM se evalúa después, si hace falta.
+Las cuatro primeras se suman entre sí y no le cambian nada al alumno legítimo. Esa es la base. Las páginas como imagen y el DRM tienen un costo para el alumno y se evalúan después, según qué se esté yendo.
 
 ## Primero, encontrar por dónde se va el contenido
 
@@ -76,6 +79,20 @@ El PDF es lo más fácil de revender porque es un archivo completo. Ahí la defe
 Un detalle que aparece solo en producción: de 2.239 PDFs de los cursos, 23 venían cifrados con contraseña de propietario. Abrían sin pedir nada, pero al estamparles la marca sin descifrarlos el archivo resultante pedía una contraseña que no existía. Ahora se descifran antes de estampar y se verificó, uno por uno, que todos conservan sus páginas y su texto.
 
 Cada material tiene además su propia configuración de descarga. Lo que se marca como no descargable se ve dentro de la plataforma y el servidor rechaza el pedido de descarga.
+
+## PDFs que se leen sin descargarse: páginas como imagen
+
+Esconder el botón de descarga no alcanza. Un visor de PDF común recibe el archivo, entero o por tramos, para dibujarlo en el navegador. Para leer el material completo, el navegador termina teniendo el archivo completo, y alguien con conocimientos técnicos lo puede guardar o volver a armar.
+
+La alternativa es que el PDF no salga nunca del servidor. En Lu Apuntes, desde diciembre de 2026, el original está en un almacenamiento privado sin enlace público. Cuando el alumno abre un apunte, el servidor dibuja la página que está leyendo, con los datos del comprador, y le manda solo esa imagen.
+
+| Cómo se entrega el PDF | Qué llega al dispositivo | Qué hace falta para copiarlo |
+| --- | --- | --- |
+| PDF para descargar | El archivo completo | Reenviarlo |
+| Visor de PDF sin botón de descarga | El archivo, entero o por tramos | Conocimientos técnicos para guardarlo |
+| Páginas como imagen | Una imagen por cada página abierta | Juntar las páginas una por una, todas con los datos del comprador |
+
+Tiene un costo: el texto no se puede seleccionar y un lector de pantalla no puede leer la imagen. La búsqueda y los enlaces del PDF los tiene que resolver el servidor. Conviene cuando el material es el producto, como un apunte que se vende suelto, y no tanto cuando el PDF es un complemento de las clases en video. Cómo lo resolvimos en Lu Apuntes, con lo que falló al leer desde el celular, está en [cómo vender apuntes online](/plataformas-educativas/vender-apuntes-online/).
 
 ## Por qué no ponemos marca de agua sobre el video
 
