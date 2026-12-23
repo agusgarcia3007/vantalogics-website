@@ -4674,3 +4674,85 @@ GSC salió de la API directa. `/tmp/seo41/` ya no existe, así que los scripts s
 | 57 (12-22) | 11-24 → 12-21 | 6 | 821 | 18,0 |
 
 (Tabla completa corrida por corrida en la corrida 50.)
+
+
+---
+
+## 2026-12-23 — Corrida 58
+
+### Métricas generales (GSC, datos hasta 2026-12-22; el 12-21 y el 12-22 son preliminares)
+
+| Ventana | Clics | Impresiones | CTR | Posición |
+|---|---|---|---|---|
+| Últimos 28 d (11-25 → 12-22) | 6 | 829 | 0,7 % | 18,2 |
+| 28 d anteriores (10-28 → 11-24) | 2 | 409 | 0,5 % | 10,6 |
+| Últimos 7 d (12-16 → 12-22) | 1 | 233 | 0,4 % | 19,2 |
+| 7 d anteriores (12-09 → 12-15) | 4 | 240 | 1,7 % | 15,6 |
+
+- **28 d: 829 impresiones, récord (821 ayer), el doble que los 28 d anteriores.** La semana sigue con 1 clic.
+- **Guía de membresía ES (#72): primer día con datos y ya en pos 1.** El 12-22, en España, "como migrar una membresia" y "como migrar una membresia a otra plataforma" salen en pos 1 y "como migrar una membresia sin perder miembros" en pos 9. Antes de la guía, esas queries caían en la de migración en pos 64–72. Es un solo día: se evalúa el 01-11.
+- Protección ES baja de pos 8,0 a 57,0 en la semana. No es una caída: sus 10 impresiones son casi todas de "como proteger el contenido de una membresia" en pos 90, desde España.
+- Guía de apuntes EN: 63 imp en la semana (49 la anterior), pos 20,1. Primera página del sitio en 28 d: 115 imp y 2 clics.
+- #70: "tutorial de evaluación de agente" 25 imp en la semana en pos 16,6 (12 en 25,8). Sigue subiendo; se evalúa el 01-08.
+- Países (7 d): USA 58, España 51 (pos 31,4), Argentina 19, México 17, Colombia 15, Reino Unido 14 (1 clic). Dispositivo: desktop 141 imp en pos 24,6, mobile 92 en 10,9.
+
+### Revisiones de hoy
+
+| # | Resultado |
+|---|---|
+| 59 (title EN de protección con "download protection", 12-02) | **Funcionó. Se consolida.** "download protection for courses": de 15 imp en pos 17,9 (28 d, línea de base) a 42 imp en pos 8,4; en los últimos 14 días, 33 imp en pos 6,2 casi todos los días. **SERP real de OpenSEO (Google USA, desktop, profundidad 30): pos 8, vista en 3 de 3 lecturas (era 21).** La ES no se movió por esto. Falta el clic: 0 en 42 imp, que en pos 6–8 todavía es ruido. Mismo patrón que el #70: el title con las palabras de la query mueve la posición. |
+| 74 (link a la guía de membresía desde el hub) | **Funcionó.** Las dos guías se indexaron el 12-21, el día de publicación. |
+| Vocabulario de "membresía" en protección ES | **Decidido no agregarlo.** La guía de membresía ya tiene un H2 que coincide con la query ("Cómo proteger el contenido de una membresía") y salió pos 1 en sus queries hermanas el primer día. Agregar la palabra a protección pondría dos páginas a competir por una query de 6 imp. Se mira el 12-30 qué URL elige Google para "como proteger el contenido de una membresia". |
+
+### Cambios
+
+| # | URL | Qué cambió | Por qué (dato) | Hipótesis | Métrica a mirar | Revisión |
+|---|---|---|---|---|---|---|
+| 76 | `/plataformas-educativas/proteccion-de-contenido/` + `/en/education-platforms/content-protection/` | **Sección nueva: "PDFs que se leen sin descargarse: páginas como imagen"** (EN: "PDFs that can be read but not downloaded: pages as images"). Por qué esconder el botón no alcanza, tabla de tres formas de entregar un PDF, el costo (texto no seleccionable, lector de pantalla) y cuándo conviene, con link a la guía de apuntes. Fila nueva en la tabla de medidas. FAQ nueva: "¿Alcanza con sacar el botón de descarga del visor de PDF?". `updated: 2026-12-23`. Title, meta, H1 y `answer` sin cambios. | Pendiente desde el #62: la página decía cómo marcar un PDF pero no cómo evitar que se descargue, y Lu Apuntes lo resuelve así desde diciembre. Con el #59 consolidado, la página ya se puede tocar. En la semana apareció "how do i stop customers from sharing or downloading my paid course videos?" (pos 8). | La EN conserva la pos 6–8 de "download protection for courses" y suma queries sobre PDFs ("download pdf", "view only", "prevent download"). Los motores de IA la citan para "cómo evitar que descarguen un PDF". | Posición de "download protection for courses"; queries nuevas con "pdf" en las dos URLs; relectura de Google; pedidos de OAI-SearchBot. | 2027-01-08 |
+
+- **Antes de publicar, contrastado con el código actual (`origin/main`) de Apoyo Escolar RV:** el enlace firmado del video sigue venciendo a los 30 minutos (`DEFAULT_TTL_SECONDS = 60 * 30` en `rehelios.ts`) y el aviso del reproductor sigue cada 15 s (`PLAYBACK_HEARTBEAT_INTERVAL_MS`). La página sigue diciendo la verdad. No se publicaron los topes exactos de lectura de Lu Apuntes.
+
+### Indexación (URL Inspection de Google, las 54 URLs del sitemap)
+- **54 de 54 indexadas con canonical propio.** El hub ES y EN se releyó el 12-22, minutos después del pedido: el #75 ya está en el índice. Cobros EN también se releyó el 12-22, con el #64.
+- La guía de apuntes ES sigue sin releerse desde el 12-07, aunque se pidió cuatro veces. Se deja de pedir: no está atrasada por falta de pedidos.
+- **`request_indexing` devolvió `quota_exceeded` en el primer pedido** (cuenta 0), después de 4 pedidos ayer. No se pidió nada a Google hoy; protección ES y EN quedan para mañana.
+- Las más atrasadas: tutor de IA ES (10-21), soluciones EdTech ES (11-01), corrección asistida ES y EN (11-02 y 11-03).
+
+### Crawlers (`bun run crawlers 2`, 12-21 → 12-23)
+- OAI-SearchBot: protección EN (como todos los días) y membresía EN. GPTBot: las dos guías de membresía. ChatGPT-User: la home. PerplexityBot: la home EN. ClaudeBot: nada.
+- bingbot: 12 páginas, entre ellas protección EN y apuntes EN el 12-21 y evals ES hoy. Googlebot: 17 páginas; migración ES 3 veces y las dos guías de membresía. Los `/ 301` de Googlebot son pedidos por http (verificado con curl).
+
+### Bing Webmaster
+- Protección ES y EN: "Indexed successfully". Pedido de indexación aceptado para las dos.
+- Las dos marcan un aviso "Alt attribute for images is missing". Es el `alt=""` de los logos de Lu Apuntes y Dr. La Rosa en las tarjetas de casos (`CaseCard.astro`), que es intencional: al lado del logo ya está el nombre del cliente. No se cambia.
+
+### Repos de clientes desde la última corrida
+- Apoyo Escolar RV: comprar sin sesión lleva a registrarse y vuelve al curso, redirecciones y fechas de SEO propio, un arreglo en quizzes. Lu Apuntes: compilación de la API. Ninguna guía queda desactualizada.
+
+### Terceros
+- Hotmart, que el suscriptor tenga que volver a suscribirse al salir: **sigue sin fuente directa.** El buscador del centro de ayuda no devuelve nada sobre migrar suscripciones. Los artículos que sí existen dicen que la exportación de suscriptores trae el código, el estado y los datos del suscriptor, y que Hotmart nunca entrega el número de tarjeta. Coincide con lo que dicen las guías, pero no lo afirma. No se cambia el texto.
+
+### Auditoría técnica y envíos
+- `astro check` sin errores; build de 72 páginas. `check-dist.mjs` de las dos URLs: title, meta, canonical, hreflang, JSON-LD (Service, WebPage, BreadcrumbList, FAQPage) y sitemap correctos, `dateModified` 2026-12-23.
+- Deploy por push a `main` (run 51327445639, ok). IndexNow desde CI: 200 para las dos URLs. Crawl de producción: 54/54 URLs, 56 links internos sin rotos, 404 y redirecciones correctas; siguen los 19 avisos menores de largo de title o meta.
+- Sitemap reenviado a GSC.
+
+### Pendientes / hipótesis para próximas corridas
+- **12-24**: pedir indexación en Google de protección ES y EN (#76). **12-29**: #75 (ya releído; mirar si cambian las queries del hub). **12-30**: qué URL elige Google para "como proteger el contenido de una membresia". **2027-01-04**: #54 y #62, con el reparto de "vender apuntes" entre caso y guía y las queries de alumnos que venden sus apuntes en la guía EN. **2027-01-06**: #63, con "auto-marked" en la nota de corrección EN. **2027-01-07**: #67. **2027-01-08**: #70, #71 y #76. **2027-01-11**: #48 junto con #72 y #73.
+- **Para el dueño, en orden de impacto:** (1) links desde los sitios de los clientes hacia el caso o el hub; (2) en Apoyo Escolar RV, confirmar si ya se resolvieron las bajas de WhatsApp que fallaban; (3) la renovación por transferencia no suma los días restantes y el corrector rechaza `x+y` contra `y+x`; (4) 22.000+ registrados o los 18.700 que publica el cliente; (5) `sameAs` con más perfiles reales y autor con nombre; (6) el commit `6ce459f` con atribución.
+- No tocar: protección ES/EN (#76), hub ES/EN (#75), guías de membresía (#72), migración ES/EN (#73), evals ES/EN (#70), guías de grupos (#67), corrección ES/EN (#63), guías de apuntes (#54 y #62), cobros, casos, nota de costo ES/EN (consolidada), redirecciones e índice de soluciones (consolidados), páginas de servicio de evaluación (cerradas).
+
+### Evolución desde el inicio del log
+
+| Corrida | Ventana 28 d | Clics | Impresiones | Posición |
+|---|---|---|---|---|
+| 1 (10-05) | 09-07 → 10-05 | 4 | ~85 | ~7 (90 d: 29,5) |
+| 20 (10-30) | 10-02 → 10-29 | 7 | 158 | 7,9 |
+| 36 (11-23) | 10-26 → 11-22 | 3 | 398 | 9,6 |
+| 46 (12-07) | 11-09 → 12-06 | 3 | 562 | 16,2 |
+| 54 (12-17) | 11-19 → 12-16 | 6 | 725 | 17,5 |
+| 56 (12-21) | 11-23 → 12-20 | 6 | 803 | 18,1 |
+| 57 (12-22) | 11-24 → 12-21 | 6 | 821 | 18,0 |
+| 58 (12-23) | 11-25 → 12-22 | 6 | 829 | 18,2 |
+
+(Tabla completa corrida por corrida en la corrida 50.)
