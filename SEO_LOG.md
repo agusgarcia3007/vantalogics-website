@@ -4756,3 +4756,77 @@ GSC salió de la API directa. `/tmp/seo41/` ya no existe, así que los scripts s
 | 58 (12-23) | 11-25 → 12-22 | 6 | 829 | 18,2 |
 
 (Tabla completa corrida por corrida en la corrida 50.)
+
+
+---
+
+## 2026-12-24 — Corrida 59
+
+### Métricas generales (GSC, datos hasta 2026-12-23; el 12-22 y el 12-23 son preliminares)
+
+| Ventana | Clics | Impresiones | CTR | Posición |
+|---|---|---|---|---|
+| Últimos 28 d (11-26 → 12-23) | 6 | 858 | 0,7 % | 18,2 |
+| 28 d anteriores (10-29 → 11-25) | 2 | 412 | 0,5 % | 10,7 |
+| Últimos 7 d (12-17 → 12-23) | 1 | 234 | 0,4 % | 19,0 |
+| 7 d anteriores (12-10 → 12-16) | 3 | 251 | 1,2 % | 15,7 |
+
+- **28 d: 858 impresiones, récord (829 ayer), el doble que los 28 d anteriores.** La semana sigue con 1 clic. El 12-23 tuvo 40 impresiones en pos 14,9, el mejor día de la semana.
+- **Guía de membresía ES (#72): 7 imp en pos 2,9 en su primera semana**; la EN, 4 en pos 5,8. "como migrar una membresia" en pos 1 y "como migrar una membresia sin perder miembros" en pos 3,7. La de migración todavía recibe "como migrar una membresia" (6 imp en pos 80): Google está pasando la query de una a otra.
+- #59: "download protection for courses" 18 imp en la semana en pos 6,5, sin cambio. Protección EN: 20 imp en pos 10,3.
+- #70: "tutorial de evaluación de agente" 27 imp en la semana en pos 16,2 (13 en 25,9). Sigue subiendo.
+- Guía de apuntes EN: 63 imp y 1 clic en la semana, pos 18,7. Primera página del sitio en 28 d: 125 imp y 2 clics. Apareció "vendre notes de cours" (4 imp en pos 6, Francia).
+- Países (7 d): USA 59, España 54 (pos 31,5), México 19, Colombia 16, Reino Unido 14 (1 clic), Argentina 13. Dispositivo: desktop 140 imp en pos 24,5, mobile 93 en 10,7.
+
+### Hallazgo: la guía de apuntes ES perdió sus queries frente al caso
+- **La guía `/plataformas-educativas/vender-apuntes-online/` tiene 0 impresiones desde el 12-17**, siete días seguidos. Del 12-07 al 12-16 había sacado 21, en pos 8–28 ("vender apuntes", "vender apuntes online", "vender apuntes digitales").
+- Esas queries las sigue recibiendo el caso Lu Apuntes, en pos ~10: "vender apuntes online" 6 imp en 28 d, "venta de apuntes universitarios" 5, "vender apuntes" 2, "vender apuntes digitales" 2. El #54 apostaba a que la guía le sacara esas queries al caso. Por ahora pasa lo contrario.
+- **La guía no usaba nunca "universitarios" ni "venta de apuntes".** El caso tiene "apuntes universitarios" en el H1 y en el title. Es el mismo hueco de vocabulario que tenía "membresía", que la guía nueva resolvió en pos 1 el primer día.
+- Google no relee la guía desde el 12-07, aunque se pidió cuatro veces. El caso se releyó el 12-23.
+
+### Cambios
+
+| # | URL | Qué cambió | Por qué (dato) | Hipótesis | Métrica a mirar | Revisión |
+|---|---|---|---|---|---|---|
+| 77 | `/plataformas-educativas/vender-apuntes-online/` + `/en/education-platforms/sell-study-notes-online/` | **Solo vocabulario.** ES: "apuntes universitarios" en el `answer` y en la presentación de Lu Apuntes, y una oración antes de la tabla de formas de vender ("La venta de apuntes universitarios pasa hoy por alguna de estas cuatro formas"). EN, espejo: "university study notes" en el `answer` y la misma oración. `updated: 2026-12-24`. Title, meta, H1 y H2 sin cambios. | Lo de arriba. Se toca dentro de la ventana del #54 y el #62 porque Google no leyó la página desde el 12-07, así que el #62 todavía no empezó a medirse, y porque la guía lleva 7 días sin impresiones. El cambio es chico a propósito: si mueve algo, se sabe qué fue. Es UBA y CBC de Medicina (README y sitio de Lu Apuntes), así que "universitarios" es exacto. | Cuando Google la relea, la guía vuelve a recibir impresiones para "vender apuntes*" y suma "venta de apuntes universitarios", y el caso queda con las queries de marca. | Impresiones de la guía ES por query; qué URL elige Google para "venta de apuntes universitarios" y "vender apuntes online"; fecha de relectura. | 2027-01-04 (con #54 y #62) |
+
+### Indexación (URL Inspection de Google, las 54 URLs del sitemap)
+- **54 de 54 indexadas con canonical propio.** Se releyeron ayer y hoy `/casos/`, `/casos/lu-apuntes/`, `/en/cases/`, `/en/solutions/` y `/en/blog/`.
+- **El #76 todavía no está en el índice:** protección ES sigue con la lectura del 12-08 y la EN con la del 12-09.
+- **`request_indexing` volvió a devolver `quota_exceeded` en el primer pedido** (cuenta 0, 9:01 ART), y ayer no se había pedido nada. Es el segundo día seguido. Las rutinas de Apoyo (10:00) y NCLEX (11:00) usan la misma cuenta después que esta, así que vantalogics llega siempre a una cuota ya gastada. No se reintenta hoy.
+- Las más atrasadas: tutor de IA ES (10-21), soluciones EdTech ES (11-01), corrección asistida ES y EN (11-02 y 11-03).
+
+### Crawlers (`bun run crawlers 1`, 12-23 → 12-24)
+- OAI-SearchBot: protección EN (como todos los días). GPTBot: 2 pedidos. ChatGPT-User, ClaudeBot y PerplexityBot: nada.
+- bingbot: 9 páginas, entre ellas migración ES y EN, protección EN y Dr. La Rosa ES y EN. Googlebot: 14 páginas, sobre todo casos e índices EN; ninguna guía.
+
+### Bing Webmaster
+- **La guía de apuntes EN ya figura "Indexed successfully"** (el 12-22 decía "Discovered but not crawled"). La ES sigue "Discovered but not crawled". Pedido de indexación enviado para las dos.
+
+### Repos de clientes desde la última corrida
+- Apoyo Escolar RV: SEO propio de las landings de cátedra (`39acc1e4`). Lu Apuntes: nada. Ninguna guía queda desactualizada.
+
+### Auditoría técnica y envíos
+- `astro check` sin errores; build de 72 páginas. `check-dist.mjs` de las dos URLs: title, meta, canonical, hreflang, JSON-LD (Service, WebPage, BreadcrumbList, FAQPage) y sitemap correctos, `dateModified` 2026-12-24.
+- Deploy por push a `main` (run 51581360384, ok). IndexNow desde CI: 200 para las dos URLs. Producción: el texto nuevo está en las dos páginas. Crawl: 54/54 URLs, 56 links internos sin rotos, 404 y redirecciones correctas; siguen los 19 avisos menores de largo de title o meta.
+- Sitemap reenviado a GSC.
+
+### Pendientes / hipótesis para próximas corridas
+- **12-28**: pedir indexación en Google, en este orden: protección ES y EN (#76), apuntes ES (#77). Si la cuota vuelve a estar gastada, decidir con el dueño un turno para vantalogics (ver abajo). **12-29**: #75. **12-30**: qué URL elige Google para "como proteger el contenido de una membresia". **2027-01-04**: #54, #62 y #77, con el reparto de "vender apuntes" entre caso y guía y las queries de alumnos que venden sus apuntes en la guía EN. **2027-01-06**: #63, con "auto-marked". **2027-01-07**: #67. **2027-01-08**: #70, #71 y #76. **2027-01-11**: #48 junto con #72 y #73.
+- **Para el dueño, en orden de impacto:** (1) links desde los sitios de los clientes hacia el caso o el hub; (2) **cuota de "Solicitar indexación"**: falló dos días seguidos a las 9:00; mover la rutina de vantalogics después de las de Apoyo y NCLEX no sirve si ellas la gastan, conviene repartir los días (por ejemplo, vantalogics lunes, miércoles y viernes); (3) en Apoyo Escolar RV, confirmar si ya se resolvieron las bajas de WhatsApp que fallaban; (4) la renovación por transferencia no suma los días restantes y el corrector rechaza `x+y` contra `y+x`; (5) 22.000+ registrados o los 18.700 que publica el cliente; (6) `sameAs` con más perfiles reales y autor con nombre; (7) el commit `6ce459f` con atribución.
+- No tocar: guías de apuntes ES/EN (#77), protección ES/EN (#76), hub ES/EN (#75), guías de membresía (#72), migración ES/EN (#73), evals ES/EN (#70), guías de grupos (#67), corrección ES/EN (#63), cobros, casos, nota de costo ES/EN (consolidada), redirecciones e índice de soluciones (consolidados), páginas de servicio de evaluación (cerradas).
+
+### Evolución desde el inicio del log
+
+| Corrida | Ventana 28 d | Clics | Impresiones | Posición |
+|---|---|---|---|---|
+| 1 (10-05) | 09-07 → 10-05 | 4 | ~85 | ~7 (90 d: 29,5) |
+| 20 (10-30) | 10-02 → 10-29 | 7 | 158 | 7,9 |
+| 36 (11-23) | 10-26 → 11-22 | 3 | 398 | 9,6 |
+| 46 (12-07) | 11-09 → 12-06 | 3 | 562 | 16,2 |
+| 54 (12-17) | 11-19 → 12-16 | 6 | 725 | 17,5 |
+| 56 (12-21) | 11-23 → 12-20 | 6 | 803 | 18,1 |
+| 58 (12-23) | 11-25 → 12-22 | 6 | 829 | 18,2 |
+| 59 (12-24) | 11-26 → 12-23 | 6 | 858 | 18,2 |
+
+(Tabla completa corrida por corrida en la corrida 50.)
