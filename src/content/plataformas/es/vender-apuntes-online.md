@@ -2,11 +2,11 @@
 title: "Cómo vender apuntes online desde tu propia plataforma: cobro, entrega y lectura sin mandar PDFs"
 seoTitle: "Vender apuntes online con plataforma propia | Vantalogics"
 description: "Cómo vende sus apuntes una plataforma real: transferencias que se acreditan solas, lectura sin descarga y los datos del comprador en cada página."
-answer: "Para vender apuntes online sin mandar PDFs a mano hacen falta cuatro cosas: una ficha que diga qué trae cada apunte, un cobro que se acredite solo, una biblioteca donde el apunte aparece apenas entra el pago y un visor que muestre cada página como imagen, con los datos del comprador, sin entregar el archivo. Lu Apuntes vende así 9 apuntes de 3 materias, 1.440 páginas en total, a más de 600 estudiantes, y nadie revisa comprobantes."
+answer: "Para vender apuntes online sin mandar PDFs a mano hacen falta cuatro cosas: una ficha que diga qué trae cada apunte, un cobro que se acredite solo, una biblioteca donde el apunte aparece apenas entra el pago y un visor que muestre cada página como imagen, con los datos del comprador, sin entregar el archivo. Lu Apuntes vende así 9 apuntes universitarios de 3 materias, 1.440 páginas en total, a más de 600 estudiantes, y nadie revisa comprobantes."
 nav: "Vender apuntes"
 order: 4
 serviceType: "Plataformas para vender apuntes y material de estudio digital"
-updated: 2026-12-15
+updated: 2026-12-24
 cases:
   - lu-apuntes
 faq:
@@ -28,9 +28,11 @@ faq:
 
 Vender apuntes suele empezar por mensaje privado: alguien pregunta por Instagram, transfiere, manda el comprobante y recibe un PDF o un enlace de Drive. Con pocas ventas alcanza. En semana de parciales, cada venta es una conversación, y cada PDF enviado se puede reenviar al grupo de la cursada esa misma noche.
 
-Acá contamos cómo lo resolvimos en [Lu Apuntes](/casos/lu-apuntes/), una plataforma de apuntes de Medicina de la UBA y del CBC que construimos y que hoy está en producción. Incluye los problemas que aparecieron cuando los alumnos empezaron a leer desde el celular.
+Acá contamos cómo lo resolvimos en [Lu Apuntes](/casos/lu-apuntes/), una plataforma de apuntes universitarios de Medicina de la UBA y del CBC que construimos y que hoy está en producción. Incluye los problemas que aparecieron cuando los alumnos empezaron a leer desde el celular.
 
 ## Cuatro formas de vender apuntes
+
+La venta de apuntes universitarios pasa hoy por alguna de estas cuatro formas:
 
 | Forma de venta | Qué recibe el comprador | Qué te queda a vos |
 | --- | --- | --- |

@@ -2,11 +2,11 @@
 title: "How to sell study notes online from your own platform: payment, delivery and reading without sending PDFs"
 seoTitle: "Sell study notes online on your own platform | Vantalogics"
 description: "How a real platform sells its study notes: bank transfers that clear on their own, reading without downloads and the buyer's details on every page."
-answer: "To sell study notes online without sending PDFs by hand you need four things: a product page that says what each set of notes includes, a payment that clears on its own, a library where the notes appear as soon as the money arrives, and a viewer that shows each page as an image, with the buyer's details, without handing over the file. Lu Apuntes sells 9 sets of notes across 3 subjects this way, 1,440 pages in total, to more than 600 students, and nobody checks receipts."
+answer: "To sell study notes online without sending PDFs by hand you need four things: a product page that says what each set of notes includes, a payment that clears on its own, a library where the notes appear as soon as the money arrives, and a viewer that shows each page as an image, with the buyer's details, without handing over the file. Lu Apuntes sells 9 sets of university study notes across 3 subjects this way, 1,440 pages in total, to more than 600 students, and nobody checks receipts."
 nav: "Selling study notes"
 order: 4
 serviceType: "Platforms for selling study notes and digital study material"
-updated: 2026-12-15
+updated: 2026-12-24
 translationOf: vender-apuntes-online
 cases:
   - lu-apuntes
@@ -32,6 +32,8 @@ Selling study notes usually starts with direct messages: someone asks on Instagr
 This is how we solved it at [Lu Apuntes](/en/cases/lu-apuntes/), a platform we built for study notes for medical students at the University of Buenos Aires (UBA) and its first-year program, now in production. It includes the problems that showed up once students started reading on their phones.
 
 ## Four ways to sell study notes
+
+Selling university study notes today goes through one of these four channels:
 
 | Sales channel | What the buyer gets | What you are left with |
 | --- | --- | --- |
