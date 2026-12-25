@@ -6,7 +6,7 @@ answer: "Para que el alumno tenga su curso apenas paga y nadie revise comprobant
 nav: "Cobros y acceso"
 order: 3
 serviceType: "Cobros y acceso automático para academias online"
-updated: 2026-12-16
+updated: 2026-12-25
 cases:
   - apoyo-escolar-rv
   - lu-apuntes
@@ -70,7 +70,7 @@ Lo que resolvió el problema:
 - **Un pago aprobado hace más de 24 horas no se acredita automáticamente.** Un aviso tardío de un pago viejo no puede devolver un acceso que alguien cambió a mano.
 - **Los avisos se procesan de a uno por alumno**, así que el webhook, la conciliación y un reintento no pueden acreditar lo mismo al mismo tiempo.
 
-En Lu Apuntes cada aviso se registra con el identificador del pago y su estado. Si ese par ya se procesó, se ignora. Si se registró pero el proceso se cortó a la mitad, se vuelve a correr. El permiso no se puede duplicar y el email de compra se manda con una clave que el servicio de correo usa para no enviarlo dos veces.
+En Lu Apuntes cada aviso se registra con el identificador del pago y su estado. Si ese par ya se procesó, se ignora. Si se registró pero el proceso se cortó a la mitad, se vuelve a correr. El permiso no se puede duplicar. Para que dos avisos que llegan al mismo tiempo no manden dos veces el email de compra, la orden se marca como pagada solo si todavía no lo estaba: el aviso que la marca primero da el permiso y manda el email, y el otro encuentra la orden pagada y termina ahí. Ese control vive en la base de datos, así que sigue valiendo aunque se cambie el servicio de correo.
 
 ## Cuando el alumno paga dos veces
 
@@ -136,7 +136,7 @@ Renovar antes no le tiene que costar días al alumno. Hasta noviembre de 2026 el
 Estas pruebas se hacen en el entorno de prueba del procesador, que simula pagos y transferencias sin dinero real:
 
 1. **Pagar y cerrar la pestaña antes de volver a la plataforma.** El curso tiene que aparecer igual.
-2. **Mandar dos veces el mismo aviso.** Tiene que haber una sola compra, un solo email y una sola invitación.
+2. **Mandar dos veces el mismo aviso, una vez seguidos y otra vez al mismo tiempo.** Tiene que haber una sola compra, un solo email y una sola invitación.
 3. **Apagar el webhook, pagar y esperar la conciliación.** El curso tiene que aparecer solo, sin que nadie intervenga.
 4. **Transferir menos que el precio y después completar.** La orden tiene que quedar pendiente y habilitarse recién con el segundo depósito.
 5. **Pagar dos veces el mismo carrito.** Tiene que quedar un acceso, y el segundo pago tiene que volver o quedar marcado para devolver.

@@ -6,7 +6,7 @@ answer: "For a student to get the course as soon as they pay, with nobody checki
 nav: "Payments and access"
 order: 3
 serviceType: "Payments and automatic access for online academies"
-updated: 2026-12-16
+updated: 2026-12-25
 translationOf: cobros-y-acceso
 cases:
   - apoyo-escolar-rv
@@ -71,7 +71,7 @@ What fixed it:
 - **A payment approved more than 24 hours ago is not credited automatically.** A late notification for an old payment cannot bring back access that someone changed by hand.
 - **Notifications are processed one at a time per student**, so the webhook, reconciliation and a retry cannot credit the same thing at once.
 
-At Lu Apuntes each notification is recorded with the payment ID and its status. If that pair was already processed, it is ignored. If it was recorded but the process died halfway, it runs again. The permission cannot be duplicated, and the purchase email is sent with a key the email service uses to avoid sending it twice.
+At Lu Apuntes each notification is recorded with the payment ID and its status. If that pair was already processed, it is ignored. If it was recorded but the process died halfway, it runs again. The permission cannot be duplicated. So that two notifications arriving at the same moment do not send the purchase email twice, the order is marked as paid only if it was not paid yet: the notification that marks it first grants the permission and sends the email, and the other one finds the order already paid and stops there. That check lives in the database, so it still holds if the email service changes.
 
 ## When the student pays twice
 
@@ -137,7 +137,7 @@ Renewing early should not cost the student any days. Until November 2026 the new
 These tests run in the processor's sandbox, which simulates payments and transfers without real money:
 
 1. **Pay and close the tab before returning to the platform.** The course has to show up anyway.
-2. **Send the same notification twice.** There has to be one purchase, one email and one invitation.
+2. **Send the same notification twice, once in a row and once at the same moment.** There has to be one purchase, one email and one invitation.
 3. **Turn off the webhook, pay and wait for reconciliation.** The course has to show up on its own, with nobody stepping in.
 4. **Transfer less than the price and then complete it.** The order has to stay pending and unlock only with the second deposit.
 5. **Pay twice for the same cart.** There has to be one access, and the second payment has to be refunded or flagged for refund.
