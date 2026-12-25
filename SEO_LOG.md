@@ -4830,3 +4830,78 @@ GSC salió de la API directa. `/tmp/seo41/` ya no existe, así que los scripts s
 | 59 (12-24) | 11-26 → 12-23 | 6 | 858 | 18,2 |
 
 (Tabla completa corrida por corrida en la corrida 50.)
+
+
+---
+
+## 2026-12-25 — Corrida 60
+
+### Métricas generales (GSC, datos hasta 2026-12-24; el 12-23 y el 12-24 son preliminares)
+
+| Ventana | Clics | Impresiones | CTR | Posición |
+|---|---|---|---|---|
+| Últimos 28 d (11-27 → 12-24) | 6 | 858 | 0,7 % | 18,1 |
+| 28 d anteriores (10-30 → 11-26) | 2 | 420 | 0,5 % | 11,9 |
+| Últimos 7 d (12-18 → 12-24) | 0 | 228 | 0,0 % | 19,9 |
+| 7 d anteriores (12-11 → 12-17) | 3 | 239 | 1,3 % | 16,2 |
+
+- **28 d: 858 impresiones, igual que ayer y el doble que los 28 d anteriores.** La semana queda en 0 clics: los 2 clics de Lu Apuntes del 12-09 y el 12-13 y el del 12-17 salieron de la ventana. El 12-24 tuvo 26 impresiones en pos 24, víspera de feriado.
+- **Guía de membresía ES (#72): 12 imp en pos 5,4 en la semana**; "como migrar una membresia sin perder miembros" en pos 4,6, "como migrar una membresia a otra plataforma" en 4,3 y "como migrar una membresia" en 6,0. La de migración todavía recibe "como migrar una membresia" (6 imp en pos 80). El reparto sigue igual que ayer.
+- #70: "tutorial de evaluación de agente" 25 imp en la semana en pos 14,8 (16 en 25,9 la anterior). Sigue subiendo; evals ES junta 32 imp en pos 17,8.
+- #59: "download protection for courses" 18 imp en pos 6,7, estable.
+- Guía de apuntes EN: 64 imp en pos 19,3. La ES sigue en 0 imp desde el 12-17 (#77 todavía sin releer).
+- Query nueva de cola: "curso rv" (16 imp en 28 d, pos 31) en el caso Apoyo Escolar RV. Es navegacional, de gente que busca el sitio del cliente: no se trabaja.
+- Países (7 d): España 58 (pos 31,0), USA 57, México 18, Reino Unido 12, Colombia 12, Argentina 10. Dispositivo: desktop 140 imp en pos 25,1, mobile 87 en 11,5.
+
+### Hallazgo: la guía de cobros describía un mecanismo que Lu Apuntes cambió ayer
+- El commit `bb46e48` de Lu Apuntes (12-24, `origin/main`) pasa los mails a otro proveedor y marca la orden como pagada con un update condicional (`ne(orders.status, "paid")` + `returning`). Solo el aviso que la marca manda el mail de compra. El README dice que el proveedor nuevo no documenta claves de idempotencia y que las de los mensajes solo las usa el proveedor anterior.
+- La guía de cobros ES y EN decía "el email de compra se manda con una clave que el servicio de correo usa para no enviarlo dos veces". Con el proveedor nuevo eso ya no es cierto.
+- El resto del párrafo se contrastó con el código actual: cada aviso sigue registrándose como `paymentId:status` y se ignora si ya se procesó, y el permiso sigue con `onConflictDoNothing`.
+
+### Cambios
+
+| # | URL | Qué cambió | Por qué (dato) | Hipótesis | Métrica a mirar | Revisión |
+|---|---|---|---|---|---|---|
+| 78 | `/plataformas-educativas/cobros-y-acceso/` + `/en/education-platforms/payments-and-access/` | **Dato corregido.** El párrafo de Lu Apuntes ahora explica el control nuevo: la orden se marca como pagada solo si todavía no lo estaba, el aviso que la marca primero da el permiso y manda el email, y el otro termina ahí; el control vive en la base de datos, así que vale aunque cambie el servicio de correo. La prueba 2 de la lista pasa a "mandar dos veces el mismo aviso, una vez seguidos y otra vez al mismo tiempo". `updated: 2026-12-25`. Title, meta, H1, `answer` y FAQ sin cambios. No se nombra a ningún proveedor de correo. | El hallazgo de arriba. Es un error de hecho, así que se corrige aunque la página estaba en "no tocar". | Ninguna sobre tráfico. La guía vuelve a coincidir con el código del cliente, y la prueba nueva le suma a la guía un caso que las guías de webhooks no suelen cubrir (avisos simultáneos). | Relectura de las dos URLs. | 2027-01-01 |
+
+### Indexación (URL Inspection de Google, las 54 URLs del sitemap)
+- **54 de 54 indexadas con canonical propio.**
+- **El #76 y el #77 siguen sin entrar:** protección ES con la lectura del 12-08, protección EN con la del 12-09, apuntes ES con la del 12-07.
+- **`request_indexing` devolvió `quota_exceeded` en el primer pedido por tercer día seguido** (cuenta 0, 9:00 ART). No se reintenta.
+- Las más atrasadas: tutor de IA ES (10-21), soluciones EdTech ES (11-01), corrección asistida ES y EN (11-02 y 11-03).
+
+### Crawlers (`bun run crawlers 1`, 12-24 → 12-25)
+- OAI-SearchBot: protección EN (como todos los días). GPTBot: 1 pedido. ChatGPT-User, ClaudeBot y PerplexityBot: nada.
+- bingbot: 6 páginas, entre ellas **protección ES hoy (lleva el #76)** y evals ES. Googlebot: 24 páginas, sobre todo redirecciones viejas, índices y evals ES y EN; ninguna de las guías pendientes.
+
+### Bing Webmaster
+- Cobros ES: "Indexed successfully", pedido de indexación aceptado. Cobros EN: "Indexed successfully"; el pedido no devolvió confirmación en dos intentos. Apuntes ES sigue "Discovered but not crawled" (pedido el 12-24; hoy tampoco devolvió confirmación). IndexNow desde el CI ya avisó de las dos de cobros.
+
+### Repos de clientes desde la última corrida
+- Lu Apuntes: `bb46e48` (lo de arriba). Apoyo Escolar RV: nada nuevo desde `39acc1e4`. Ninguna otra guía queda desactualizada: no hay otra mención a claves de idempotencia ni a proveedores de correo en el sitio.
+
+### Auditoría técnica y envíos
+- `astro check` sin errores; build de 72 páginas. `check-dist.mjs` de las dos URLs: title, meta, canonical, hreflang, JSON-LD (Service, WebPage, BreadcrumbList, FAQPage) y sitemap correctos, `dateModified` 2026-12-25.
+- Deploy por push a `main` (run 51781916351, ok). IndexNow desde CI: 200 para las dos URLs. Producción: el texto nuevo está en las dos páginas. Crawl: 54/54 URLs, 56 links internos sin rotos, 404 y redirecciones correctas; siguen los 19 avisos menores de largo de title o meta. `llms.txt` ya lista las guías de membresía y de cobros.
+- Sitemap reenviado a GSC.
+
+### Pendientes / hipótesis para próximas corridas
+- **Próxima corrida**: pedir indexación en Google, en este orden: protección ES y EN (#76), apuntes ES (#77), cobros ES y EN (#78). **12-29**: #75. **12-30**: qué URL elige Google para "como proteger el contenido de una membresia". **2027-01-01**: #78 (relectura). **2027-01-04**: #54, #62 y #77. **2027-01-06**: #63, con "auto-marked". **2027-01-07**: #67. **2027-01-08**: #70, #71 y #76. **2027-01-11**: #48 junto con #72 y #73.
+- **Para el dueño, en orden de impacto:** (1) links desde los sitios de los clientes hacia el caso o el hub; (2) **cuota de "Solicitar indexación": tres días seguidos agotada a las 9:00.** Hay cinco URLs cambiadas esperando y ninguna se pudo pedir. Sigue la propuesta de repartir los días entre vantalogics, Apoyo y NCLEX; (3) en Apoyo Escolar RV, confirmar si ya se resolvieron las bajas de WhatsApp que fallaban; (4) la renovación por transferencia no suma los días restantes y el corrector rechaza `x+y` contra `y+x`; (5) 22.000+ registrados o los 18.700 que publica el cliente; (6) `sameAs` con más perfiles reales y autor con nombre; (7) el commit `6ce459f` con atribución.
+- No tocar: cobros ES/EN (#78), guías de apuntes ES/EN (#77), protección ES/EN (#76), hub ES/EN (#75), guías de membresía (#72), migración ES/EN (#73), evals ES/EN (#70), guías de grupos (#67), corrección ES/EN (#63), casos, nota de costo ES/EN (consolidada), redirecciones e índice de soluciones (consolidados), páginas de servicio de evaluación (cerradas).
+
+### Evolución desde el inicio del log
+
+| Corrida | Ventana 28 d | Clics | Impresiones | Posición |
+|---|---|---|---|---|
+| 1 (10-05) | 09-07 → 10-05 | 4 | ~85 | ~7 (90 d: 29,5) |
+| 20 (10-30) | 10-02 → 10-29 | 7 | 158 | 7,9 |
+| 36 (11-23) | 10-26 → 11-22 | 3 | 398 | 9,6 |
+| 46 (12-07) | 11-09 → 12-06 | 3 | 562 | 16,2 |
+| 54 (12-17) | 11-19 → 12-16 | 6 | 725 | 17,5 |
+| 56 (12-21) | 11-23 → 12-20 | 6 | 803 | 18,1 |
+| 58 (12-23) | 11-25 → 12-22 | 6 | 829 | 18,2 |
+| 59 (12-24) | 11-26 → 12-23 | 6 | 858 | 18,2 |
+| 60 (12-25) | 11-27 → 12-24 | 6 | 858 | 18,1 |
+
+(Tabla completa corrida por corrida en la corrida 50.)
